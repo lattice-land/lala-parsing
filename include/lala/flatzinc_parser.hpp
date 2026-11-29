@@ -530,36 +530,6 @@ public:
       if (name == "set_le_reif") { return make_binary_fun_eq(LEQ, sv, EQUIV); }
       if (name == "set_lt") { return make_binary(LT, sv); }
       if (name == "set_lt_reif") { return make_binary_fun_eq(LT, sv, EQUIV); }
-<<<<<<< HEAD
-      if (name == "float_abs") { return make_unary_fun_eq(ABS, sv); }
-      if (name == "float_neg") { return make_unary_fun_eq(NEG, sv); }
-      if (name == "float_plus") { return make_binary_fun_eq(ADD, sv); }
-      if (name == "float_minus") { return make_binary_fun_eq(SUB, sv); }
-      if (name == "float_times") { return make_binary_fun_eq(MUL, sv); }
-      if (name == "float_acos") { return make_unary_fun_eq(ACOS, sv); }
-      if (name == "float_acosh") { return make_unary_fun_eq(ACOSH, sv); }
-      if (name == "float_asin") { return make_unary_fun_eq(ASIN, sv); }
-      if (name == "float_asinh") { return make_unary_fun_eq(ASINH, sv); }
-      if (name == "float_atan") { return make_unary_fun_eq(ATAN, sv); }
-      if (name == "float_atanh") { return make_unary_fun_eq(ATANH, sv); }
-      if (name == "float_cos") { return make_unary_fun_eq(COS, sv); }
-      if (name == "float_cosh") { return make_unary_fun_eq(COSH, sv); }
-      if (name == "float_sin") { return make_unary_fun_eq(SIN, sv); }
-      if (name == "float_sinh") { return make_unary_fun_eq(SINH, sv); }
-      if (name == "float_tan") { return make_unary_fun_eq(TAN, sv); }
-      if (name == "float_tanh") { return make_unary_fun_eq(TANH, sv); }
-      if (name == "float_div") { return make_binary(DIV, sv); }
-      if (name == "float_eq") { return make_binary(EQ, sv); }
-      if (name == "float_eq_reif") { return make_binary_fun_eq(EQ, sv, EQUIV); }
-      if (name == "float_ge") { return make_binary(GEQ, sv); }
-      if (name == "float_gt") { return make_binary(GT, sv); }
-      if (name == "float_le") { return make_binary(LEQ, sv); }
-      if (name == "float_le_reif") { return make_binary_fun_eq(LEQ, sv, EQUIV); }
-      if (name == "float_ne") { return make_binary(NEQ, sv); }
-      if (name == "float_ne_reif") { return make_binary_fun_eq(NEQ, sv, EQUIV); }
-      if (name == "float_lt") { return make_binary(LT, sv); }
-      if (name == "float_lt_reif") { return make_binary_fun_eq(LT, sv, EQUIV); }
-=======
       if (name == "float_abs") { return make_unary_fun_eq(RABS, sv); }
       if (name == "float_neg") { return make_unary_fun_eq(RNEG, sv); }
       if (name == "float_plus") { return make_binary_fun_eq(RADD, sv); }
@@ -586,7 +556,6 @@ public:
       if (name == "float_ne_reif") { return make_binary_fun_eq(RNEQ, sv, EQUIV); }
       if (name == "float_lt") { return make_binary(RLT, sv); }
       if (name == "float_lt_reif") { return make_binary_fun_eq(RLT, sv, EQUIV); }
->>>>>>> origin
       if (name == "float_in") { return make_float_in(sv); }
       if (name == "float_in_reif") {
         return F::make_binary(make_float_in(sv), EQUIV, f(sv[4]));
@@ -684,26 +653,6 @@ public:
         if (name == "set_intersect") { return make_binary_fun(INTERSECTION, sv); }
         if (name == "set_union") { return make_binary_fun(UNION, sv); }
         if (name == "set_symdiff") { return make_binary_fun(SYMMETRIC_DIFFERENCE, sv); }
-<<<<<<< HEAD
-        if (name == "float_abs") { return make_unary_fun(ABS, sv); }
-        if (name == "float_neg") { return make_unary_fun(NEG, sv); }
-        if (name == "float_plus") { return make_binary_fun(ADD, sv); }
-        if (name == "float_minus") { return make_binary_fun(SUB, sv); }
-        if (name == "float_times") { return make_binary_fun(MUL, sv); }
-        if (name == "float_acos") { return make_unary_fun(ACOS, sv); }
-        if (name == "float_acosh") { return make_unary_fun(ACOSH, sv); }
-        if (name == "float_asin") { return make_unary_fun(ASIN, sv); }
-        if (name == "float_asinh") { return make_unary_fun(ASINH, sv); }
-        if (name == "float_atan") { return make_unary_fun(ATAN, sv); }
-        if (name == "float_atanh") { return make_unary_fun(ATANH, sv); }
-        if (name == "float_cos") { return make_unary_fun(COS, sv); }
-        if (name == "float_cosh") { return make_unary_fun(COSH, sv); }
-        if (name == "float_sin") { return make_unary_fun(SIN, sv); }
-        if (name == "float_sinh") { return make_unary_fun(SINH, sv); }
-        if (name == "float_tan") { return make_unary_fun(TAN, sv); }
-        if (name == "float_tanh") { return make_unary_fun(TANH, sv); }
-        if (name == "float_div") { return make_binary_fun(DIV, sv); }
-=======
         if (name == "float_abs") { return make_unary_fun(RABS, sv); }
         if (name == "float_neg") { return make_unary_fun(RNEG, sv); }
         if (name == "float_plus") { return make_binary_fun(RADD, sv); }
@@ -722,7 +671,6 @@ public:
         if (name == "float_tan") { return make_unary_fun(RTAN, sv); }
         if (name == "float_tanh") { return make_unary_fun(RTANH, sv); }
         if (name == "float_div") { return make_binary_fun(RDIV, sv); }
->>>>>>> origin
         if (name == "float_log10") { return make_log(10, sv); }
         if (name == "float_log2") { return make_log(2, sv); }
         if (name == "float_min") { return make_binary_fun(RMIN, sv); }

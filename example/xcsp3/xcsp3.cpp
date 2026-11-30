@@ -11,6 +11,6 @@ int main(int argc, char *argv[]) {
     return 1;
   }
   auto f = parse_xcsp3<battery::standard_allocator>(argv[1],TableDecomposition::TABLE_PREDICATE);
-  f->print(false);
+  f->print();
   return 0;
 }

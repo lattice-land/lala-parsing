@@ -13,6 +13,7 @@
 #include <iostream>
 #include <cfenv>
 #include <set>
+#include <unordered_map>
 #include <cinttypes>
 #include "battery/shared_ptr.hpp"
 #include "lala/logic/ast.hpp"
@@ -20,6 +21,10 @@
 #include "solver_output.hpp"
 
 namespace lala {
+
+/** The abstract types given explicitly to variables with the annotation `abstract(n)`.
+ * A variable that is not in the table is untyped: the interpretation decides where it is declared. */
+using AbstractTypes = std::unordered_map<SymID, AType>;
 
 namespace impl {
 
@@ -54,6 +59,7 @@ class FlatZincParser {
   bool error; // If an error was found during parsing.
   bool silent; // If we do not want to output error messages.
   SolverOutput<Allocator>& output;
+  AbstractTypes& abstract_types;
 
   // Contains all the annotations ignored.
   // It is used to avoid printing an error message more than once per annotation.
@@ -67,7 +73,8 @@ class FlatZincParser {
   };
 
 public:
-  FlatZincParser(SolverOutput<Allocator>& output): error(false), silent(false), output(output) {}
+  FlatZincParser(SolverOutput<Allocator>& output, AbstractTypes& abstract_types):
+    error(false), silent(false), output(output), abstract_types(abstract_types) {}
 
   battery::shared_ptr<F, allocator_type> parse(const std::string& input) {
     peg::parser parser(R"(
@@ -152,7 +159,7 @@ public:
     parser["LiteralArray"] = [](const SV &sv) { return sv; };
     parser["ParameterDecl"] = [this] (const SV &sv) { return make_parameter_decl(sv); };
     parser["PredicateDecl"] = [this] (const SV &sv) { return F(); };
-    parser["VariableLit"] = [](const SV &sv) { return F::make_lvar(UNTYPED, SymID(std::any_cast<std::string>(sv[0]))); };
+    parser["VariableLit"] = [](const SV &sv) { return F::make_lvar(SymID(std::any_cast<std::string>(sv[0]))); };
     parser["IntType"] = [](const SV &sv) { return So(So::Int); };
     parser["RealType"] = [](const SV &sv) { return So(So::Real); };
     parser["BoolType"] = [](const SV &sv) { return So(So::Bool); };
@@ -271,7 +278,7 @@ public:
         return params[access_var];
       }
       else {
-        return F::make_lvar(UNTYPED, access_var);
+        return F::make_lvar(access_var);
       }
     }
 
@@ -310,7 +317,7 @@ public:
         }
         for(int i = 0; i < array.seq().size(); ++i) {
           decl.push_back(F::make_binary(
-            F::make_lvar(UNTYPED, SymID(make_array_access(name, i))),
+            F::make_lvar(SymID(make_array_access(name, i))),
             eq_of_decl(decl[i]),
             array.seq(i)));
         }
@@ -323,8 +330,13 @@ public:
         auto annot = std::any_cast<SV>(annots[i]);
         auto name = std::any_cast<std::string>(annot[0]);
         if(name == "abstract") {
-          AType ty = f(annot[1]).z();
-          formula.type_as(ty);
+          if(formula.is(F::E)) {
+            abstract_types[battery::get<0>(formula.exists())] = static_cast<AType>(f(annot[1]).z());
+          }
+          else if(!ignored_annotations.contains("abstract-on-constraint")) {
+            ignored_annotations.insert("abstract-on-constraint");
+            std::cerr << "% WARNING: Annotation abstract is only supported on variable declarations, it was ignored on a constraint." << std::endl;
+          }
         }
         else if(name == "is_defined_var") {}
         else if(name == "defines_var") {}
@@ -700,8 +712,7 @@ public:
     }
 
     F make_existential(const SV& sv, const So& ty, const std::string& name, const std::any& sv_annots) {
-      auto f = F::make_exists(UNTYPED,
-        SymID(name.data()),
+      auto f = F::make_exists(SymID(name.data()),
         ty);
       auto annots = std::any_cast<SV>(sv_annots);
       return update_with_annotations(sv, f, annots);
@@ -719,7 +730,7 @@ public:
         Sig eq = eq_of_decl(var_decl);
         return F::make_binary(std::move(var_decl), AND,
           F::make_binary(
-            F::make_lvar(UNTYPED, SymID(name.data())),
+            F::make_lvar(SymID(name.data())),
             eq,
             f(sv[3])));
       }
@@ -735,7 +746,7 @@ public:
       }
       catch(std::bad_any_cast) {
         auto typeValue = f(typeVar);
-        auto inConstraint = F::make_binary(F::make_lvar(UNTYPED, SymID(name.data())), IN, typeValue);
+        auto inConstraint = F::make_binary(F::make_lvar(SymID(name.data())), IN, typeValue);
         auto sort = typeValue.sort();
         if(!sort.has_value() || !sort->is_set()) {
           return make_error(sv, "We only allow type-value of variables to be of type Set.");
@@ -809,7 +820,7 @@ public:
                 seq.push_back(params[varName]);
               }
               else {
-                seq.push_back(F::make_lvar(UNTYPED, SymID(varName.data())));
+                seq.push_back(F::make_lvar(SymID(varName.data())));
               }
             }
           }
@@ -1103,23 +1114,42 @@ public:
       - Parameters of predicates are not required to be flat, every constraint comes with a functional flavor, e.g., `int_le(int_plus(a,b), 5)` stands for `a+b <= 5`.
       - Several solve items are allowed, which is useful for multi-objectives optimization.
   */
+  /** The abstract types given by the annotations `abstract(n)` are added to `abstract_types`. */
   template<class Allocator>
-  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc_str(const std::string& input, SolverOutput<Allocator>& output) {
-    impl::FlatZincParser<Allocator> parser(output);
+  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc_str(const std::string& input, SolverOutput<Allocator>& output, AbstractTypes& abstract_types) {
+    impl::FlatZincParser<Allocator> parser(output, abstract_types);
     return parser.parse(input);
   }
 
   template<class Allocator>
-  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc(const std::string& filename, SolverOutput<Allocator>& output) {
+  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc_str(const std::string& input, SolverOutput<Allocator>& output) {
+    AbstractTypes abstract_types;
+    return parse_flatzinc_str(input, output, abstract_types);
+  }
+
+  template<class Allocator>
+  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc(const std::string& filename, SolverOutput<Allocator>& output, AbstractTypes& abstract_types) {
     std::ifstream t(filename);
     if(t.is_open()) {
       std::string input((std::istreambuf_iterator<char>(t)), std::istreambuf_iterator<char>());
-      return parse_flatzinc_str<Allocator>(input, output);
+      return parse_flatzinc_str<Allocator>(input, output, abstract_types);
     }
     else {
       std::cerr << "File `" << filename << "` does not exists:." << std::endl;
     }
     return nullptr;
+  }
+
+  template<class Allocator>
+  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc(const std::string& filename, SolverOutput<Allocator>& output) {
+    AbstractTypes abstract_types;
+    return parse_flatzinc(filename, output, abstract_types);
+  }
+
+  template<class Allocator>
+  battery::shared_ptr<TFormula<Allocator>, Allocator> parse_flatzinc_str(const std::string& input, AbstractTypes& abstract_types, const Allocator& allocator = Allocator()) {
+    SolverOutput<Allocator> output(allocator);
+    return parse_flatzinc_str(input, output, abstract_types);
   }
 
   template<class Allocator>

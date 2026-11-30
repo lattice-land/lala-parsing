@@ -409,9 +409,9 @@ void XCSP3_turbo_callbacks<Allocator>::buildVariableInteger(string id, int minVa
   }
   lala::SymID lvar(id.c_str());
   output.add_var(id.c_str());
-  variables.push_back(F::make_exists(UNTYPED, lvar, lala::Sort<Allocator>::Int));
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, lvar), lala::ZLEQ, F::make_z(maxValue)));
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, lvar), lala::ZGEQ, F::make_z(minValue)));
+  variables.push_back(F::make_exists(lvar, lala::Sort<Allocator>::Int));
+  constraints.push_back(F::make_binary(F::make_lvar(lvar), lala::ZLEQ, F::make_z(maxValue)));
+  constraints.push_back(F::make_binary(F::make_lvar(lvar), lala::ZGEQ, F::make_z(minValue)));
 }
 
 template<class Allocator>
@@ -423,7 +423,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildVariableInteger(string id, vector<in
   }
   lala::SymID lvar(id.c_str());
   output.add_var(id.c_str());
-  variables.push_back(F::make_exists(UNTYPED, lvar, lala::Sort<Allocator>::Int));
+  variables.push_back(F::make_exists(lvar, lala::Sort<Allocator>::Int));
 
   lala::logic_set<F> intervals;
   int start = values[0];
@@ -442,7 +442,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildVariableInteger(string id, vector<in
   }
   auto t = battery::make_tuple(F::make_z(start), F::make_z(end));
   intervals.push_back(t);
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, lvar), lala::IN, F::make_set(intervals)));
+  constraints.push_back(F::make_binary(F::make_lvar(lvar), lala::IN, F::make_set(intervals)));
 }
 
 template<class Allocator>
@@ -466,7 +466,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintExtension(string id, XVari
       return;
     }
     seq.push_back(
-      F::make_binary(F::make_lvar(UNTYPED, lala::SymID(variable->id.c_str())), sig, F::make_z(tuples[i])));
+      F::make_binary(F::make_lvar(lala::SymID(variable->id.c_str())), sig, F::make_z(tuples[i])));
   }
   if(seq.size() == 0) {
     // No support: the constraint is unsatisfiable. No conflict: it is always satisfied.
@@ -504,7 +504,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintExtension(string id, vecto
   lala::Sig sig = support ? lala::ZEQ : lala::ZNEQ;
   if (table_decomposition == lala::TableDecomposition::ELEMENTS && support) {
     size_t numVars = tuples[0].size();
-    auto auxVar = F::make_lvar(UNTYPED, buildAuxVariableInteger(tuples.size() -1));
+    auto auxVar = F::make_lvar(buildAuxVariableInteger(tuples.size() -1));
     for (int i = 0; i < numVars; ++i) {
       for (int j = 0; j < tuples.size(); ++j) {
         // index = j ==> varName = value
@@ -524,7 +524,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintExtension(string id, vecto
     for (int i = 0; i < tuples.size(); ++i) {
       for (int j = 0; j < tuples[i].size(); ++j) {
         if (hasStar && tuples[i][j] == INT_MAX) {
-          t_seq.push_back(F::make_lvar(UNTYPED, lala::SymID("*")));
+          t_seq.push_back(F::make_lvar(lala::SymID("*")));
         }
         else {
           t_seq.push_back(F::make_z(tuples[i][j]));
@@ -532,7 +532,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintExtension(string id, vecto
       }
     }
     for (int i = 0; i < list.size(); ++i) {
-      t_seq.push_back(F::make_lvar(UNTYPED, lala::SymID(list[i]->id.c_str())));
+      t_seq.push_back(F::make_lvar(lala::SymID(list[i]->id.c_str())));
     }
     constraints.push_back(F::make_nary("tables", std::move(t_seq)));
   }else {
@@ -546,7 +546,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintExtension(string id, vecto
         // Stars are not added in the conjunction.
         if (!hasStar || tuples[i][j] != INT_MAX) {
           internal_seq.push_back(
-            F::make_binary(F::make_lvar(UNTYPED, lala::SymID(list[j]->id.c_str())), sig,
+            F::make_binary(F::make_lvar(lala::SymID(list[j]->id.c_str())), sig,
                            F::make_z(tuples[i][j])));
         }
       }
@@ -654,7 +654,7 @@ XCSP3_turbo_callbacks<Allocator>::F XCSP3_turbo_callbacks<Allocator>::make_formu
     case OSINH:
     case OCOSH:
     case OTANH: throw std::runtime_error("unsupported arithmetic operation");
-    case OVAR: return F::make_lvar(UNTYPED, SymID(static_cast<NodeVariable*>(node)->var.c_str()));
+    case OVAR: return F::make_lvar(SymID(static_cast<NodeVariable*>(node)->var.c_str()));
     case OPAR:
     case OLONG:
     case ORATIONAL: throw std::runtime_error("unsupported constant");
@@ -725,9 +725,9 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintPrimitive(string id, Order
   constraints.push_back(
     F::make_binary(
       F::make_binary(
-        F::make_lvar(UNTYPED, lala::SymID(x->id.c_str())),
+        F::make_lvar(lala::SymID(x->id.c_str())),
         lala::ZSUB,
-        F::make_lvar(UNTYPED, lala::SymID(y->id.c_str()))),
+        F::make_lvar(lala::SymID(y->id.c_str()))),
       convert(op),
       F::make_z(-k)));
 }
@@ -738,7 +738,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintPrimitive(string id, Order
     cout << "\n   constraint  " << id << ":" << x->id << " op " << k << "\n";
   }
   lala::SymID lvar(x->id.c_str());
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, lvar), convert(op), F::make_z(k)));
+  constraints.push_back(F::make_binary(F::make_lvar(lvar), convert(op), F::make_z(k)));
 }
 
 template<class Allocator>
@@ -798,9 +798,9 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintAlldifferent(string id, ve
   for(int i = 0; i < list.size() - 1; ++i) {
     for(int j = i+1; j < list.size(); ++j) {
       constraints.push_back(F::make_binary(
-        F::make_lvar(UNTYPED, lala::SymID(list[i]->id.c_str())),
+        F::make_lvar(lala::SymID(list[i]->id.c_str())),
         lala::ZNEQ,
-        F::make_lvar(UNTYPED, lala::SymID(list[j]->id.c_str()))
+        F::make_lvar(lala::SymID(list[j]->id.c_str()))
       ));
     }
   }
@@ -1669,7 +1669,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildConstraintCumulative(string id, vect
       // b_ij <=> s_i <= s_j < s_i + l_i
       auto left = F::make_binary(to_lala_logical_variable(origins[i]), lala::ZLEQ, to_lala_logical_variable(origins[j]));
       auto right = F::make_binary(to_lala_logical_variable(origins[j]), lala::ZLT, F::make_binary(to_lala_logical_variable(origins[i]), lala::ZADD, F::make_z(lengths[i])));
-      auto bij = F::make_lvar(UNTYPED, buildAuxVariableBoolean());
+      auto bij = F::make_lvar(buildAuxVariableBoolean());
       constraints.push_back(F::make_binary(bij, lala::EQUIV, F::make_binary(left, lala::AND, right)));
       sum.push_back(F::make_binary(F::make_z(heights[i]), lala::ZMUL, F::make_unary(lala::BOOL2INT, bij)));
     }
@@ -1763,7 +1763,7 @@ void XCSP3_turbo_callbacks<Allocator>::buildObjectiveMinimizeVariable(XVariable 
   if(debug) {
     cout << "\n    objective: minimize variable " << x << endl;
   }
-  constraints.push_back(F::make_unary(lala::MINIMIZE, F::make_lvar(UNTYPED, x->id.c_str())));
+  constraints.push_back(F::make_unary(lala::MINIMIZE, F::make_lvar(x->id.c_str())));
 }
 
 template<class Allocator>
@@ -1771,15 +1771,15 @@ void XCSP3_turbo_callbacks<Allocator>::buildObjectiveMaximizeVariable(XVariable 
   if(debug) {
     cout << "\n    objective: maximize variable " << x << endl;
   }
-  constraints.push_back(F::make_unary(lala::MAXIMIZE, F::make_lvar(UNTYPED, x->id.c_str())));
+  constraints.push_back(F::make_unary(lala::MAXIMIZE, F::make_lvar(x->id.c_str())));
 }
 
 template<class Allocator>
 void XCSP3_turbo_callbacks<Allocator>::buildObjective(lala::Sig optimization_kind, ExpressionObjective type, vector<XVariable *> &list, vector<int> &coefs) {
   battery::vector<F> sequences;
-  auto optVariable = F::make_lvar(UNTYPED, buildAuxVariableInteger());
+  auto optVariable = F::make_lvar(buildAuxVariableInteger());
   for(int i = 0; i < list.size(); i++) {
-    sequences.push_back(F::make_binary(F::make_lvar(UNTYPED, list[i]->id), lala::ZMUL, F::make_z(coefs[i])));
+    sequences.push_back(F::make_binary(F::make_lvar(list[i]->id), lala::ZMUL, F::make_z(coefs[i])));
   }
   constraints.push_back(F::make_binary(optVariable, lala::ZEQ, F::make_nary(lala::ZADD, sequences)));
   constraints.push_back(F::make_unary(optimization_kind, optVariable));
@@ -1814,9 +1814,9 @@ void XCSP3_turbo_callbacks<Allocator>::buildObjectiveMaximize(ExpressionObjectiv
 template<class Allocator>
 void XCSP3_turbo_callbacks<Allocator>::buildObjective(lala::Sig optimization_kind, ExpressionObjective type, vector<XVariable *> &list) {
   battery::vector<F> sequences;
-  auto optVariable = F::make_lvar(UNTYPED, buildAuxVariableInteger());
+  auto optVariable = F::make_lvar(buildAuxVariableInteger());
   for(int i = 0; i < list.size(); i++) {
-    sequences.push_back(F::make_lvar(UNTYPED, list[i]->id));
+    sequences.push_back(F::make_lvar(list[i]->id));
   }
   constraints.push_back(F::make_binary(optVariable, lala::ZEQ, F::make_nary(lala::ZADD, sequences)));
   constraints.push_back(F::make_unary(optimization_kind, optVariable));
@@ -1882,21 +1882,21 @@ XCSP3_turbo_callbacks<Allocator>::F XCSP3_turbo_callbacks<Allocator>::to_lala_fo
 
 template<class Allocator>
 XCSP3_turbo_callbacks<Allocator>::F XCSP3_turbo_callbacks<Allocator>::to_lala_logical_variable(XVariable *&variable) {
-  return F::make_lvar(UNTYPED, lala::SymID(variable->id.c_str()));
+  return F::make_lvar(lala::SymID(variable->id.c_str()));
 }
 
 template<class Allocator>
 XCSP3_turbo_callbacks<Allocator>::F XCSP3_turbo_callbacks<Allocator>::to_lala_logical_variable(const string &variable) {
-  return F::make_lvar(UNTYPED, lala::SymID(variable.c_str()));
+  return F::make_lvar(lala::SymID(variable.c_str()));
 }
 
 template <class Allocator>
 lala::SymID XCSP3_turbo_callbacks<Allocator>::buildAuxVariableInteger(size_t maxValue) {
   lala::SymID auxVar("aux_"+::std::to_string(auxiliaryVariables));
   auxiliaryVariables++;
-  variables.push_back(F::make_exists(UNTYPED, auxVar, lala::Sort<Allocator>::Int));
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, auxVar), lala::ZLEQ, F::make_z(maxValue)));
-  constraints.push_back(F::make_binary(F::make_lvar(UNTYPED, auxVar), lala::ZGEQ, F::make_z(0)));
+  variables.push_back(F::make_exists(auxVar, lala::Sort<Allocator>::Int));
+  constraints.push_back(F::make_binary(F::make_lvar(auxVar), lala::ZLEQ, F::make_z(maxValue)));
+  constraints.push_back(F::make_binary(F::make_lvar(auxVar), lala::ZGEQ, F::make_z(0)));
   return auxVar;
 }
 
@@ -1904,7 +1904,7 @@ template <class Allocator>
 lala::SymID XCSP3_turbo_callbacks<Allocator>::buildAuxVariableInteger() {
   lala::SymID auxVar("aux_"+::std::to_string(auxiliaryVariables));
   auxiliaryVariables++;
-  variables.push_back(F::make_exists(UNTYPED, auxVar, lala::Sort<Allocator>::Int));
+  variables.push_back(F::make_exists(auxVar, lala::Sort<Allocator>::Int));
   return auxVar;
 }
 
@@ -1912,7 +1912,7 @@ template <class Allocator>
 lala::SymID XCSP3_turbo_callbacks<Allocator>::buildAuxVariableBoolean() {
   lala::SymID auxVar("aux_"+::std::to_string(auxiliaryVariables));
   auxiliaryVariables++;
-  variables.push_back(F::make_exists(UNTYPED, auxVar, lala::Sort<Allocator>::Bool));
+  variables.push_back(F::make_exists(auxVar, lala::Sort<Allocator>::Bool));
   return auxVar;
 }
 

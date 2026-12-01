@@ -1,0 +1,144 @@
+=== XCSP3-CPP-Parser/instances/example.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=753a07370c7dde5d
+=== XCSP3-CPP-Parser/instances/obj.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=57d6250c79cac64a
+=== XCSP3-CPP-Parser/instances/tsp-25-843.xml
+parsed=yes roots=890843 bytes=42779760 formula=5fc6ecb5657f4bf8 output=bf71f64f568b94a6 error=cbf29ce484222325
+=== turbo/AztecDiamondSym-mini-03_c24.xml
+parsed=yes roots=122 bytes=1988 formula=b6e910564073d6bd output=b1ddc52ef3d4bf0a error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/abs.xml
+parsed=yes roots=5 bytes=80 formula=528db8dcaa1c0a41 output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/alldiff_list_tag.xml
+parsed=yes roots=14 bytes=212 formula=27f9bebea54ab5a5 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/array_1d.xml
+parsed=yes roots=21 bytes=380 formula=872c6aad4fdfe70e output=7f2cb1c3cab47c06 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/array_2d.xml
+parsed=yes roots=19 bytes=308 formula=1deb086b0e6a3864 output=a2080d458ab9d9de error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/array_domain_for.xml
+parsed=yes roots=13 bytes=256 formula=3ae51e9d978721c7 output=2d12e9cac9438848 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/array_slice.xml
+parsed=yes roots=19 bytes=380 formula=ce302a29d0499961 output=3f2854f45ad56a0b error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/block.xml
+parsed=yes roots=16 bytes=284 formula=b0b0bc7e1841ebc7 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/bool_eq_bool.xml
+parsed=yes roots=12 bytes=236 formula=345961f6366e4d6c output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/bool_in_arith.xml
+parsed=yes roots=13 bytes=344 formula=0cd547aacad9ca6e output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative.xml
+parsed=yes roots=63 bytes=2804 formula=4cb3f0802988b4d3 output=3f2854f45ad56a0b error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative_capacity_var.xml
+parsed=yes roots=29 bytes=1012 formula=aeba7d1aa743ff89 output=e6b764f57925b512 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative_four.xml
+parsed=yes roots=43 bytes=1836 formula=78ff21e0e1f4e9a1 output=b2c6ee90c2620682 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative_three.xml
+parsed=yes roots=27 bytes=1028 formula=9c35d8d13e5a7609 output=e29df0495bd3b6bd error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative_two.xml
+parsed=yes roots=15 bytes=460 formula=88bbbbbea6c958b7 output=fe670f25e7381fb3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/cumulative_zero_length.xml
+parsed=yes roots=18 bytes=520 formula=854c74f1424110ee output=e29df0495bd3b6bd error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/div_negative_divisor.xml
+parsed=yes roots=11 bytes=164 formula=18233c10f676cd71 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/div_truncated.xml
+parsed=yes roots=8 bytes=124 formula=07a911460ea51116 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/dom_list_holes.xml
+parsed=yes roots=4 bytes=92 formula=4eab946a28ce90da output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/dom_mixed_ranges.xml
+parsed=yes roots=4 bytes=84 formula=d37e0101366d3e36 output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/dom_negative_only.xml
+parsed=yes roots=10 bytes=196 formula=1e28b03e15143ceb output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/dom_singleton.xml
+parsed=yes roots=8 bytes=124 formula=62d8fd68b3d29d2e output=12b9252bd2377948 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_condition.xml
+parsed=yes roots=26 bytes=500 formula=5368e81206b7d66b output=cc337c08fb34eaa4 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_constants.xml
+parsed=yes roots=13 bytes=284 formula=f93071e11e00e0cb output=c431352b086a7965 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_constants_start.xml
+parsed=yes roots=14 bytes=340 formula=0836232e5ffb28a0 output=c431352b086a7965 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_index.xml
+parsed=yes roots=24 bytes=436 formula=0158ebe7f12bc980 output=822a81e1b0dccb81 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_index_range.xml
+parsed=yes roots=21 bytes=388 formula=7a4b77dde32f976c output=822a81e1b0dccb81 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_index_start1.xml
+parsed=yes roots=25 bytes=452 formula=3df4bc67c4aa9412 output=822a81e1b0dccb81 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_matrix.xml
+parsed=yes roots=21 bytes=692 formula=4b720472260305e2 output=b193ad74873ca30a error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_matrix_start.xml
+parsed=yes roots=22 bytes=768 formula=aca27206231b3ce8 output=b193ad74873ca30a error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_member.xml
+parsed=yes roots=13 bytes=292 formula=87777794cb18d728 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_rank_first.xml
+parsed=yes roots=39 bytes=804 formula=c9b43ea5fe3f3666 output=8133bd9f1e92986a error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_rank_last.xml
+parsed=yes roots=36 bytes=764 formula=fbc1d1ab0300b79f output=2c07ffb0f7f376d7 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/element_value_constant.xml
+parsed=yes roots=23 bytes=452 formula=fe1e03217d0cb7af output=cc337c08fb34eaa4 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_conflict.xml
+parsed=yes roots=12 bytes=328 formula=3c878670cfd733d0 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_conflict_star.xml
+parsed=yes roots=11 bytes=212 formula=bfb17de327a1d1ff output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_group.xml
+parsed=yes roots=26 bytes=688 formula=c4c557a91e75d719 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_group_unary_conflict.xml
+parsed=yes roots=18 bytes=368 formula=b3721f2440ebfac5 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_group_unary_mixed_domains.xml
+parsed=yes roots=15 bytes=368 formula=7ab6411c0081e2f8 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_group_unary_support.xml
+parsed=yes roots=15 bytes=428 formula=9471943d16bf4921 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_negative_values.xml
+parsed=yes roots=18 bytes=492 formula=aef4e1c7bd2d5bef output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_support.xml
+parsed=yes roots=20 bytes=588 formula=601c42c194db57f2 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_support_star.xml
+parsed=yes roots=21 bytes=552 formula=71f3fa983ca8a53b output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_unary_conflict.xml
+parsed=yes roots=6 bytes=100 formula=c2363862f07acb0f output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/ext_unary_support.xml
+parsed=yes roots=6 bytes=176 formula=136fc4f4d8dc608a output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/group_intension.xml
+parsed=yes roots=12 bytes=196 formula=0686671a5a6f7335 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/int_as_bool.xml
+parsed=yes roots=11 bytes=220 formula=673ebc6cef97c09a output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/large_values.xml
+parsed=yes roots=5 bytes=68 formula=13288e5150c8003e output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/logic_iff_imp.xml
+parsed=yes roots=14 bytes=320 formula=b0c56b50276dd657 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/logic_or_and.xml
+parsed=yes roots=10 bytes=276 formula=7e30babac6a10f88 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/logic_xor.xml
+parsed=yes roots=10 bytes=212 formula=366934d34a92b1f3 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/min_nary.xml
+parsed=yes roots=15 bytes=244 formula=826f5e34726d2d3d output=1c9f8b51c42ad356 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/mod_negative_divisor.xml
+parsed=yes roots=11 bytes=164 formula=4ab4e962eeb4529b output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/mod_truncated.xml
+parsed=yes roots=8 bytes=124 formula=8e5c479ed315d850 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/mul_negative.xml
+parsed=yes roots=8 bytes=124 formula=612e0d19f418738e output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/nested.xml
+parsed=yes roots=13 bytes=300 formula=ae38cad4ea7abc8c output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/obj_max_negative.xml
+parsed=yes roots=5 bytes=68 formula=3b2bb941f1827924 output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/obj_sum_bare.xml
+parsed=yes roots=10 bytes=196 formula=4715427a15f8ffb0 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_binary.xml
+parsed=yes roots=8 bytes=124 formula=b5644a71bda0423f output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_binary_offset.xml
+parsed=yes roots=8 bytes=124 formula=a4099d221e19d381 output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_binary_offset_negative.xml
+parsed=yes roots=8 bytes=124 formula=056a31d17644108a output=fe54ca1dcbaa57f3 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_ternary_sum.xml
+parsed=yes roots=11 bytes=216 formula=18425115d2417b97 output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_unary.xml
+parsed=yes roots=5 bytes=68 formula=2d70f406788c9c08 output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/prim_unary_reversed.xml
+parsed=yes roots=5 bytes=68 formula=b21f9c24f43dfd2f output=4b45b05fa750a2d9 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/sum_coeffs_negative.xml
+parsed=yes roots=13 bytes=308 formula=0f898ab4ff9cef5e output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/sum_condition_var.xml
+parsed=yes roots=13 bytes=236 formula=087091d53a3abb5a output=f44d4647dcd47d23 error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/sum_gt.xml
+parsed=yes roots=13 bytes=260 formula=410fc91dd376138b output=a100393773567fea error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/sum_var_coeffs.xml
+parsed=yes roots=16 bytes=308 formula=46bfe1224727681e output=1fdb9625c8c71f2c error=cbf29ce484222325
+=== turbo/benchmarks/test-must-pass/xcsp3/var_as.xml
+parsed=yes roots=6 bytes=156 formula=ac3b257b701bcb6d output=fe54ca1dcbaa57f3 error=cbf29ce484222325

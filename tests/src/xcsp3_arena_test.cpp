@@ -7,24 +7,17 @@
 #include <algorithm>
 #include "battery/allocator.hpp"
 #include "lala/XCSP3_parser.hpp"
+#include "golden.hpp"
 
 using namespace lala;
 namespace fs = std::filesystem;
 
 using Alloc = battery::standard_allocator;
-using F = TFormula<Alloc>;
 using Arena = FormulaArena<Alloc>;
 using Output = SolverOutput<Alloc>;
 using SortT = Sort<Alloc>;
 
 namespace {
-  /** The roots of an arena do not distinguish a conjunction of one conjunct from the conjunct. */
-  F as_roots(const F& f) {
-    if(f.is(F::Seq) && f.sig() == AND && f.seq().size() == 1) { return f.seq(0); }
-    if(f.is(F::Seq) && f.sig() == AND && f.seq().size() == 0) { return F::make_true(); }
-    return f;
-  }
-
   fs::path lattice_land() {
     return fs::current_path() / ".." / ".." / "..";
   }
@@ -79,46 +72,71 @@ namespace {
     return o;
   }
 
-  /** Both parsers agree on `file`: same exceptions, or the same formula and the same output variables. */
-  void expect_same(const std::string& file, TableDecomposition d = TableDecomposition::ELEMENTS) {
-    Output out1(Alloc{}, OutputType::XCSP), out2(Alloc{}, OutputType::XCSP);
-    battery::shared_ptr<F, Alloc> old;
+  /** The result of the parser on `file` with the decomposition `d`.
+   * In full, it is a text giving the error (if any), the formula and the output.
+   * Otherwise, it is a line where the texts are replaced by their digest, with the number of roots and the size of the arena. */
+  std::string parse_result(const std::string& file, TableDecomposition d, bool full) {
     Arena arena;
+    Output output(Alloc{}, OutputType::XCSP);
     bool ok = false;
-    Outcome o1 = run([&]() { old = parse_xcsp3<Alloc>(file, out1, d); });
-    Outcome o2 = run([&]() { ok = parse_xcsp3(file, arena, out2, d); });
-    ASSERT_EQ(o1.threw, o2.threw) << file << ": " << o1.error << " / " << o2.error;
-    EXPECT_EQ(o1.error, o2.error) << file;
-    if(!o1.threw) {
-      ASSERT_EQ(ok, static_cast<bool>(old)) << file;
-      if(ok) {
-        if(arena.roots().size() < 10000) {
-          EXPECT_TRUE(to_tformula(arena) == as_roots(*old)) << file;
-        }
-        // The same check, root by root: it locates a difference, and does not copy a large formula.
-        ASSERT_TRUE(old->is(F::Seq) && old->sig() == AND) << file;
-        ASSERT_EQ(arena.roots().size(), old->seq().size()) << file;
-        for(size_t i = 0; i < arena.roots().size(); ++i) {
-          if(!(to_tformula(arena, arena.roots()[i]) == old->seq(i))) {
-            ADD_FAILURE() << file << ": the root " << i << " differs.";
-            break;
-          }
-        }
-      }
-      EXPECT_EQ(describe(out1), describe(out2)) << file;
+    Outcome o = run([&]() { ok = parse_xcsp3(file, arena, output, d); });
+    bool parsed = !o.threw && ok;
+    std::string formula = parsed ? golden::captured_stdout([&]{ arena.print(); }) : "";
+    std::string out = parsed ? describe(output) : "";
+    if(full) {
+      return std::string("parsed: ") + (parsed ? "yes" : "no")
+        + "\nerror: " + o.error
+        + "\nformula:\n" + formula
+        + "\noutput: " + out;
     }
-    else {
-      EXPECT_EQ(arena.roots().size(), 0) << file;
-    }
+    return std::string("parsed=") + (parsed ? "yes" : "no")
+      + " roots=" + std::to_string(parsed ? arena.roots().size() : 0)
+      + " bytes=" + std::to_string(parsed ? arena.bytes() : 0)
+      + " formula=" + golden::digest(formula)
+      + " output=" + golden::digest(out)
+      + " error=" + golden::digest(o.error);
   }
 
-  /** The differential check on an instance given as a string, with the three decompositions of tables.
+  /** The results of the inline instances of the tests below, in full. */
+  golden::Golden& models_golden() {
+    static golden::Golden g("xcsp3_models.txt");
+    return g;
+  }
+
+  /** Check the results of the files against `golden_file`, as digests (keyed by their path relative to the directory `lattice-land`).
+   * The files that are not in the golden file are only parsed (unless the golden file is regenerated). */
+  void check_files_golden(const std::string& golden_file, const std::vector<std::string>& files) {
+    golden::Golden expected(golden_file);
+    bool update = std::getenv("LALA_UPDATE_GOLDEN") != nullptr;
+    size_t checked = 0;
+    for(const auto& file : files) {
+      std::string key = fs::path(file).lexically_relative(lattice_land()).string();
+      SCOPED_TRACE(key);
+      std::string result = parse_result(file, TableDecomposition::ELEMENTS, false);
+      if(update || expected.contains(key)) {
+        expected.check(key, result);
+        ++checked;
+      }
+    }
+    printf("[ INFO     ] %zu files checked against %s, %zu not in it.\n", checked, golden_file.c_str(), files.size() - checked);
+  }
+
+  /** The name of the decomposition `d`, in the keys of the golden files. */
+  std::string name_of(TableDecomposition d) {
+    switch(d) {
+      case TableDecomposition::ELEMENTS: return "elements";
+      case TableDecomposition::TABLE_PREDICATE: return "table_predicate";
+      case TableDecomposition::DISJUNCTIVE: return "disjunctive";
+    }
+    return "?";
+  }
+
+  /** The results of the instance `xml`, with the three decompositions of tables, are the ones pinned in `tests/golden/xcsp3_models.txt`.
    * `parses` tells whether the instance is supported, so that a test does not silently become a test of an error. */
   void expect_same_str(const std::string& name, const std::string& xml, bool parses = true) {
     std::string file = write_tmp("lala_xcsp3_arena_" + name + ".xml", xml);
     for(auto d : {TableDecomposition::ELEMENTS, TableDecomposition::TABLE_PREDICATE, TableDecomposition::DISJUNCTIVE}) {
-      SCOPED_TRACE(name + " (decomposition " + std::to_string(static_cast<int>(d)) + ")");
-      expect_same(file, d);
+      models_golden().check(name + " / " + name_of(d), parse_result(file, d, true));
     }
     // The string variant gives the same formula as the file variant.
     Arena a1, a2;
@@ -127,7 +145,10 @@ namespace {
     EXPECT_EQ(o1.threw, o2.threw) << name;
     EXPECT_EQ(o1.error, o2.error) << name;
     if(!o1.threw && !o2.threw) {
-      EXPECT_TRUE(to_tformula(a1) == to_tformula(a2)) << name;
+      ASSERT_EQ(a1.roots().size(), a2.roots().size()) << name;
+      for(size_t i = 0; i < a1.roots().size(); ++i) {
+        EXPECT_TRUE(a1.equal(a1.roots()[i], a2, a2.roots()[i])) << name << ": root " << i;
+      }
     }
     EXPECT_EQ(o2.threw, !parses) << name << ": " << o2.error;
   }
@@ -174,9 +195,10 @@ namespace {
   }
 }
 
-/* --- Differential tests on the instances of turbo and XCSP3-CPP-Parser --- */
+/* --- Golden tests on the instances of turbo, XCSP3-CPP-Parser and the competitions --- */
 
-TEST(XCSP3ArenaParser, SameAsTFormulaOnInstances) {
+/** The results on the instances of turbo and XCSP3-CPP-Parser are pinned in `tests/golden/xcsp3_instances.txt`. */
+TEST(XCSP3ArenaParser, GoldenInstances) {
   fs::path must_pass = lattice_land() / "turbo" / "benchmarks" / "test-must-pass" / "xcsp3";
   if(!fs::exists(must_pass)) {
     GTEST_SKIP() << "turbo's instances not found";
@@ -186,43 +208,20 @@ TEST(XCSP3ArenaParser, SameAsTFormulaOnInstances) {
   for(const auto& f : xml_files(lattice_land() / "turbo", false)) { files.push_back(f); }
   for(const auto& f : xml_files(lattice_land() / "XCSP3-CPP-Parser" / "instances", false)) { files.push_back(f); }
   for(const auto& f : xml_files(lattice_land() / "XCSP3-CPP-Parser" / "samples", false)) { files.push_back(f); }
-  for(const auto& file : files) {
-    expect_same(file);
-  }
-  printf("[ INFO     ] %zu files compared.\n", files.size());
+  check_files_golden("xcsp3_instances.txt", files);
 }
 
-/** The instances of the XCSP3 competitions in turbo (`benchmarks/xcsp3-challenge`, the uncompressed `.xml` files), up to `LALA_XCSP3_MAX_BYTES` bytes (default: 8KB, about 150 files and 10s in Debug).
- * The size of a file is a poor estimate of the size of its formula (e.g., a 80KB instance with a group of large tables takes several GB as a `TFormula`), so the default is small.
- * `LALA_XCSP3_FILE` compares this file only (e.g., to run each file in its own process, with a limit on the memory). */
-TEST(XCSP3ArenaParser, SameAsTFormulaOnCompetitionInstances) {
-  std::vector<std::string> files;
-  if(const char* file = std::getenv("LALA_XCSP3_FILE")) {
-    files.push_back(file);
+/** The results on the instances of the XCSP3 competitions in turbo (`benchmarks/xcsp3-challenge`, the uncompressed `.xml` files) up to 8KB are pinned in `tests/golden/xcsp3_competition.txt`.
+ * The size of a file is a poor estimate of the size of its formula (e.g., a 80KB instance with a group of large tables takes several GB), so the limit is small. */
+TEST(XCSP3ArenaParser, GoldenCompetitionInstances) {
+  fs::path dir = lattice_land() / "turbo" / "benchmarks" / "xcsp3-challenge";
+  if(!fs::exists(dir)) {
+    GTEST_SKIP() << "turbo's competition instances not found";
   }
-  else {
-    fs::path dir = lattice_land() / "turbo" / "benchmarks" / "xcsp3-challenge";
-    if(!fs::exists(dir)) {
-      GTEST_SKIP() << "turbo's competition instances not found";
-    }
-    uintmax_t max_bytes = 8000;
-    if(const char* env = std::getenv("LALA_XCSP3_MAX_BYTES")) {
-      max_bytes = std::strtoull(env, nullptr, 10);
-    }
-    files = xml_files(dir, true, max_bytes);
-  }
-  bool verbose = std::getenv("LALA_XCSP3_VERBOSE") != nullptr;
-  for(const auto& file : files) {
-    if(verbose) {
-      printf("[ FILE     ] %s\n", file.c_str());
-      fflush(stdout);
-    }
-    expect_same(file);
-  }
-  printf("[ INFO     ] %zu files compared.\n", files.size());
+  check_files_golden("xcsp3_competition.txt", xml_files(dir, true, 8000));
 }
 
-/* --- Differential tests on small instances, one per family of callbacks --- */
+/* --- Small instances, one per family of callbacks --- */
 
 TEST(XCSP3ArenaParser, Variables) {
   expect_same_str("variables", instance(
@@ -455,7 +454,6 @@ TEST(XCSP3ArenaParser, UnsupportedConstraints) {
 }
 
 TEST(XCSP3ArenaParser, MissingFile) {
-  expect_same("/nonexistent/file.xml");
   Arena a;
   Outcome o = run([&]() { parse_xcsp3("/nonexistent/file.xml", a); });
   EXPECT_TRUE(o.threw);

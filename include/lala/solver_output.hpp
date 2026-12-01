@@ -6,6 +6,7 @@
 #include <functional>
 #include <peglib.h>
 #include <lala/logic/ast.hpp>
+#include <lala/logic/formula_arena.hpp>
 
 namespace lala {
 
@@ -69,7 +70,10 @@ public:
     , output_arrays(other.output_arrays, allocator),type(other.type)
   {}
 
-  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv) {
+private:
+  /** `to_set(sv[i])` is the `i`-th dimension of the array (a set of integers), as a `TFormula` or a `Term`. */
+  template <class ToSet>
+  void add_array_var_impl(const std::string& name, SymID var_name, const peg::SemanticValues& sv, ToSet&& to_set) {
     int idx = -1;
     auto array_name = bstring(name.data());
     for(int i = 0; i < output_arrays.size(); ++i) {
@@ -83,7 +87,7 @@ public:
       idx = static_cast<int>(output_arrays.size()) - 1;
       // Add the dimension of the array.
       for(int i = 0; i < sv.size(); ++i) {
-        auto range = std::any_cast<F>(sv[i]);
+        auto range = to_set(sv[i]);
         for(int j = 0; j < range.s().size(); ++j) {
           const auto& itv = range.s()[j];
           battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(battery::get<0>(itv).z(), battery::get<1>(itv).z()));
@@ -91,6 +95,18 @@ public:
       }
     }
     battery::get<3>(output_arrays[idx]).push_back(var_name);
+  }
+
+public:
+  /** The dimensions of the array in `sv` are formulas (`FlatZincParser`). */
+  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv) {
+    add_array_var_impl(name, var_name, sv, [](const std::any& any) { return std::any_cast<F>(any); });
+  }
+
+  /** The dimensions of the array in `sv` are terms of `arena` (`FlatZincArenaParser`). */
+  template <class Alloc2>
+  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv, const FormulaArena<Alloc2>& arena) {
+    add_array_var_impl(name, var_name, sv, [&arena](const std::any& any) { return Term<Alloc2>(arena, std::any_cast<Ref>(any)); });
   }
 
   void add_var(SymID var_name) {

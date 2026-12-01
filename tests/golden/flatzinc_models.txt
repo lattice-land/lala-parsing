@@ -1,0 +1,1485 @@
+=== array_bool
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% var bs[1]:B ∧ 
+% var bs[2]:B ∧ 
+% var bs[3]:B ∧ 
+% a ∧ 
+% b ∧ 
+% c ∧ 
+% (c ⇔ (a ∧ b)) ∧ 
+% (a ⇔ (bs[1] ∧ bs[2] ∧ bs[3])) ∧ 
+% (a ∨ b ∨ c) ∧ 
+% (c ⇔ (a ∨ b)) ∧ 
+% (bs[1] ∨ bs[2] ∨ bs[3]) ∧ 
+% (a ⊕ b ⊕ c) ∧ 
+% (c ⇔ (a ⊕ b)))
+output:
+
+types: 
+=== bool
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (bool2int(a) = x) ∧ 
+% (a ⇔ b) ∧ 
+% (a ⇒ b) ∧ 
+% ¬(a) ∧ 
+% b ∧ 
+% (a ⇒ b) ∧ 
+% (a ⇔ b ⇔ c) ∧ 
+% ((a ⇒ b) ⇔ c) ∧ 
+% ((¬(a) ∧ b) ⇔ c) ∧ 
+% ((a ∧ b) ⇔ c) ∧ 
+% a ∧ 
+% b ∧ 
+% ((a ∨ b) ⇔ c) ∧ 
+% ((a ∨ b) ⇔ false) ∧ 
+% (a ⊕ b) ∧ 
+% ¬(a) ∧ 
+% (a ⊕ b) ∧ 
+% ((a ⊕ b) ⇔ c) ∧ 
+% a ∧ 
+% b ∧ 
+% c ∧ 
+% (a ∨ b) ∧ 
+% (a ⇔ b ⇔ c) ∧ 
+% ((a ∧ b) ⇔ c) ∧ 
+% (a ⇔ b ⇔ c) ∧ 
+% ((a ∨ b) ⇔ ¬(c)) ∧ 
+% a ∧ 
+% b ∧ 
+% c ∧ 
+% ¬(a) ∧ 
+% b ∧ 
+% c ∧ 
+% ((a ⊕ b) ⇔ c))
+output:
+
+types: 
+=== bool_clause
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% var bs[1]:B ∧ 
+% var bs[2]:B ∧ 
+% (a ∨ b ∨ ¬(c)) ∧ 
+% (¬(a) ∨ ¬(b)) ∧ 
+% ∨(a) ∧ 
+% (bs[1] ∨ bs[2] ∨ ¬(a)) ∧ 
+% (a ⇔ (a ∨ b ∨ ¬(c))) ∧ 
+% (true ⇔ (a ∨ ¬(b) ∨ ¬(c))))
+output:
+
+types: 
+=== bool_lin
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (((1 * bool2int(a)) + (2 * bool2int(b))) = 2) ∧ 
+% (((1 * bool2int(a)) + (1 * bool2int(b)) + (1 * bool2int(c))) ≤ 1) ∧ 
+% ((1 * bool2int(a)) ≠ 0) ∧ 
+% (c ⇔ (((1 * bool2int(a)) + (1 * bool2int(b))) = 1)) ∧ 
+% (c ⇔ (((1 * bool2int(a)) + (1 * bool2int(b))) ≤ 1)) ∧ 
+% (c ⇔ (((1 * bool2int(a)) + (1 * bool2int(b))) ≠ 1)))
+output:
+
+types: 
+=== compressed_table
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% ((x ∈ {[1..2]}) ∨ ((x ∈ {[3..5]}) ∧ (y ∈ {7}))))
+output:
+
+types: 
+=== element
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% var vs[1]:Z ∧ 
+% var vs[2]:Z ∧ 
+% var vs[3]:Z ∧ 
+% var bvs[1]:B ∧ 
+% var bvs[2]:B ∧ 
+% var fvs[1]:R ∧ 
+% var fvs[2]:R ∧ 
+% var svs[1]:S(Z) ∧ 
+% (svs[1] ∈ {[{}..{[1..3]}]}) ∧ 
+% var svs[2]:S(Z) ∧ 
+% (svs[2] ∈ {[{}..{[1..3]}]}) ∧ 
+% ((x = 1) ⇒ (1 = y)) ∧ 
+% ((x = 2) ⇒ (2 = y)) ∧ 
+% ((x = 3) ⇒ (3 = y)) ∧ 
+% ((x = 1) ⇒ (4 = y)) ∧ 
+% ((x = 2) ⇒ (5 = y)) ∧ 
+% ((x = 3) ⇒ (6 = y)) ∧ 
+% ((x = 1) ⇒ (vs[1] = y)) ∧ 
+% ((x = 2) ⇒ (vs[2] = y)) ∧ 
+% ((x = 3) ⇒ (vs[3] = y)) ∧ 
+% ((x = 1) ⇒ (y = y)) ∧ 
+% ((x = 2) ⇒ (z = y)) ∧ 
+% ((x = 3) ⇒ (3 = y)) ∧ 
+% ((x = 1) ⇒ (true ⇔ a)) ∧ 
+% ((x = 2) ⇒ (false ⇔ a)) ∧ 
+% ((x = 1) ⇒ (bvs[1] ⇔ a)) ∧ 
+% ((x = 2) ⇒ (bvs[2] ⇔ a)) ∧ 
+% ((x = 1) ⇒ (1.50000000000000000000000000000000000000000000000000 =. f)) ∧ 
+% ((x = 2) ⇒ (2.50000000000000000000000000000000000000000000000000 =. f)) ∧ 
+% ((x = 1) ⇒ (fvs[1] =. f)) ∧ 
+% ((x = 2) ⇒ (fvs[2] =. f)) ∧ 
+% ((x = 1) ⇒ ({[1..2]} = s)) ∧ 
+% ((x = 2) ⇒ ({[3..5]} = s)) ∧ 
+% ((x = 1) ⇒ (svs[1] = s)) ∧ 
+% ((x = 2) ⇒ (svs[2] = s)))
+output:
+
+types: 
+=== err:access_index
+parsed: no
+messages:
+14:47:Given `a[b]`, `b` must be an integer or an integer parameter.
+14:47:Given `a[b]`, `b` must be an integer or an integer parameter.
+
+formula:
+
+output:
+
+types: 
+=== err:access_index_param
+parsed: no
+messages:
+14:63:Given `a[b]`, `b` must be an integer or an integer parameter.
+14:63:Given `a[b]`, `b` must be an integer or an integer parameter.
+
+formula:
+
+output:
+
+types: 
+=== err:after_success
+parsed: no
+messages:
+14:37:Unknown predicate `foo`
+
+formula:
+
+output:
+
+types: 
+=== err:arity_array_bool
+parsed: no
+messages:
+14:12:`array_bool_and` expects 1 (or 2 if reified) parameters, but we got `3` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:arity_binary
+parsed: no
+messages:
+14:12:The symbol `≤` expects `2` parameters, but we got `1` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_binary_fun_eq
+parsed: no
+messages:
+14:12:The symbol `+` expects `2` parameters, but we got `1` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_bool2int
+parsed: no
+messages:
+14:12:The symbol `bool2int` expects `1` parameters, but we got `0` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_bool_lt
+parsed: no
+messages:
+14:12:The symbol `∧` expects `2` parameters, but we got `1` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_bool_lt_reif
+parsed: no
+messages:
+14:12:The symbol `∧` expects `3` parameters, but we got `2` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_clause
+parsed: no
+messages:
+14:12:`bool_clause` expects 2 (or 3 if reified) parameters, but we got `1` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:arity_element
+parsed: no
+messages:
+14:12:`array_int_element` expects 3 parameters, but we got `2` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:arity_int2float
+parsed: no
+messages:
+14:12:The symbol `int2real` expects `1` parameters, but we got `2` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_lin
+parsed: no
+messages:
+14:12:`int_lin_le` expects 3 (or 4 if reified) parameters, but we got `2` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:arity_log
+parsed: no
+messages:
+14:12:The symbol `log` expects `1` parameters, but we got `0` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_min
+parsed: no
+messages:
+14:12:The symbol `min` expects `2` parameters, but we got `1` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_unary_fun
+parsed: no
+messages:
+14:12:The symbol `¬` expects `1` parameters, but we got `4` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:arity_unary_fun_eq
+parsed: no
+messages:
+14:12:The symbol `abs` expects `1` parameters, but we got `0` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:compressed_table_cell
+parsed: no
+messages:
+14:12:`turbo_fzn_compressed_table_int` expects each cell to be a set.
+
+formula:
+
+output:
+
+types: 
+=== err:duplicate_param
+parsed: no
+messages:
+14:13:Parameter `n` already declared.
+
+formula:
+
+output:
+
+types: 
+=== err:duplicate_param_array
+parsed: no
+messages:
+14:13:Parameter `n` already declared.
+
+formula:
+
+output:
+
+types: 
+=== err:fun_call_array
+parsed: no
+messages:
+14:12:Expects an array or the name of an array.
+
+formula:
+
+output:
+
+types: 
+=== err:lin_sizes
+parsed: no
+messages:
+14:12:`int_lin_le` expects arrays of the same size.
+
+formula:
+
+output:
+
+types: 
+=== err:not_a_bool_param
+parsed: no
+messages:
+14:12:Expects a Boolean parameter.
+
+formula:
+
+output:
+
+types: 
+=== err:not_an_array
+parsed: no
+messages:
+14:12:Expects an array or the name of an array.
+
+formula:
+
+output:
+
+types: 
+=== err:set_mixed
+parsed: no
+messages:
+14:5:Elements in a set are expected to be all of the same type.
+14:5:Elements in a set are expected to be all of the same type.
+14:1:We only allow type-value of variables to be of type Set.
+
+formula:
+
+output:
+
+types: 
+=== err:silent_then_error
+parsed: no
+messages:
+14:50:The symbol `≤` expects `2` parameters, but we got `1` parameters.
+
+formula:
+
+output:
+
+types: 
+=== err:syntax_garbage
+parsed: no
+messages:
+14:26: syntax error, unexpected '@', expecting 'float', 'real', 'bool', 'set', 'array', 'constraint', 'solve', '%'.
+
+formula:
+
+output:
+
+types: 
+=== err:syntax_missing_semicolon
+parsed: no
+messages:
+14:24: syntax error, expecting ';'.
+
+formula:
+
+output:
+
+types: 
+=== err:table_arity
+parsed: no
+messages:
+14:12:`turbo_fzn_table_int` expects 3 parameters, but we got `2` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:table_bool
+parsed: no
+messages:
+14:12:`turbo_fzn_table_bool` expects 2 parameters, but we got `3` parameters
+
+formula:
+
+output:
+
+types: 
+=== err:table_cell
+parsed: no
+messages:
+14:12:`turbo_fzn_table_int` expects each cell to be an integer, a set or a Boolean.
+
+formula:
+
+output:
+
+types: 
+=== err:table_size
+parsed: no
+messages:
+14:12:`turbo_fzn_table_int` expects the number of variables is equal to the number of columns of the table (or twice for basic tables).
+
+formula:
+
+output:
+
+types: 
+=== err:undeclared_bool_param
+parsed: no
+messages:
+14:12:Undeclared parameter `q`.
+
+formula:
+
+output:
+
+types: 
+=== err:undeclared_param_in_set
+parsed: no
+messages:
+14:22:Undeclared parameter `p`.
+14:22:Undeclared parameter `p`.
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_array
+parsed: no
+messages:
+14:12:Unknown array parameter `cs`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_array_bool
+parsed: no
+messages:
+14:12:Unknown array parameter `bs`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_array_clause
+parsed: no
+messages:
+14:12:Unknown array parameter `bs`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_array_element
+parsed: no
+messages:
+14:12:Unknown array parameter `vs`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_array_min
+parsed: no
+messages:
+14:12:Unknown array parameter `vs`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_function
+parsed: no
+messages:
+14:19:Unknown function or predicate symbol `foo`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_nested_function
+parsed: no
+messages:
+14:31:Unknown function or predicate symbol `foo`
+
+formula:
+
+output:
+
+types: 
+=== err:unknown_predicate
+parsed: no
+messages:
+14:12:Unknown predicate `foo`
+
+formula:
+
+output:
+
+types: 
+=== err:var_type_value
+parsed: no
+messages:
+14:1:We only allow type-value of variables to be of type Set.
+
+formula:
+
+output:
+
+types: 
+=== err:var_type_value_int
+parsed: no
+messages:
+14:1:We only allow type-value of variables to be of type Set.
+14:1:We only allow type-value of variables to be of type Set.
+
+formula:
+
+output:
+
+types: 
+=== float_cmp
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (f =. g) ∧ 
+% (f ≤. 1.50000000000000000000000000000000000000000000000000) ∧ 
+% (f ≠. g) ∧ 
+% (f <. [-0.00200000000000000004163336342344337026588618755341..-0.00199999999999999960795249442924159666290506720543]) ∧ 
+% ((f =. g) ⇔ a) ∧ 
+% ((f ≤. g) ⇔ a) ∧ 
+% ((f ≠. g) ⇔ a) ∧ 
+% (f <. g) ∧ 
+% (f ≥. 0.50000000000000000000000000000000000000000000000000) ∧ 
+% (f ≤. 1.50000000000000000000000000000000000000000000000000) ∧ 
+% (((f ≥. 0.50000000000000000000000000000000000000000000000000) ∧ (f ≤. 1.50000000000000000000000000000000000000000000000000)) ⇔ a) ∧ 
+% (f ≤. inf) ∧ 
+% (-inf ≤. f) ∧ 
+% (f =. [0.09999999999999999167332731531132594682276248931885..0.10000000000000000555111512312578270211815834045410]))
+output:
+
+types: 
+=== float_fun
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (abs.(f) =. g) ∧ 
+% (-.(f) =. g) ∧ 
+% ((f +. g) =. h) ∧ 
+% ((f -. g) =. h) ∧ 
+% ((f *. g) =. h) ∧ 
+% ((f / g) =. h) ∧ 
+% (acos(f) =. g) ∧ 
+% (acosh(f) =. g) ∧ 
+% (asin(f) =. g) ∧ 
+% (asinh(f) =. g) ∧ 
+% (atan(f) =. g) ∧ 
+% (atanh(f) =. g) ∧ 
+% (cos(f) =. g) ∧ 
+% (cosh(f) =. g) ∧ 
+% (sin(f) =. g) ∧ 
+% (sinh(f) =. g) ∧ 
+% (tan(f) =. g) ∧ 
+% (tanh(f) =. g) ∧ 
+% (exp(f) =. g) ∧ 
+% (ln(f) =. g) ∧ 
+% (log(f, 10.00000000000000000000000000000000000000000000000000) =. g) ∧ 
+% (log(f, 2.00000000000000000000000000000000000000000000000000) =. g) ∧ 
+% (sqrt(f) =. g) ∧ 
+% ((f ^. g) =. h) ∧ 
+% (min.(f, g) =. h) ∧ 
+% (max.(f, g) =. h) ∧ 
+% (int2real(x) =. f))
+output:
+
+types: 
+=== float_fun_calls
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% ((f +. g) ≤. 1.50000000000000000000000000000000000000000000000000) ∧ 
+% (abs.(f) =. -.(g)) ∧ 
+% ((f -. (g *. h)) =. (f / g)) ∧ 
+% (sin(f) =. cos(g)) ∧ 
+% (tan(f) =. atan(g)) ∧ 
+% (asin(f) =. acos(g)) ∧ 
+% (sinh(f) =. cosh(g)) ∧ 
+% (tanh(f) =. atanh(g)) ∧ 
+% (asinh(f) =. acosh(g)) ∧ 
+% (exp(f) =. ln(g)) ∧ 
+% (log(f, 10.00000000000000000000000000000000000000000000000000) =. log(g, 2.00000000000000000000000000000000000000000000000000)) ∧ 
+% (sqrt(f) =. (g ^. 2.00000000000000000000000000000000000000000000000000)) ∧ 
+% (min.(f, g) =. max.(g, h)) ∧ 
+% (int2real(x) =. f))
+output:
+
+types: 
+=== float_lin
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (((1.00000000000000000000000000000000000000000000000000 *. f) +. (2.50000000000000000000000000000000000000000000000000 *. g)) =. 6.00000000000000000000000000000000000000000000000000) ∧ 
+% (([0.09999999999999999167332731531132594682276248931885..0.10000000000000000555111512312578270211815834045410] *. f) ≤. [0.29999999999999998889776975374843459576368331909180..0.30000000000000004440892098500626161694526672363281]) ∧ 
+% (((1.00000000000000000000000000000000000000000000000000 *. f) +. (-1.00000000000000000000000000000000000000000000000000 *. g)) ≠. 0.00000000000000000000000000000000000000000000000000) ∧ 
+% (a ⇔ (((1.00000000000000000000000000000000000000000000000000 *. f) +. (1.00000000000000000000000000000000000000000000000000 *. g)) =. 2.00000000000000000000000000000000000000000000000000)) ∧ 
+% (b ⇔ (((1.00000000000000000000000000000000000000000000000000 *. f) +. (1.00000000000000000000000000000000000000000000000000 *. g)) ≤. 2.00000000000000000000000000000000000000000000000000)) ∧ 
+% (c ⇔ (((1.00000000000000000000000000000000000000000000000000 *. f) +. (1.00000000000000000000000000000000000000000000000000 *. g)) ≠. 2.00000000000000000000000000000000000000000000000000)))
+output:
+
+types: 
+=== int_cmp
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (x ≤ y) ∧ 
+% (x < 5) ∧ 
+% (x ≥ -3) ∧ 
+% (5 > x) ∧ 
+% (x = y) ∧ 
+% (x ≠ y))
+output:
+
+types: 
+=== int_fun
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (abs(x) = y) ∧ 
+% (-(x) = y) ∧ 
+% ((x tdiv y) = z) ∧ 
+% ((x ediv y) = z) ∧ 
+% ((x tdiv y) = z) ∧ 
+% ((x cdiv y) = z) ∧ 
+% ((x fdiv y) = z) ∧ 
+% ((x tmod y) = z) ∧ 
+% ((x emod y) = z) ∧ 
+% ((x tmod y) = z) ∧ 
+% ((x cmod y) = z) ∧ 
+% ((x fmod y) = z) ∧ 
+% ((x + y) = z) ∧ 
+% ((x - y) = z) ∧ 
+% ((x ^ y) = z) ∧ 
+% ((x * y) = z) ∧ 
+% (max(x, y) = z) ∧ 
+% (min(x, y) = z))
+output:
+
+types: 
+=== int_fun_calls
+parsed: no
+messages:
+24:47: syntax error, unexpected '(', expecting ']'.
+
+formula:
+
+output:
+
+types: 
+=== int_fun_calls_flat
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% ((x + y) ≤ 5) ∧ 
+% (abs(x) = -(y)) ∧ 
+% ((x + y + (y * z)) ≤ max(x, min(y, z))) ∧ 
+% ((x tdiv y) = (x tmod z)) ∧ 
+% ((x ediv y) = (x fdiv z)) ∧ 
+% ((x cdiv y) = (x tdiv z)) ∧ 
+% ((x - y) = (x ^ 2)) ∧ 
+% (bool2int(a) ≤ (x + 1)) ∧ 
+% (((x + y) = z) ⇔ a) ∧ 
+% ((x ≤ y) ⇔ (y < z)))
+output:
+
+types: 
+=== int_lin
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (((1 * x) + (2 * y) + (3 * z)) = 6) ∧ 
+% (((2 * x) + (3 * y)) ≤ 5) ∧ 
+% ((-1 * x) ≠ 0) ∧ 
+% (a ⇔ (((1 * x) + (1 * y)) = 2)) ∧ 
+% (b ⇔ (((1 * x) + (-1 * y)) ≤ 0)) ∧ 
+% (true ⇔ (((1 * x) + (1 * y)) ≠ 0)) ∧ 
+% (+ ≤ 0) ∧ 
+% (((3000000000 * x) + (1 * y)) ≤ 4000000000))
+output:
+
+types: 
+=== int_reif
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% ((x = y) ⇔ a) ∧ 
+% ((x ≤ 5) ⇔ a) ∧ 
+% ((x < y) ⇔ b) ∧ 
+% ((x ≠ y) ⇔ c) ∧ 
+% (x = y) ∧ 
+% (x ≤ y) ∧ 
+% ((x ≠ y) ⇔ false))
+output:
+
+types: 
+=== min_max
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% var vs[1]:Z ∧ 
+% var vs[2]:Z ∧ 
+% var vs[3]:Z ∧ 
+% var fvs[1]:R ∧ 
+% var fvs[2]:R ∧ 
+% (x = min(y, z, 4)) ∧ 
+% (x = max(vs[1], vs[2], vs[3])) ∧ 
+% (f =. min.(g, h)) ∧ 
+% (f =. max.(fvs[1], fvs[2])))
+output:
+
+types: 
+=== raw:abstract
+parsed: yes
+messages:
+% WARNING: Annotation abstract is only supported on variable declarations, it was ignored on a constraint.
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% (y ∈ {[1..10]}) ∧ 
+% var z:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ y) ∧ 
+% (y ≤ z))
+output:
+a=array1d(1..3,[a[1],a[2],a[3]]);
+
+types: a[1]=2;a[2]=2;a[3]=2;x=0;y=3;
+=== raw:annotations
+parsed: yes
+messages:
+% WARNING: Annotation domain is unknown and was ignored.
+% WARNING: Annotation foo is unknown and was ignored.
+% WARNING: Annotation bar is unknown and was ignored.
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% (x = y) ∧ 
+% (x ≤ y))
+output:
+
+types: 
+=== raw:array_access_param_index
+parsed: yes
+messages:
+
+formula:
+% (var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% var x:Z ∧ 
+% (x ≤ a[2]) ∧ 
+% (a[1] ≤ a[3]))
+output:
+
+types: 
+=== raw:arrays
+parsed: yes
+messages:
+
+formula:
+% (var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% var b[1]:Z ∧ 
+% (b[1] ∈ {[1..5]}) ∧ 
+% var b[2]:Z ∧ 
+% (b[2] ∈ {[1..5]}) ∧ 
+% var b[3]:Z ∧ 
+% (b[3] ∈ {[1..5]}) ∧ 
+% var c[1]:B ∧ 
+% var c[2]:B ∧ 
+% (c[1] ⇔ true) ∧ 
+% (c[2] ⇔ false) ∧ 
+% var x:Z ∧ 
+% var y:Z ∧ 
+% var d[1]:Z ∧ 
+% var d[2]:Z ∧ 
+% var d[3]:Z ∧ 
+% (d[1] = x) ∧ 
+% (d[2] = 5) ∧ 
+% (d[3] = y) ∧ 
+% var e[1]:S(Z) ∧ 
+% (e[1] ∈ {[{}..{[1..3]}]}) ∧ 
+% var e[2]:S(Z) ∧ 
+% (e[2] ∈ {[{}..{[1..3]}]}) ∧ 
+% var f[1]:Z ∧ 
+% (f[1] ∈ {[0..2147483647]}) ∧ 
+% var f[2]:Z ∧ 
+% (f[2] ∈ {[0..2147483647]}) ∧ 
+% (f[1] = x) ∧ 
+% (f[2] = 3000000000))
+output:
+b=array1d(1..3,[b[1],b[2],b[3]]);
+
+types: 
+=== raw:comments
+parsed: yes
+messages:
+
+formula:
+% var x:Z
+output:
+
+types: 
+=== raw:only_solve
+parsed: yes
+messages:
+
+formula:
+% true
+output:
+
+types: 
+=== raw:output
+parsed: yes
+messages:
+% WARNING: Annotation output_var is unknown and was ignored.
+
+formula:
+% (var x:Z ∧ 
+% (x ∈ {[1..3]}) ∧ 
+% var b:B ∧ 
+% var m[1]:Z ∧ 
+% var m[2]:Z ∧ 
+% var m[3]:Z ∧ 
+% var m[4]:Z ∧ 
+% var m[5]:Z ∧ 
+% var m[6]:Z ∧ 
+% var ss[1]:S(Z) ∧ 
+% (ss[1] ∈ {[{}..{[1..3]}]}) ∧ 
+% var ss[2]:S(Z) ∧ 
+% (ss[2] ∈ {[{}..{[1..3]}]}) ∧ 
+% (x ≤ 2))
+output:
+x=x;
+b=b;
+m=array2d(1..2,1..3,[m[1],m[2],m[3],m[4],m[5],m[6]]);
+ss=array1d(1..2,[ss[1],ss[2]]);
+
+types: 
+=== raw:params
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var b:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var s:S(Z) ∧ 
+% (((1 * x) + (2 * y) + (3 * z)) ≤ n) ∧ 
+% (((1 * x) + (2 * y) + (3 * z)) = n) ∧ 
+% (((1000000000 * x) + (2000000000 * y) + (3000000000 * z)) ≤ n) ∧ 
+% (((1000000000 * z) + (2000000000 * y) + (3000000000 * x)) ≤ n) ∧ 
+% (x ≤ 2) ∧ 
+% (x ≤ big[5]) ∧ 
+% (x ∈ S) ∧ 
+% (y ∈ R) ∧ 
+% (s = {[1..2]}) ∧ 
+% (b ⇔ t) ∧ 
+% (b ⇔ false) ∧ 
+% (((1.50000000000000000000000000000000000000000000000000 *. f) +. (2.50000000000000000000000000000000000000000000000000 *. g)) ≤. c) ∧ 
+% (f ≤. 1.50000000000000000000000000000000000000000000000000) ∧ 
+% (z ∈ {5, 7}) ∧ 
+% ((x = 1) ⇒ (1 = y)) ∧ 
+% ((x = 2) ⇒ (2 = y)) ∧ 
+% ((x = 3) ⇒ (3 = y)) ∧ 
+% (x = max(1, 2, 3)))
+output:
+
+types: 
+=== raw:predicate_decl
+parsed: yes
+messages:
+
+formula:
+% var x:Z
+output:
+
+types: 
+=== raw:search
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var b:B ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% search(input_order, indomain_min, x, y))
+output:
+
+types: 
+=== raw:seq_search
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var b:B ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% search(first_fail, indomain_max, a[1], a[2]) ∧ 
+% search(input_order, indomain_min, b) ∧ 
+% search(smallest, indomain_split, x) ∧ 
+% search(largest, indomain_median, y) ∧ 
+% minimize(x))
+output:
+
+types: 
+=== raw:set_of_int
+parsed: yes
+messages:
+
+formula:
+% (var s:S(Z) ∧ 
+% var ss:S(S(Z)))
+output:
+
+types: 
+=== raw:set_var
+parsed: yes
+messages:
+
+formula:
+% (var s:S(Z) ∧ 
+% (s ∈ {[{}..{[1..5]}]}))
+output:
+
+types: 
+=== raw:set_var_literal
+parsed: yes
+messages:
+
+formula:
+% (var s:S(Z) ∧ 
+% (s ∈ {[{}..{1, [3..4]}]}))
+output:
+
+types: 
+=== raw:several_search
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% search(input_order, indomain_min, x) ∧ 
+% search(input_order, indomain_max, y) ∧ 
+% maximize(y))
+output:
+
+types: 
+=== raw:single_array_0
+parsed: yes
+messages:
+
+formula:
+% true
+output:
+
+types: 
+=== raw:single_array_1
+parsed: yes
+messages:
+
+formula:
+% var a[1]:Z
+output:
+
+types: 
+=== raw:single_constraint_false
+parsed: yes
+messages:
+
+formula:
+% false
+output:
+
+types: 
+=== raw:single_constraint_true
+parsed: yes
+messages:
+
+formula:
+% true
+output:
+
+types: 
+=== raw:single_param
+parsed: yes
+messages:
+
+formula:
+% true
+output:
+
+types: 
+=== raw:single_var_init
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% (x = 5))
+output:
+
+types: 
+=== raw:solve_items
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% minimize(x) ∧ 
+% maximize(y) ∧ 
+% minimize(5))
+output:
+
+types: 
+=== raw:var_big_ints
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% (x ∈ {[0..2147483647]}) ∧ 
+% var y:Z ∧ 
+% (y ∈ {[-10000000000..10000000000]}) ∧ 
+% (x ≤ 3000000000))
+output:
+
+types: 
+=== raw:var_float_range
+parsed: yes
+messages:
+
+formula:
+% (var f:R ∧ 
+% (f ∈ {[1.00000000000000000000000000000000000000000000000000..5.50000000000000000000000000000000000000000000000000]}) ∧ 
+% var g:R ∧ 
+% (g ∈ {[-inf..inf]}) ∧ 
+% var h:R ∧ 
+% (h ∈ {[1000.00000000000000000000000000000000000000000000000000..20000.00000000000000000000000000000000000000000000000000]}))
+output:
+
+types: 
+=== raw:var_init
+parsed: yes
+messages:
+
+formula:
+% (var b:B ∧ 
+% (b ⇔ true) ∧ 
+% var x:Z ∧ 
+% (x = 5) ∧ 
+% var y:Z ∧ 
+% (y ∈ {[1..3]}) ∧ 
+% (y = 2) ∧ 
+% var f:R ∧ 
+% (f =. 1.50000000000000000000000000000000000000000000000000) ∧ 
+% var s:S(Z) ∧ 
+% (s = {[1..2]}))
+output:
+
+types: 
+=== raw:var_init_var
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% (y = x) ∧ 
+% var z:Z ∧ 
+% (z ∈ {[0..1]}) ∧ 
+% (z = x))
+output:
+
+types: 
+=== raw:var_range
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% (x ∈ {[1..10]}))
+output:
+
+types: 
+=== raw:var_set_literal
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% (x ∈ {1, 3, [5..7]}) ∧ 
+% var y:Z ∧ 
+% (y ∈ {[1..4], 6}) ∧ 
+% var z:Z ∧ 
+% (z ∈ {[-2..0]}))
+output:
+
+types: 
+=== set
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (card(s) = x) ∧ 
+% ((s \ t) = u) ∧ 
+% ((s ∩ t) = u) ∧ 
+% ((s ∪ t) = u) ∧ 
+% ((s ⊖ t) = u) ∧ 
+% (s = t) ∧ 
+% ((s = t) ⇔ a) ∧ 
+% (x ∈ s) ∧ 
+% (x ∈ {1, [3..4]}) ∧ 
+% (x ∈ {[1..5]}) ∧ 
+% ((x ∈ s) ⇔ a) ∧ 
+% (x ∈ {}) ∧ 
+% (s ≠ t) ∧ 
+% ((s ≠ t) ⇔ a) ∧ 
+% (s ⊆ t) ∧ 
+% ((s ⊆ t) ⇔ a) ∧ 
+% (s ⊇ t) ∧ 
+% (s ≤ t) ∧ 
+% ((s ≤ t) ⇔ a) ∧ 
+% (s < t) ∧ 
+% ((s < t) ⇔ a) ∧ 
+% (s = (t ∪ (u ∩ {[1..2]}))) ∧ 
+% ((s \ t) = (t ⊖ u)) ∧ 
+% (card(s) = x))
+output:
+
+types: 
+=== short_table
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% ((x = 1) ∨ ((x = 3) ∧ (y = 4)) ∨ (y = 5)) ∧ 
+% ((s = {[1..2]}) ∨ ((s = {3}) ∧ (t = {[4..5]}))))
+output:
+
+types: 
+=== table_int
+parsed: yes
+messages:
+
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a:B ∧ 
+% var b:B ∧ 
+% var c:B ∧ 
+% var f:R ∧ 
+% var g:R ∧ 
+% var h:R ∧ 
+% var s:S(Z) ∧ 
+% var t:S(Z) ∧ 
+% var u:S(Z) ∧ 
+% (((x = 1) ∧ (y = 2)) ∨ ((x = 3) ∧ (y = 4))) ∧ 
+% (((x = 1) ∧ (y = 2)) ∨ ((x = 3) ∧ (y = 4))) ∧ 
+% (((x = 1) ∧ (y = 2)) ∨ ((x = 3) ∧ (y = 4))) ∧ 
+% (((x = 1) ∧ (y = {[2..3]})) ∨ ((x ⇔ true) ∧ (y = 4))) ∧ 
+% (x = 7) ∧ 
+% false)
+output:
+
+types: 

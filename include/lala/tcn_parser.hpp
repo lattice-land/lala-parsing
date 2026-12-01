@@ -181,37 +181,6 @@ bool read_tcn(const std::string& filename, Sink& sink) {
   return true;
 }
 
-/** Build the conjuncts of a TCN as `TFormula`s. */
-template <class Allocator>
-struct TCNTFormulaSink {
-  using F = TFormula<Allocator>;
-  using FSeq = typename F::Sequence;
-  FSeq conjuncts{Allocator{}};
-
-  void exists(const std::string& x) {
-    conjuncts.push_back(F::make_exists(SymID(x), Sort<Allocator>(Sort<Allocator>::Int)));
-  }
-  void bound(const std::string& x, Sig sig, logic_int k) {
-    conjuncts.push_back(F::make_binary(F::make_lvar(SymID(x)), sig, F::make_z(k)));
-  }
-  void ternary(const std::string& x, const std::string& y, Sig op, const std::string& z) {
-    conjuncts.push_back(F::make_binary(F::make_lvar(SymID(x)), ZEQ,
-      F::make_binary(F::make_lvar(SymID(y)), op, F::make_lvar(SymID(z)))));
-  }
-  void search(const std::string& var_order, const std::string& val_order, const std::vector<std::string>& vars) {
-    FSeq search{Allocator{}};
-    search.push_back(F::make_nary(battery::string<Allocator>(var_order.data()), FSeq{Allocator{}}));
-    search.push_back(F::make_nary(battery::string<Allocator>(val_order.data()), FSeq{Allocator{}}));
-    for(const auto& v : vars) {
-      search.push_back(F::make_lvar(SymID(v)));
-    }
-    conjuncts.push_back(F::make_nary(battery::string<Allocator>("search"), std::move(search)));
-  }
-  void minimize(const std::string& x) {
-    conjuncts.push_back(F::make_unary(MINIMIZE, F::make_lvar(SymID(x))));
-  }
-};
-
 /** Build the conjuncts of a TCN as the roots of a `FormulaArena`. */
 template <class Allocator>
 struct TCNArenaSink {
@@ -242,20 +211,6 @@ struct TCNArenaSink {
 };
 
 } // namespace impl
-
-/** Parse a Ternary Constraint Network (.tcn) file into a TFormula (see `impl::read_tcn` for the format). */
-template <class Allocator>
-battery::shared_ptr<TFormula<Allocator>, Allocator>
-parse_tcn(const std::string& filename, SolverOutput<Allocator>& output)
-{
-  using F = TFormula<Allocator>;
-  impl::TCNTFormulaSink<Allocator> sink;
-  if(!impl::read_tcn(filename, sink)) {
-    return nullptr;
-  }
-  F formula = F::make_nary(AND, std::move(sink.conjuncts));
-  return battery::make_shared<F, Allocator>(std::move(formula));
-}
 
 /** Parse a Ternary Constraint Network (.tcn) file into the roots of `arena` (see `impl::read_tcn` for the format).
  * \return `false` if the file cannot be read. */

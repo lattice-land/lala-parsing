@@ -3,62 +3,73 @@
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
+#include <algorithm>
+#include <cstdlib>
+#include <vector>
 #include "battery/allocator.hpp"
 #include "lala/tcn_parser.hpp"
+#include "golden.hpp"
 
 using namespace lala;
 using namespace battery;
 namespace fs = std::filesystem;
 
-using F = TFormula<standard_allocator>;
 using Arena = FormulaArena<standard_allocator>;
 
 namespace {
-  /** The roots of an arena do not distinguish a conjunction of one conjunct from the conjunct. */
-  F as_roots(const F& f) {
-    if(f.is(F::Seq) && f.sig() == AND && f.seq().size() == 1) { return f.seq(0); }
-    if(f.is(F::Seq) && f.sig() == AND && f.seq().size() == 0) { return F::make_true(); }
-    return f;
-  }
-
   std::string write_tmp(const std::string& name, const std::string& content) {
     fs::path p = fs::temp_directory_path() / name;
     std::ofstream(p) << content;
     return p.string();
   }
 
-  /** Both parsers agree on `file`: same success, and the same formula. */
-  void expect_same(const std::string& file) {
-    SolverOutput<standard_allocator> out1{standard_allocator{}}, out2{standard_allocator{}};
-    auto old = parse_tcn<standard_allocator>(file, out1);
+  /** The result of the parser on `file`, as a line: the success, the number of roots, the size of the arena and the digest of the formula. */
+  std::string parse_result(const std::string& file) {
     Arena arena;
-    bool ok = parse_tcn(file, arena, out2);
-    ASSERT_EQ(ok, static_cast<bool>(old)) << file;
-    if(ok) {
-      EXPECT_EQ(to_tformula(arena), as_roots(*old)) << file;
-    }
+    SolverOutput<standard_allocator> out{standard_allocator{}};
+    testing::internal::CaptureStderr();
+    bool ok = parse_tcn(file, arena, out);
+    std::string err = testing::internal::GetCapturedStderr();
+    std::string formula = ok ? golden::captured_stdout([&]{ arena.print(); }) : "";
+    return std::string("parsed=") + (ok ? "yes" : "no")
+      + " roots=" + std::to_string(ok ? arena.roots().size() : 0)
+      + " bytes=" + std::to_string(ok ? arena.bytes() : 0)
+      + " formula=" + golden::digest(formula)
+      + " messages=" + golden::digest(err);
   }
 }
 
-TEST(TCNParser, SameAsTFormulaOnInstances) {
+/** The TCN instances of turbo give the results pinned (as digests) in `tests/golden/tcn_turbo_tests.txt`.
+ * The files of turbo that are not in the golden file are only parsed. */
+TEST(TCNParser, GoldenTurboTests) {
   fs::path dir = fs::current_path() / ".." / ".." / ".." / "turbo" / "benchmarks" / "test-must-pass" / "tcn";
   if(!fs::exists(dir)) {
     GTEST_SKIP() << "turbo's instances not found";
   }
-  int n = 0;
+  std::vector<fs::path> files;
   for(const auto& entry : fs::directory_iterator(dir)) {
     if(entry.path().extension() == ".tcn") {
-      expect_same(entry.path().string());
-      ++n;
+      files.push_back(entry.path());
     }
   }
-  EXPECT_GT(n, 10);
+  std::sort(files.begin(), files.end());
+  golden::Golden expected("tcn_turbo_tests.txt");
+  int checked = 0;
+  for(const auto& file : files) {
+    std::string key = "test-must-pass/tcn/" + file.filename().string();
+    std::string result = parse_result(file.string());
+    EXPECT_TRUE(result.starts_with("parsed=yes")) << key;
+    if(std::getenv("LALA_UPDATE_GOLDEN") != nullptr || expected.contains(key)) {
+      expected.check(key, result);
+      ++checked;
+    }
+  }
+  EXPECT_GT(checked, 10);
 }
 
 TEST(TCNParser, Structure) {
   std::string file = write_tmp("lala_tcn_structure.tcn",
     "minimize 2\n3\n0 10\n-inf 5\n-3 inf\n2\n2 0 + 1\n0 1 fdiv 2\nsearch first_fail min 2 0 1\n");
-  expect_same(file);
   Arena a;
   SolverOutput<standard_allocator> out{standard_allocator{}};
   ASSERT_TRUE(parse_tcn(file, a, out));
@@ -86,7 +97,6 @@ TEST(TCNParser, Errors) {
   for(const char* content : {"", "-1\n", "minimize 3\n2\n0 1\n0 1\n0\n", "1\n0 1\n1\n0 0 + 5\n", "1\nzero 1\n0\n", "1\n0 1\n0\nsearch first_fail\n"}) {
     std::string file = write_tmp("lala_tcn_error.tcn", content);
     testing::internal::CaptureStderr();
-    expect_same(file);
     Arena a;
     SolverOutput<standard_allocator> out{standard_allocator{}};
     EXPECT_FALSE(parse_tcn(file, a, out)) << content;

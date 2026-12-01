@@ -3,27 +3,22 @@
 #include <gtest/gtest.h>
 #include <algorithm>
 #include <cstdlib>
+#include <map>
 #include <filesystem>
 #include <string>
 #include <type_traits>
 #include <vector>
 #include "battery/allocator.hpp"
 #include "lala/flatzinc_parser.hpp"
+#include "golden.hpp"
 
 using namespace lala;
 using namespace battery;
 
-using F = TFormula<standard_allocator>;
 using Arena = FormulaArena<standard_allocator>;
 using Output = SolverOutput<standard_allocator>;
 
-/* The old API (`TFormula`) and the new one (`FormulaArena`) are overloads of the same functions: check that each call resolves to the expected one. */
-static_assert(std::is_same_v<decltype(parse_flatzinc_str<standard_allocator>(std::declval<std::string>())), shared_ptr<F, standard_allocator>>);
-static_assert(std::is_same_v<decltype(parse_flatzinc_str<standard_allocator>(std::declval<std::string>(), std::declval<AbstractTypes&>())), shared_ptr<F, standard_allocator>>);
-static_assert(std::is_same_v<decltype(parse_flatzinc_str<standard_allocator>(std::declval<std::string>(), std::declval<Output&>())), shared_ptr<F, standard_allocator>>);
-static_assert(std::is_same_v<decltype(parse_flatzinc_str(std::declval<std::string>(), std::declval<Output&>(), std::declval<AbstractTypes&>())), shared_ptr<F, standard_allocator>>);
-static_assert(std::is_same_v<decltype(parse_flatzinc<standard_allocator>(std::declval<std::string>())), shared_ptr<F, standard_allocator>>);
-static_assert(std::is_same_v<decltype(parse_flatzinc(std::declval<std::string>(), std::declval<Output&>())), shared_ptr<F, standard_allocator>>);
+/* Each overload of the parsing functions resolves (the allocator is deduced from the arena). */
 static_assert(std::is_same_v<decltype(parse_flatzinc_str(std::declval<std::string>(), std::declval<Arena&>())), bool>);
 static_assert(std::is_same_v<decltype(parse_flatzinc_str<standard_allocator>(std::declval<std::string>(), std::declval<Arena&>())), bool>);
 static_assert(std::is_same_v<decltype(parse_flatzinc_str(std::declval<std::string>(), std::declval<Arena&>(), std::declval<AbstractTypes&>())), bool>);
@@ -32,52 +27,6 @@ static_assert(std::is_same_v<decltype(parse_flatzinc_str(std::declval<std::strin
 static_assert(std::is_same_v<decltype(parse_flatzinc(std::declval<std::string>(), std::declval<Arena&>())), bool>);
 static_assert(std::is_same_v<decltype(parse_flatzinc(std::declval<std::string>(), std::declval<Arena&>(), std::declval<Output&>())), bool>);
 static_assert(std::is_same_v<decltype(parse_flatzinc(std::declval<std::string>(), std::declval<Arena&>(), std::declval<Output&>(), std::declval<AbstractTypes&>())), bool>);
-
-/** The formula of `FlatZincParser` as the conjunction of the roots of an arena: `true` and the singleton conjunctions are unwrapped.
- * It returns a reference to avoid copying large formulas. */
-const F& as_roots(const F& f) {
-  static const F true_formula = F::make_true();
-  if(f.is(F::Seq) && f.sig() == AND) {
-    if(f.seq().size() == 1) {
-      return f.seq(0);
-    }
-    if(f.seq().size() == 0) {
-      return true_formula;
-    }
-  }
-  return f;
-}
-
-std::string to_string(const F& f) {
-  testing::internal::CaptureStdout();
-  f.print();
-  fflush(stdout);
-  return testing::internal::GetCapturedStdout();
-}
-
-/** A description of the first conjunct on which `actual` and `expected` differ. */
-std::string first_difference(const F& actual, const F& expected) {
-  auto conjuncts = [](const F& f) {
-    std::vector<F> cs;
-    if(f.is(F::Seq) && f.sig() == AND) {
-      for(int i = 0; i < f.seq().size(); ++i) {
-        cs.push_back(f.seq(i));
-      }
-    }
-    else {
-      cs.push_back(f);
-    }
-    return cs;
-  };
-  auto as = conjuncts(actual);
-  auto es = conjuncts(expected);
-  for(size_t i = 0; i < std::min(as.size(), es.size()); ++i) {
-    if(as[i] != es[i]) {
-      return "conjunct " + std::to_string(i) + ":\n  arena: " + to_string(as[i]) + "\n  old:   " + to_string(es[i]);
-    }
-  }
-  return "the arena has " + std::to_string(as.size()) + " conjuncts, the old parser " + std::to_string(es.size());
-}
 
 /** The variables printed by `SolverOutput` are replaced by their names, so that two outputs can be compared. */
 struct PrintNames {
@@ -95,40 +44,6 @@ std::string to_string(const Output& output) {
   return testing::internal::GetCapturedStdout();
 }
 
-/** Parse the model with `FlatZincParser` and with `FlatZincArenaParser` and check that they give the same result: success, error messages and warnings, formula, output and abstract types.
- * If `filename` is not empty, the model is read from this file, otherwise from `input`.
- * \return `true` if the model was parsed successfully. */
-bool check_same(const std::string& input, const std::string& filename = "") {
-  bool from_file = !filename.empty();
-  Output out_old(standard_allocator{});
-  AbstractTypes types_old;
-  testing::internal::CaptureStderr();
-  auto old = from_file
-    ? parse_flatzinc(filename, out_old, types_old)
-    : parse_flatzinc_str(input, out_old, types_old);
-  std::string err_old = testing::internal::GetCapturedStderr();
-
-  Arena arena;
-  Output out_new(standard_allocator{});
-  AbstractTypes types_new;
-  testing::internal::CaptureStderr();
-  bool ok = from_file
-    ? parse_flatzinc(filename, arena, out_new, types_new)
-    : parse_flatzinc_str(input, arena, out_new, types_new);
-  std::string err_new = testing::internal::GetCapturedStderr();
-
-  EXPECT_EQ(static_cast<bool>(old), ok) << err_old;
-  EXPECT_EQ(err_old, err_new);
-  if(old && ok) {
-    const F& expected = as_roots(*old);
-    F actual = to_tformula(arena);
-    EXPECT_TRUE(actual == expected) << first_difference(actual, expected);
-    EXPECT_EQ(to_string(out_old), to_string(out_new));
-    EXPECT_EQ(types_old, types_new);
-  }
-  return ok;
-}
-
 std::vector<std::filesystem::path> fzn_files(const std::filesystem::path& dir) {
   std::vector<std::filesystem::path> files;
   for(const auto& entry : std::filesystem::directory_iterator(dir)) {
@@ -138,45 +53,6 @@ std::vector<std::filesystem::path> fzn_files(const std::filesystem::path& dir) {
   }
   std::sort(files.begin(), files.end());
   return files;
-}
-
-/** Compare the two parsers on every FlatZinc file of `dirs`. */
-void check_same_on_files(const std::vector<std::filesystem::path>& dirs) {
-  size_t num_files = 0;
-  size_t num_parsed = 0;
-  for(const auto& dir : dirs) {
-    if(!std::filesystem::is_directory(dir)) {
-      continue;
-    }
-    for(const auto& file : fzn_files(dir)) {
-      SCOPED_TRACE(file.string());
-      num_parsed += check_same("", file.string()) ? 1 : 0;
-      ++num_files;
-    }
-  }
-  if(num_files == 0) {
-    GTEST_SKIP() << "No FlatZinc file found.";
-  }
-  std::cout << "Compared the two parsers on " << num_files << " files (" << num_parsed << " parsed successfully)." << std::endl;
-}
-
-/** The tests of turbo, relative to the build directory `lala-parsing/build/<preset>/`. */
-TEST(FlatZincArenaParser, SameAsTFormulaParserOnTurboTests) {
-  auto benchmarks = std::filesystem::current_path() / ".." / ".." / ".." / "turbo" / "benchmarks";
-  std::vector<std::filesystem::path> dirs = {benchmarks / "test-must-pass" / "fzn", benchmarks / "test-must-fail" / "fzn"};
-  if(!std::filesystem::is_directory(dirs[0]) && !std::filesystem::is_directory(dirs[1])) {
-    GTEST_SKIP() << "The directory " << benchmarks << " of the turbo tests was not found.";
-  }
-  check_same_on_files(dirs);
-}
-
-/** The FlatZinc files of the directory given by the environment variable `LALA_FZN_DIFF_DIR` (skipped if it is not set), e.g. larger benchmarks. */
-TEST(FlatZincArenaParser, SameAsTFormulaParserOnDirectory) {
-  const char* dir = std::getenv("LALA_FZN_DIFF_DIR");
-  if(dir == nullptr) {
-    GTEST_SKIP() << "LALA_FZN_DIFF_DIR is not set.";
-  }
-  check_same_on_files({std::filesystem::path(dir)});
 }
 
 struct Model {
@@ -533,13 +409,88 @@ const std::vector<Model> models = {
   {"err:silent_then_error", "constraint int_le(int_plus(x, y), z); constraint int_le(x);", false},
 };
 
-/** Every predicate and function of `FlatZincParser`, and the errors, give the same result with `FlatZincArenaParser`. */
-TEST(FlatZincArenaParser, SameAsTFormulaParserOnModels) {
+std::string to_string(const AbstractTypes& types) {
+  std::map<std::string, AType> sorted;
+  for(const auto& [x, ty] : types) {
+    sorted[x.to_string()] = ty;
+  }
+  std::string res;
+  for(const auto& [x, ty] : sorted) {
+    res += x + "=" + std::to_string(ty) + ";";
+  }
+  return res;
+}
+
+/** The result of `FlatZincArenaParser` on the model `input`, or on the file `filename` if it is not empty.
+ * In full, it is a text giving the success, the error messages and warnings, the formula, the output and the abstract types.
+ * Otherwise, it is a line where the texts are replaced by their digest, and with the number of roots and the size of the arena. */
+std::string parse_result(const std::string& input, const std::string& filename, bool full) {
+  Arena arena;
+  Output output(standard_allocator{});
+  AbstractTypes types;
+  testing::internal::CaptureStderr();
+  bool ok = filename.empty()
+    ? parse_flatzinc_str(input, arena, output, types)
+    : parse_flatzinc(filename, arena, output, types);
+  std::string err = testing::internal::GetCapturedStderr();
+  std::string formula = ok ? golden::captured_stdout([&]{ arena.print(); }) : "";
+  std::string out = ok ? to_string(output) : "";
+  std::string tys = ok ? to_string(types) : "";
+  if(full) {
+    return std::string("parsed: ") + (ok ? "yes" : "no")
+      + "\nmessages:\n" + err
+      + "\nformula:\n" + formula
+      + "\noutput:\n" + out
+      + "\ntypes: " + tys;
+  }
+  return std::string("parsed=") + (ok ? "yes" : "no")
+    + " roots=" + std::to_string(ok ? arena.roots().size() : 0)
+    + " bytes=" + std::to_string(ok ? arena.bytes() : 0)
+    + " formula=" + golden::digest(formula)
+    + " output=" + golden::digest(out)
+    + " types=" + golden::digest(tys)
+    + " messages=" + golden::digest(err);
+}
+
+/** Every predicate and function, and the errors, give the result pinned in `tests/golden/flatzinc_models.txt`. */
+TEST(FlatZincArenaParser, GoldenModels) {
+  golden::Golden expected("flatzinc_models.txt");
   for(const auto& model : models) {
     SCOPED_TRACE(model.name);
     std::string input = model.name.starts_with("raw:") ? model.input : decls + model.input;
-    EXPECT_EQ(check_same(input), model.success);
+    std::string result = parse_result(input, "", true);
+    EXPECT_EQ(result.starts_with("parsed: yes"), model.success);
+    expected.check(model.name, result);
   }
+}
+
+/** The FlatZinc tests of turbo give the results pinned (as digests) in `tests/golden/flatzinc_turbo_tests.txt`.
+ * The files of turbo that are not in the golden file are only parsed. */
+TEST(FlatZincArenaParser, GoldenTurboTests) {
+  auto benchmarks = std::filesystem::current_path() / ".." / ".." / ".." / "turbo" / "benchmarks";
+  std::vector<std::string> dirs = {"test-must-pass/fzn", "test-must-fail/fzn"};
+  if(!std::filesystem::is_directory(benchmarks / dirs[0])) {
+    GTEST_SKIP() << "The directory " << benchmarks << " of the turbo tests was not found.";
+  }
+  golden::Golden expected("flatzinc_turbo_tests.txt");
+  size_t checked = 0;
+  size_t unknown = 0;
+  for(const auto& dir : dirs) {
+    for(const auto& file : fzn_files(benchmarks / dir)) {
+      std::string key = dir + "/" + file.filename().string();
+      SCOPED_TRACE(key);
+      std::string result = parse_result("", file.string(), false);
+      if(std::getenv("LALA_UPDATE_GOLDEN") != nullptr || expected.contains(key)) {
+        expected.check(key, result);
+        ++checked;
+      }
+      else {
+        ++unknown;
+      }
+    }
+  }
+  std::cout << "Checked " << checked << " files against the golden file, " << unknown << " files are not in it." << std::endl;
+  EXPECT_GT(checked, 0);
 }
 
 /** The roots of an arena, as a vector. */
@@ -597,7 +548,7 @@ TEST(FlatZincArenaParser, SearchAnnotation) {
   EXPECT_TRUE(arena.equal(roots[3], e, e.make(MINIMIZE, {x})));
 }
 
-/** `FlatZincParser` reads past the end of the table on basic tables, so they are only checked here. */
+/** The rows of a basic table (the former `TFormula` parser read past the end of the table). */
 TEST(FlatZincArenaParser, BasicTable) {
   Arena arena;
   ASSERT_TRUE(parse_flatzinc_str("var int: x; var int: y; constraint turbo_fzn_basic_table_int(true, [x, y], [1, 5, 2147483647, 3, 4, 4, 0, 2147483647]);", arena));
@@ -649,10 +600,6 @@ TEST(FlatZincArenaParser, ParametersAreShared) {
   // The second constraint only adds its own nodes: ZLEQ (2+2 words), ZADD (2+3 words) and three ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
   size_t constraint_bytes = (4 + 5 + 3 * 4) * sizeof(Ref);
   EXPECT_EQ(twice.bytes() - once.bytes(), constraint_bytes);
-  // The formula is the same as with copies of the coefficients.
-  auto old = parse_flatzinc_str<standard_allocator>(model + second);
-  ASSERT_TRUE(old);
-  EXPECT_TRUE(to_tformula(twice) == as_roots(*old));
 }
 
 /** A parameter array of floats used by a linear and an element constraint is shared too. */

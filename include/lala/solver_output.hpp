@@ -20,7 +20,6 @@ class SolverOutput {
   using bstring = battery::string<Allocator>;
   template<class T> using bvector = battery::vector<T, Allocator>;
   using array_dim_t = bvector<battery::tuple<size_t,size_t>>;
-  using F = TFormula<Allocator>;
 
   bvector<SymID> output_vars;
   // For each array, we store its output dimension characteristics and the list of the variables in the array.
@@ -71,7 +70,7 @@ public:
   {}
 
 private:
-  /** `to_set(sv[i])` is the `i`-th dimension of the array (a set of integers), as a `TFormula` or a `Term`. */
+  /** `to_set(sv[i])` is the `i`-th dimension of the array (a set of integers), as a `Term`. */
   template <class ToSet>
   void add_array_var_impl(const std::string& name, SymID var_name, const peg::SemanticValues& sv, ToSet&& to_set) {
     int idx = -1;
@@ -98,11 +97,6 @@ private:
   }
 
 public:
-  /** The dimensions of the array in `sv` are formulas (`FlatZincParser`). */
-  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv) {
-    add_array_var_impl(name, var_name, sv, [](const std::any& any) { return std::any_cast<F>(any); });
-  }
-
   /** The dimensions of the array in `sv` are terms of `arena` (`FlatZincArenaParser`). */
   template <class Alloc2>
   void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv, const FormulaArena<Alloc2>& arena) {

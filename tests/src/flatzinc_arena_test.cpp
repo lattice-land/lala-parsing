@@ -589,15 +589,15 @@ TEST(FlatZincArenaParser, ParametersAreShared) {
   ASSERT_TRUE(parse_flatzinc_str(model + second, twice));
   auto roots = roots_of(twice);
   ASSERT_EQ(roots.size(), 5);
-  // The coefficients are the same nodes in both constraints.
+  // The coefficients are the same blocks in both constraints.
   Ref sum1 = twice.child(roots[3], 0);
   Ref sum2 = twice.child(roots[4], 0);
   for(int i = 0; i < 3; ++i) {
     Ref coef = twice.child(twice.child(sum1, i), 0);
-    EXPECT_TRUE(coef.is_node());
+    EXPECT_TRUE(coef.is_block());
     EXPECT_EQ(coef, twice.child(twice.child(sum2, i), 0));
   }
-  // The second constraint only adds its own nodes: ZLEQ (2+2 words), ZADD (2+3 words) and three ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
+  // The second constraint only adds its own blocks: ZLEQ (2+2 words), ZADD (2+3 words) and three ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
   size_t constraint_bytes = (4 + 5 + 3 * 4) * sizeof(Ref);
   EXPECT_EQ(twice.bytes() - once.bytes(), constraint_bytes);
 }

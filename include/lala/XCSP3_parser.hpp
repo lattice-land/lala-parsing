@@ -341,7 +341,7 @@ private:
    * - `index` is a position of the list: `startIndex <= index <= startIndex + n - 1`, with `n` the size of the list.
    * - The property holds at this position: `index = startIndex + k ==> matches[k]`.
    * - With the rank `first` (resp. `last`), `index` is the smallest (resp. largest) such position: `matches[k] ==> index <= startIndex + k` (resp. `>=`).
-   * The node `matches[k]` is shared by the two implications. */
+   * The term `matches[k]` is shared by the two implications. */
   void buildElementWithIndex(XVariable *index, int startIndex, RankType rank, const std::vector<Ref>& matches) {
     Ref idx = to_lala_logical_variable(index);
     int n = static_cast<int>(matches.size());
@@ -1609,7 +1609,7 @@ public:
 
 /** Parse the XCSP3 instance `filename` into `arena`: the conjuncts of the formula are added to the roots of `arena`, and the variables of the instance are registered in `output`.
  * The tables are decomposed according to `d`.
- * An unreadable file or an unsupported constraint throws a `std::runtime_error`; the roots of `arena` are then unchanged (but nodes may have been added to it).
+ * An unreadable file or an unsupported constraint throws a `std::runtime_error`; the roots of `arena` are then unchanged (but blocks may have been added to it).
  * \return `true` when the formula is built (the failures are the exceptions above). */
 template<class Allocator>
 bool parse_xcsp3(const std::string& filename, FormulaArena<Allocator>& arena, SolverOutput<Allocator>& output, TableDecomposition d = TableDecomposition::ELEMENTS) {

@@ -597,8 +597,8 @@ TEST(FlatZincArenaParser, ParametersAreShared) {
     EXPECT_TRUE(coef.is_block());
     EXPECT_EQ(coef, twice.child(twice.child(sum2, i), 0));
   }
-  // The second constraint only adds its own blocks: ZLEQ (2+2 words), ZADD (2+3 words) and three ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
-  size_t constraint_bytes = (4 + 5 + 3 * 4) * sizeof(Ref);
+  // The second constraint only adds its own blocks: ZLEQ (2+2 words), ZADD (2+3 words and one padding word) and three ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
+  size_t constraint_bytes = (4 + 6 + 3 * 4) * sizeof(Ref);
   EXPECT_EQ(twice.bytes() - once.bytes(), constraint_bytes);
 }
 

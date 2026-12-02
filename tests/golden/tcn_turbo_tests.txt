@@ -1,120 +1,120 @@
 === test-must-pass/tcn/add.tcn
-parsed=yes roots=9 bytes=132 formula=ac303956f5694ca2 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=ac303956f5694ca2 messages=cbf29ce484222325
 === test-must-pass/tcn/add_aliased.tcn
-parsed=yes roots=6 bytes=92 formula=af6c3c52ab4e20b6 messages=cbf29ce484222325
+parsed=yes roots=6 bytes=96 formula=af6c3c52ab4e20b6 messages=cbf29ce484222325
 === test-must-pass/tcn/add_as_sub.tcn
-parsed=yes roots=9 bytes=132 formula=1d23bc1522c5e7bf messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=1d23bc1522c5e7bf messages=cbf29ce484222325
 === test-must-pass/tcn/add_negative.tcn
-parsed=yes roots=9 bytes=132 formula=07678f7febfe0c1d messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=07678f7febfe0c1d messages=cbf29ce484222325
 === test-must-pass/tcn/add_self.tcn
-parsed=yes roots=8 bytes=124 formula=7854bbd39900d7f1 messages=cbf29ce484222325
+parsed=yes roots=8 bytes=128 formula=7854bbd39900d7f1 messages=cbf29ce484222325
 === test-must-pass/tcn/cdiv_neg.tcn
-parsed=yes roots=14 bytes=212 formula=10aac5000c75c9ad messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=10aac5000c75c9ad messages=cbf29ce484222325
 === test-must-pass/tcn/cdiv_pos.tcn
-parsed=yes roots=9 bytes=132 formula=403b628c3b35d4fe messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=403b628c3b35d4fe messages=cbf29ce484222325
 === test-must-pass/tcn/cmod_neg.tcn
-parsed=yes roots=14 bytes=212 formula=eed56cfad7fe055e messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=eed56cfad7fe055e messages=cbf29ce484222325
 === test-must-pass/tcn/cmod_pos.tcn
-parsed=yes roots=9 bytes=132 formula=320841a11232a2e1 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=320841a11232a2e1 messages=cbf29ce484222325
 === test-must-pass/tcn/constant_objective.tcn
-parsed=yes roots=7 bytes=92 formula=b4da61b4e588fd23 messages=cbf29ce484222325
+parsed=yes roots=7 bytes=96 formula=b4da61b4e588fd23 messages=cbf29ce484222325
 === test-must-pass/tcn/cycle.tcn
-parsed=yes roots=15 bytes=236 formula=91a6ae6b83a0f552 messages=cbf29ce484222325
+parsed=yes roots=15 bytes=240 formula=91a6ae6b83a0f552 messages=cbf29ce484222325
 === test-must-pass/tcn/div_by_zero.tcn
-parsed=yes roots=9 bytes=132 formula=b44d37f0eeda6166 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=b44d37f0eeda6166 messages=cbf29ce484222325
 === test-must-pass/tcn/dump_bug1.tcn
-parsed=yes roots=29 bytes=460 formula=0c20a5ea9737a793 messages=cbf29ce484222325
+parsed=yes roots=29 bytes=464 formula=0c20a5ea9737a793 messages=cbf29ce484222325
 === test-must-pass/tcn/dump_logic_xor.tcn
-parsed=yes roots=30 bytes=492 formula=1bf85c5ccefd8d1d messages=cbf29ce484222325
+parsed=yes roots=30 bytes=496 formula=1bf85c5ccefd8d1d messages=cbf29ce484222325
 === test-must-pass/tcn/dump_reified_in.tcn
-parsed=yes roots=40 bytes=644 formula=769f99a211a2c0a7 messages=cbf29ce484222325
+parsed=yes roots=40 bytes=648 formula=769f99a211a2c0a7 messages=cbf29ce484222325
 === test-must-pass/tcn/dump_sudoku_opt2.tcn
-parsed=yes roots=48 bytes=860 formula=da45bfadf40c1e2b messages=cbf29ce484222325
+parsed=yes roots=48 bytes=864 formula=da45bfadf40c1e2b messages=cbf29ce484222325
 === test-must-pass/tcn/dump_sudoku_opt2_max.tcn
-parsed=yes roots=52 bytes=932 formula=efb7ce75d6566443 messages=cbf29ce484222325
+parsed=yes roots=52 bytes=936 formula=efb7ce75d6566443 messages=cbf29ce484222325
 === test-must-pass/tcn/ediv_neg.tcn
-parsed=yes roots=14 bytes=212 formula=b6365050f9f9c2d3 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=b6365050f9f9c2d3 messages=cbf29ce484222325
 === test-must-pass/tcn/ediv_pos.tcn
-parsed=yes roots=9 bytes=132 formula=d38ed4644dea8d7c messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=d38ed4644dea8d7c messages=cbf29ce484222325
 === test-must-pass/tcn/emod_neg.tcn
-parsed=yes roots=14 bytes=212 formula=2e06482e35398d8c messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=2e06482e35398d8c messages=cbf29ce484222325
 === test-must-pass/tcn/emod_pos.tcn
-parsed=yes roots=14 bytes=212 formula=7ccd3b7ec979f6aa messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=7ccd3b7ec979f6aa messages=cbf29ce484222325
 === test-must-pass/tcn/eq_false.tcn
-parsed=yes roots=11 bytes=164 formula=a61395058fd69873 messages=cbf29ce484222325
+parsed=yes roots=11 bytes=168 formula=a61395058fd69873 messages=cbf29ce484222325
 === test-must-pass/tcn/eq_true.tcn
-parsed=yes roots=11 bytes=164 formula=e3deefc87568f7a4 messages=cbf29ce484222325
+parsed=yes roots=11 bytes=168 formula=e3deefc87568f7a4 messages=cbf29ce484222325
 === test-must-pass/tcn/fdiv_neg.tcn
-parsed=yes roots=16 bytes=244 formula=a25ce5801c20a590 messages=cbf29ce484222325
+parsed=yes roots=16 bytes=248 formula=a25ce5801c20a590 messages=cbf29ce484222325
 === test-must-pass/tcn/fdiv_pos.tcn
-parsed=yes roots=11 bytes=164 formula=8803bb5e059aee3b messages=cbf29ce484222325
+parsed=yes roots=11 bytes=168 formula=8803bb5e059aee3b messages=cbf29ce484222325
 === test-must-pass/tcn/fdiv_unbounded_neg.tcn
-parsed=yes roots=14 bytes=212 formula=f28120cddb95c830 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=f28120cddb95c830 messages=cbf29ce484222325
 === test-must-pass/tcn/fdiv_unbounded_pos.tcn
-parsed=yes roots=9 bytes=132 formula=cc0e7450e56e5ca7 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=cc0e7450e56e5ca7 messages=cbf29ce484222325
 === test-must-pass/tcn/fmod_neg.tcn
-parsed=yes roots=9 bytes=132 formula=46318b5bcce72b4e messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=46318b5bcce72b4e messages=cbf29ce484222325
 === test-must-pass/tcn/fmod_pos.tcn
-parsed=yes roots=14 bytes=212 formula=7176c15171610d65 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=7176c15171610d65 messages=cbf29ce484222325
 === test-must-pass/tcn/half_inf.tcn
-parsed=yes roots=10 bytes=148 formula=ac79833eb915e8ae messages=cbf29ce484222325
+parsed=yes roots=10 bytes=152 formula=ac79833eb915e8ae messages=cbf29ce484222325
 === test-must-pass/tcn/inf_bounds.tcn
-parsed=yes roots=9 bytes=132 formula=5b77f6604de58f0f messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=5b77f6604de58f0f messages=cbf29ce484222325
 === test-must-pass/tcn/inf_objective.tcn
-parsed=yes roots=9 bytes=132 formula=44eef86ccd164daa messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=44eef86ccd164daa messages=cbf29ce484222325
 === test-must-pass/tcn/large_values.tcn
-parsed=yes roots=14 bytes=212 formula=4fc7cda5be11c5a2 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=4fc7cda5be11c5a2 messages=cbf29ce484222325
 === test-must-pass/tcn/layout_crlf_tabs.tcn
-parsed=yes roots=18 bytes=284 formula=05a024a208078707 messages=cbf29ce484222325
+parsed=yes roots=18 bytes=288 formula=05a024a208078707 messages=cbf29ce484222325
 === test-must-pass/tcn/layout_one_line.tcn
-parsed=yes roots=18 bytes=284 formula=05a024a208078707 messages=cbf29ce484222325
+parsed=yes roots=18 bytes=288 formula=05a024a208078707 messages=cbf29ce484222325
 === test-must-pass/tcn/leq_false.tcn
-parsed=yes roots=16 bytes=244 formula=4e9858cc54462edc messages=cbf29ce484222325
+parsed=yes roots=16 bytes=248 formula=4e9858cc54462edc messages=cbf29ce484222325
 === test-must-pass/tcn/leq_free.tcn
-parsed=yes roots=13 bytes=204 formula=faf6c8d1575dd4c2 messages=cbf29ce484222325
+parsed=yes roots=13 bytes=208 formula=faf6c8d1575dd4c2 messages=cbf29ce484222325
 === test-must-pass/tcn/leq_true.tcn
-parsed=yes roots=11 bytes=164 formula=73b7c50477fd7efd messages=cbf29ce484222325
+parsed=yes roots=11 bytes=168 formula=73b7c50477fd7efd messages=cbf29ce484222325
 === test-must-pass/tcn/max.tcn
-parsed=yes roots=9 bytes=132 formula=cb28e346f30fee83 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=cb28e346f30fee83 messages=cbf29ce484222325
 === test-must-pass/tcn/min.tcn
-parsed=yes roots=14 bytes=212 formula=d2626b298c575178 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=d2626b298c575178 messages=cbf29ce484222325
 === test-must-pass/tcn/min_max_sum.tcn
-parsed=yes roots=15 bytes=244 formula=44b87b5524ae2839 messages=cbf29ce484222325
+parsed=yes roots=15 bytes=248 formula=44b87b5524ae2839 messages=cbf29ce484222325
 === test-must-pass/tcn/mul_divisors.tcn
-parsed=yes roots=11 bytes=164 formula=6c4ae3cf780a7701 messages=cbf29ce484222325
+parsed=yes roots=11 bytes=168 formula=6c4ae3cf780a7701 messages=cbf29ce484222325
 === test-must-pass/tcn/mul_mixed_signs.tcn
-parsed=yes roots=9 bytes=132 formula=d946da32c3e45fe6 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=d946da32c3e45fe6 messages=cbf29ce484222325
 === test-must-pass/tcn/mul_self_one.tcn
-parsed=yes roots=8 bytes=124 formula=fff2ac6790f69085 messages=cbf29ce484222325
+parsed=yes roots=8 bytes=128 formula=fff2ac6790f69085 messages=cbf29ce484222325
 === test-must-pass/tcn/mul_self_zero.tcn
-parsed=yes roots=8 bytes=124 formula=bd13e3c7e84eb428 messages=cbf29ce484222325
+parsed=yes roots=8 bytes=128 formula=bd13e3c7e84eb428 messages=cbf29ce484222325
 === test-must-pass/tcn/mul_square.tcn
-parsed=yes roots=11 bytes=172 formula=154d35bae1d8e929 messages=cbf29ce484222325
+parsed=yes roots=11 bytes=176 formula=154d35bae1d8e929 messages=cbf29ce484222325
 === test-must-pass/tcn/no_constraint.tcn
-parsed=yes roots=7 bytes=92 formula=e625e6e0752452ea messages=cbf29ce484222325
+parsed=yes roots=7 bytes=96 formula=e625e6e0752452ea messages=cbf29ce484222325
 === test-must-pass/tcn/reified_count.tcn
-parsed=yes roots=35 bytes=580 formula=e3146dcd1db7c596 messages=cbf29ce484222325
+parsed=yes roots=35 bytes=584 formula=e3146dcd1db7c596 messages=cbf29ce484222325
 === test-must-pass/tcn/reified_same_var.tcn
-parsed=yes roots=14 bytes=236 formula=4d05176407617bca messages=cbf29ce484222325
+parsed=yes roots=14 bytes=240 formula=4d05176407617bca messages=cbf29ce484222325
 === test-must-pass/tcn/search_anti_first_fail_reverse_split.tcn
-parsed=yes roots=19 bytes=324 formula=16c8d0efd348262e messages=cbf29ce484222325
+parsed=yes roots=19 bytes=328 formula=16c8d0efd348262e messages=cbf29ce484222325
 === test-must-pass/tcn/search_empty.tcn
-parsed=yes roots=19 bytes=316 formula=7ef0141649dc91a1 messages=cbf29ce484222325
+parsed=yes roots=19 bytes=320 formula=7ef0141649dc91a1 messages=cbf29ce484222325
 === test-must-pass/tcn/search_first_fail_split.tcn
-parsed=yes roots=19 bytes=324 formula=88e654a8e077999a messages=cbf29ce484222325
+parsed=yes roots=19 bytes=328 formula=88e654a8e077999a messages=cbf29ce484222325
 === test-must-pass/tcn/search_input_order_max.tcn
-parsed=yes roots=19 bytes=324 formula=f5dae21cb6aa9d18 messages=cbf29ce484222325
+parsed=yes roots=19 bytes=328 formula=f5dae21cb6aa9d18 messages=cbf29ce484222325
 === test-must-pass/tcn/search_random.tcn
-parsed=yes roots=19 bytes=324 formula=68357beb2df4c11e messages=cbf29ce484222325
+parsed=yes roots=19 bytes=328 formula=68357beb2df4c11e messages=cbf29ce484222325
 === test-must-pass/tcn/search_smallest_largest.tcn
-parsed=yes roots=20 bytes=356 formula=e6c3cd61a6c71713 messages=cbf29ce484222325
+parsed=yes roots=20 bytes=368 formula=e6c3cd61a6c71713 messages=cbf29ce484222325
 === test-must-pass/tcn/tdiv_neg.tcn
-parsed=yes roots=14 bytes=212 formula=305c4f10524dd4ca messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=305c4f10524dd4ca messages=cbf29ce484222325
 === test-must-pass/tcn/tdiv_pos.tcn
-parsed=yes roots=9 bytes=132 formula=1801844fcdbf0d71 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=1801844fcdbf0d71 messages=cbf29ce484222325
 === test-must-pass/tcn/tmod_neg.tcn
-parsed=yes roots=14 bytes=212 formula=b77152262deb4055 messages=cbf29ce484222325
+parsed=yes roots=14 bytes=216 formula=b77152262deb4055 messages=cbf29ce484222325
 === test-must-pass/tcn/tmod_pos.tcn
-parsed=yes roots=9 bytes=132 formula=773b053b36c2afda messages=cbf29ce484222325
+parsed=yes roots=9 bytes=136 formula=773b053b36c2afda messages=cbf29ce484222325
 === test-must-pass/tcn/weighted_sum.tcn
-parsed=yes roots=30 bytes=484 formula=8f1ca6ec6308742f messages=cbf29ce484222325
+parsed=yes roots=30 bytes=488 formula=8f1ca6ec6308742f messages=cbf29ce484222325

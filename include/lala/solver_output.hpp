@@ -86,7 +86,7 @@ public:
       idx = static_cast<int>(output_arrays.size()) - 1;
       // Add the dimension of the array.
       for(int i = 0; i < sv.size(); ++i) {
-        SetIntervals range = arena.set_intervals(std::any_cast<Ref>(sv[i]));
+        SetIntervals range = arena.set_intervals(std::any_cast<Term>(sv[i]));
         for(int j = 0; j < range.size(); ++j) {
           auto itv = range[j];
           battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(arena.int_value(battery::get<0>(itv)), arena.int_value(battery::get<1>(itv))));

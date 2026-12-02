@@ -125,11 +125,11 @@ class FlatZincArenaParser {
   using arena_type = FormulaArena<allocator_type>;
   using SV = peg::SemanticValues;
   using So = Sort<allocator_type>;
-  using Itv = battery::tuple<Ref, Ref>;
-  using Refs = battery::vector<Ref, allocator_type>;
+  using Itv = battery::tuple<Term, Term>;
+  using Terms = battery::vector<Term, allocator_type>;
 
   arena_type& arena;
-  std::map<std::string, Ref> params; // Name and value of the parameters occuring in the model.
+  std::map<std::string, Term> params; // Name and value of the parameters occuring in the model.
   std::map<std::string, int> arrays; // Size of all named arrays (parameters and variables).
   bool error; // If an error was found during parsing.
   bool silent; // If we do not want to output error messages.
@@ -163,10 +163,10 @@ public:
       auto r = string_to_real(sv.token_to_string());
       return arena.make_real(battery::get<0>(r), battery::get<1>(r));
     };
-    parser["Boolean"] = [](const SV &sv) { return Ref::boolean(sv.token_to_string() == "true"); };
+    parser["Boolean"] = [](const SV &sv) { return Term::boolean(sv.token_to_string() == "true"); };
     parser["Identifier"] = [](const SV &sv) { return sv.token_to_string(); };
     parser["Set"] = [this](const SV &sv) { return make_set_literal(sv); };
-    parser["InnerSetRange"] = [](const SV &sv) { return battery::make_tuple(ref(sv[0]), ref(sv[1])); };
+    parser["InnerSetRange"] = [](const SV &sv) { return battery::make_tuple(term(sv[0]), term(sv[1])); };
     parser["SetRange"] = [this](const SV &sv) {
       auto range = itv(sv[0]);
       return arena.make_set({battery::get<0>(range), battery::get<1>(range)});
@@ -174,8 +174,8 @@ public:
     parser["ArrayAccess"] = [this](const SV &sv) { return make_access_literal(sv); };
     parser["LiteralArray"] = [](const SV &sv) { return sv; };
     parser["ParameterDecl"] = [this] (const SV &sv) { return make_parameter_decl(sv); };
-    parser["PredicateDecl"] = [] (const SV &sv) { return Ref::boolean(true); };
-    parser["VariableLit"] = [](const SV &sv) { return Ref::var(SymID(std::any_cast<std::string>(sv[0]))); };
+    parser["PredicateDecl"] = [] (const SV &sv) { return Term::boolean(true); };
+    parser["VariableLit"] = [](const SV &sv) { return Term::var(SymID(std::any_cast<std::string>(sv[0]))); };
     parser["IntType"] = [](const SV &sv) { return So(So::Int); };
     parser["RealType"] = [](const SV &sv) { return So(So::Real); };
     parser["BoolType"] = [](const SV &sv) { return So(So::Bool); };
@@ -183,16 +183,16 @@ public:
     parser["Annotations"] = [](const SV &sv) { return sv; };
     parser["Annotation"] = [](const SV &sv) { return sv; };
     // When we have `var set of 1..5: s;`, what it means is that `s in {}..{1..5}`, i.e., a set between {} and {1..5}.
-    parser["SetValue"] = [this](const SV &sv) { return arena.make_set({make_empty_set(), ref(sv[0])}); };
+    parser["SetValue"] = [this](const SV &sv) { return arena.make_set({make_empty_set(), term(sv[0])}); };
     parser["VariableDecl"] = [this](const SV &sv) { return make_variable_init_decl(sv); };
     parser["VarArrayDecl"] = [this](const SV &sv) { return make_variable_array_decl(sv); };
-    parser["ConstraintDecl"] = [this](const SV &sv) { return update_with_annotations(sv, ref(sv[0]), std::any_cast<SV>(sv[1])); };
+    parser["ConstraintDecl"] = [this](const SV &sv) { return update_with_annotations(sv, term(sv[0]), std::any_cast<SV>(sv[1])); };
     parser["FunctionCall"] = [this](const SV &sv) { return function_call(sv); };
     parser["PredicateCall"] = [this](const SV &sv) { return predicate_call(sv); };
     parser["Statements"] = [this](const SV &sv) { make_statements(sv); };
-    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(sig::MINIMIZE, {ref(sv[0])}); };
-    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(sig::MAXIMIZE, {ref(sv[0])}); };
-    parser["SatisfyItem"] = [](const SV &sv) { return Ref::boolean(true); };
+    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(sig::MINIMIZE, {term(sv[0])}); };
+    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(sig::MAXIMIZE, {term(sv[0])}); };
+    parser["SatisfyItem"] = [](const SV &sv) { return Term::boolean(true); };
     parser["SolveItem"] = [this](const SV &sv) { return make_solve_item(sv);};
     parser["SearchAnnotations"] = [this](const SV &sv) { return make_search_annotations(sv);};
     parser["BaseSearch"] = [this](const SV &sv) { return make_base_search(sv);};
@@ -205,8 +205,8 @@ public:
   }
 
   private:
-    static Ref ref(const std::any& any) {
-      return std::any_cast<Ref>(any);
+    static Term term(const std::any& any) {
+      return std::any_cast<Term>(any);
     }
 
     static Itv itv(const std::any& any) {
@@ -214,36 +214,36 @@ public:
     }
 
 
-    Refs make_refs() const {
-      return Refs(arena.get_allocator());
+    Terms make_terms() const {
+      return Terms(arena.get_allocator());
     }
 
     /** `op(children...)`, the children `op(...)` are merged into the new term if `op` is a built-in associative symbol (an extended symbol, e.g. `SymID("search")`, is never flattened). */
-    Ref make(SymID op, const Refs& children) {
-      return arena.make(op, battery::span<const Ref>(children.data(), children.size()));
+    Term make(SymID op, const Terms& children) {
+      return arena.make(op, battery::span<const Term>(children.data(), children.size()));
     }
 
-    Ref make_empty_set() {
-      return arena.make_set(battery::span<const Ref>());
+    Term make_empty_set() {
+      return arena.make_set(battery::span<const Term>());
     }
 
-    Ref make_error(const SV& sv, const std::string& msg) {
+    Term make_error(const SV& sv, const std::string& msg) {
       if(!silent) {
         std::cerr << sv.line_info().first << ":" << sv.line_info().second << ":" << msg << std::endl;
       }
       error = true;
-      return Ref::boolean(false);
+      return Term::boolean(false);
     }
 
-    Ref make_arity_error(const SV& sv, SymID sig, int expected, int obtained) {
+    Term make_arity_error(const SV& sv, SymID sig, int expected, int obtained) {
       return make_error(sv, "The symbol `" + std::string(string_of_sig(sig)) +
         "` expects `" + std::to_string(expected) + "` parameters" +
         ", but we got `" + std::to_string(obtained) + "` parameters.");
     }
 
     /** The bounds `l1, u1, ..., ln, un` of the set are accumulated in `bounds`, consecutive integers are merged in a single interval. */
-    Ref make_set_literal(const SV& sv) {
-      Refs bounds = make_refs();
+    Term make_set_literal(const SV& sv) {
+      Terms bounds = make_terms();
       for(int i = 0; i < sv.size(); ++i) {
         try {
           auto range = std::any_cast<Itv>(sv[i]);
@@ -252,9 +252,9 @@ public:
         }
         catch(const std::bad_any_cast&) {
           bool element_added = false;
-          Ref element = ref(sv[i]);
+          Term element = term(sv[i]);
           if(arena.is_int(element) && bounds.size() > 0) {
-            Ref& ub = bounds.back();
+            Term& ub = bounds.back();
             if(!arena.is_int(ub)) {
               return make_error(sv, "Elements in a set are expected to be all of the same type.");
             }
@@ -280,19 +280,19 @@ public:
           }
         }
       }
-      return arena.make_set(battery::span<const Ref>(bounds.data(), bounds.size()));
+      return arena.make_set(battery::span<const Term>(bounds.data(), bounds.size()));
     }
 
-    Ref make_access_literal(const SV& sv) {
+    Term make_access_literal(const SV& sv) {
       auto name = std::any_cast<std::string>(sv[0]);
-      Ref index = ref(sv[1]);
+      Term index = term(sv[1]);
       int idx = -1;
       if(arena.is_int(index)) {
         idx = static_cast<int>(arena.int_value(index));
       }
       else if(index.is_var()) {
         if(params.contains(index.var().data())) {
-          Ref pindex = params[index.var().data()];
+          Term pindex = params[index.var().data()];
           if(arena.is_int(pindex)) {
             idx = static_cast<int>(arena.int_value(pindex));
           }
@@ -306,18 +306,18 @@ public:
         return params[access_var];
       }
       else {
-        return Ref::var(SymID(access_var));
+        return Term::var(SymID(access_var));
       }
     }
 
-    Ref make_parameter_decl(const SV& sv) {
+    Term make_parameter_decl(const SV& sv) {
       std::string identifier(std::any_cast<std::string>(sv[1]));
       try {
         if(params.contains(identifier)) {
           return make_error(sv, ("Parameter `" + identifier + "` already declared.").c_str());
         }
         else {
-          Ref value = ref(sv[2]);
+          Term value = term(sv[2]);
           params[identifier] = value;
         }
       } catch(const std::bad_any_cast&) {
@@ -325,40 +325,40 @@ public:
         arrays[identifier] = static_cast<int>(array.size());
         for(int i = 0; i < static_cast<int>(array.size()); ++i) {
           auto id = make_array_access(identifier, i);
-          params[id] = ref(array[i]);
+          params[id] = term(array[i]);
         }
       }
-      return Ref::boolean(true);
+      return Term::boolean(true);
     }
 
-    Ref make_variable_array_decl(const SV& sv) {
-      int arraySize = static_cast<int>(arena.int_value(ref(sv[0])));
+    Term make_variable_array_decl(const SV& sv) {
+      int arraySize = static_cast<int>(arena.int_value(term(sv[0])));
       auto name = std::any_cast<std::string>(sv[2]);
       arrays[name] = arraySize;
-      Refs decl = make_refs();
+      Terms decl = make_terms();
       for(int i = 0; i < arraySize; ++i) {
         decl.push_back(make_variable_decl(sv, make_array_access(name, i), sv[1], sv[3]));
       }
       if(sv.size() == 5) {
-        Refs array = make_refs();
+        Terms array = make_terms();
         if(!resolve_array(sv, sv[4], array)) {
-          return Ref::boolean(false);
+          return Term::boolean(false);
         }
         for(int i = 0; i < array.size(); ++i) {
           SymID eq = eq_of_decl(arena, decl[i]);
-          decl.push_back(arena.make(eq, {Ref::var(SymID(make_array_access(name, i))), array[i]}));
+          decl.push_back(arena.make(eq, {Term::var(SymID(make_array_access(name, i))), array[i]}));
         }
       }
       return make(sig::AND, decl);
     }
 
-    Ref update_with_annotations(const SV& sv, Ref formula, const SV& annots) {
+    Term update_with_annotations(const SV& sv, Term formula, const SV& annots) {
       for(int i = 0; i < annots.size(); ++i) {
         auto annot = std::any_cast<SV>(annots[i]);
         auto name = std::any_cast<std::string>(annot[0]);
         if(name == "abstract") {
           if(arena.is_exists(formula)) {
-            abstract_types[arena.exists_var(formula)] = static_cast<AType>(arena.int_value(ref(annot[1])));
+            abstract_types[arena.exists_var(formula)] = static_cast<AType>(arena.int_value(term(annot[1])));
           }
           else if(!ignored_annotations.contains("abstract-on-constraint")) {
             ignored_annotations.insert("abstract-on-constraint");
@@ -386,116 +386,116 @@ public:
       return formula;
     }
 
-    Ref make_binary(SymID sig, const SV &sv) {
+    Term make_binary(SymID sig, const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()/*size_t*/) - 1);
       }
-      return arena.make(sig, {ref(sv[1]), ref(sv[2])});
+      return arena.make(sig, {term(sv[1]), term(sv[2])});
     }
 
-    Ref make_unary_fun_eq(SymID sig, const SV &sv) {
+    Term make_unary_fun_eq(SymID sig, const SV &sv) {
       return make_unary_fun_eq(sig, sv, eq_of_result(sig));
     }
 
-    Ref make_unary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
+    Term make_unary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 1, static_cast<int>(sv.size()) - 2);
       }
-      Ref fun = arena.make(sig, {ref(sv[1])});
-      return arena.make(eq_kind, {fun, ref(sv[2])});
+      Term fun = arena.make(sig, {term(sv[1])});
+      return arena.make(eq_kind, {fun, term(sv[2])});
     }
 
-    Ref make_unary_fun(SymID sig, const SV &sv) {
+    Term make_unary_fun(SymID sig, const SV &sv) {
       if(sv.size() != 2) {
         return make_arity_error(sv, sig, 1, static_cast<int>(sv.size()) - 1);
       }
-      return arena.make(sig, {ref(sv[1])});
+      return arena.make(sig, {term(sv[1])});
     }
 
-    Ref make_binary_fun_eq(SymID sig, const SV &sv) {
+    Term make_binary_fun_eq(SymID sig, const SV &sv) {
       return make_binary_fun_eq(sig, sv, eq_of_result(sig));
     }
 
-    Ref make_binary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
+    Term make_binary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
       if(sv.size() != 4) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 2);
       }
-      Ref left = arena.make(sig, {ref(sv[1]), ref(sv[2])});
-      Ref right = ref(sv[3]);
+      Term left = arena.make(sig, {term(sv[1]), term(sv[2])});
+      Term right = term(sv[3]);
       if(eq_kind == sig::EQUIV && arena.is_true(right)) {
         return left;
       }
       return arena.make(eq_kind, {left, right});
     }
 
-    Ref make_binary_fun(SymID sig, const SV& sv) {
+    Term make_binary_fun(SymID sig, const SV& sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 1);
       }
-      return arena.make(sig, {ref(sv[1]), ref(sv[2])});
+      return arena.make(sig, {term(sv[1]), term(sv[2])});
     }
 
-    Ref make_nary_fun(SymID sig, const SV &sv) {
-      Refs seq = make_refs();
+    Term make_nary_fun(SymID sig, const SV &sv) {
+      Terms children = make_terms();
       for(int i = 1; i < sv.size(); ++i) {
-        seq.push_back(ref(sv[i]));
+        children.push_back(term(sv[i]));
       }
-      return make(sig, seq);
+      return make(sig, children);
     }
 
-    Ref make_nary_fun_eq(SymID sig, const SV &sv) {
+    Term make_nary_fun_eq(SymID sig, const SV &sv) {
       if(sv.size() < 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 1);
       }
-      Ref left = ref(sv[1]);
-      Refs right = make_refs();
-      if(!resolve_array(sv, sv[2], right)) { return Ref::boolean(false); }
+      Term left = term(sv[1]);
+      Terms right = make_terms();
+      if(!resolve_array(sv, sv[2], right)) { return Term::boolean(false); }
       return arena.make(eq_of_result(sig), {left, make(sig, right)});
     }
 
-    Ref make_float_in(const SV &sv) {
-      Ref x = ref(sv[1]);
-      Ref lb = arena.make(sig::RGEQ, {x, ref(sv[2])});
-      Ref ub = arena.make(sig::RLEQ, {x, ref(sv[3])});
+    Term make_float_in(const SV &sv) {
+      Term x = term(sv[1]);
+      Term lb = arena.make(sig::RGEQ, {x, term(sv[2])});
+      Term ub = arena.make(sig::RLEQ, {x, term(sv[3])});
       return arena.make(sig::AND, {lb, ub});
     }
 
-    Ref make_log(int base, const SV &sv) {
-      return arena.make(sig::RLOG, {ref(sv[1]), arena.make_real(base, base)});
+    Term make_log(int base, const SV &sv) {
+      return arena.make(sig::RLOG, {term(sv[1]), arena.make_real(base, base)});
     }
 
-    Ref make_log_eq(int base, const SV &sv) {
+    Term make_log_eq(int base, const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig::RLOG, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(sig::REQ, {make_log(base, sv), ref(sv[2])});
+      return arena.make(sig::REQ, {make_log(base, sv), term(sv[2])});
     }
 
     /** `bool2int(a, b)`: b = bool2int(a). */
-    Ref make_bool2int(const SV &sv) {
+    Term make_bool2int(const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig::BOOL2INT, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(sig::ZEQ, {arena.make(sig::BOOL2INT, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::ZEQ, {arena.make(sig::BOOL2INT, {term(sv[1])}), term(sv[2])});
     }
 
     /** `int2float(a, b)`: b = int2real(a). */
-    Ref make_int2float(const SV &sv) {
+    Term make_int2float(const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig::INT2REAL, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(sig::REQ, {arena.make(sig::INT2REAL, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::REQ, {arena.make(sig::INT2REAL, {term(sv[1])}), term(sv[2])});
     }
 
     /** `bool_lt(a, b)`: a < b, that is, `not a /\ b`. */
-    Ref make_bool_lt(const SV &sv) {
+    Term make_bool_lt(const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig::AND, 2, static_cast<int>(sv.size()) - 1);
       }
-      return arena.make(sig::AND, {arena.make(sig::NOT, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::AND, {arena.make(sig::NOT, {term(sv[1])}), term(sv[2])});
     }
 
-    Ref predicate_call(const SV &sv) {
+    Term predicate_call(const SV &sv) {
       auto name = std::any_cast<std::string>(sv[0]);
       if (name == "int_le") { return make_binary(sig::ZLEQ, sv); }
       if (name == "int_lt") { return make_binary(sig::ZLT, sv); }
@@ -536,8 +536,8 @@ public:
         if(sv.size() != 4) {
           return make_arity_error(sv, sig::AND, 3, static_cast<int>(sv.size()) - 1);
         }
-        Ref lt = arena.make(sig::AND, {arena.make(sig::NOT, {ref(sv[1])}), ref(sv[2])});
-        return arena.make(sig::EQUIV, {lt, ref(sv[3])});
+        Term lt = arena.make(sig::AND, {arena.make(sig::NOT, {term(sv[1])}), term(sv[2])});
+        return arena.make(sig::EQUIV, {lt, term(sv[3])});
       }
       if (name == "bool_and") { return make_binary_fun_eq(sig::AND, sv, sig::EQUIV); }
       if (name == "bool_not") {
@@ -598,7 +598,7 @@ public:
       if (name == "float_lt_reif") { return make_binary_fun_eq(sig::RLT, sv, sig::EQUIV); }
       if (name == "float_in") { return make_float_in(sv); }
       if (name == "float_in_reif") {
-        return arena.make(sig::EQUIV, {make_float_in(sv), ref(sv[4])});
+        return arena.make(sig::EQUIV, {make_float_in(sv), term(sv[4])});
       }
       if (name == "float_log10") { return make_log_eq(10, sv); }
       if (name == "float_log2") { return make_log_eq(2, sv); }
@@ -656,12 +656,12 @@ public:
       return make_error(sv, "Unknown predicate `" + name + "`");
     }
 
-    Ref function_call(const SV &sv) {
+    Term function_call(const SV &sv) {
       auto name = std::any_cast<std::string>(sv[0]);
       silent = true;
       bool err = error;
       error = false;
-      Ref p = predicate_call(sv);
+      Term p = predicate_call(sv);
       silent = false;
       if(!error) {
         return p;
@@ -726,15 +726,15 @@ public:
     /** Each statement is a root of the arena, a conjunction is split into several roots. */
     void make_statements(const SV& sv) {
       for(int i = 0; i < sv.size(); ++i) {
-        Ref statement = ref(sv[i]);
+        Term statement = term(sv[i]);
         if(!arena.is_true(statement)) {
           arena.push_root(statement);
         }
       }
     }
 
-    Ref make_existential(const SV& sv, const So& ty, const std::string& name, const std::any& sv_annots) {
-      Ref exists = arena.make_exists(SymID(name.data()), ty);
+    Term make_existential(const SV& sv, const So& ty, const std::string& name, const std::any& sv_annots) {
+      Term exists = arena.make_exists(SymID(name.data()), ty);
       auto annots = std::any_cast<SV>(sv_annots);
       return update_with_annotations(sv, exists, annots);
     }
@@ -744,12 +744,12 @@ public:
       return std::string(name.data()) + "[" + std::to_string(i+1) + "]"; // FlatZinc array starts at 1.
     }
 
-    Ref make_variable_init_decl(const SV& sv) {
+    Term make_variable_init_decl(const SV& sv) {
       auto name = std::any_cast<std::string>(sv[1]);
-      Ref var_decl = make_variable_decl(sv, name, sv[0], sv[2]);
+      Term var_decl = make_variable_decl(sv, name, sv[0], sv[2]);
       if(sv.size() == 4) {
         SymID eq = eq_of_decl(arena, var_decl);
-        Ref init = arena.make(eq, {Ref::var(SymID(name.data())), ref(sv[3])});
+        Term init = arena.make(eq, {Term::var(SymID(name.data())), term(sv[3])});
         return arena.make(sig::AND, {var_decl, init});
       }
       else {
@@ -757,49 +757,49 @@ public:
       }
     }
 
-    Ref make_variable_decl(const SV& sv, const std::string& name, const std::any& typeVar, const std::any& annots) {
+    Term make_variable_decl(const SV& sv, const std::string& name, const std::any& typeVar, const std::any& annots) {
       try {
         auto ty = std::any_cast<So>(typeVar);
         return make_existential(sv, ty, name, annots);
       }
       catch(const std::bad_any_cast&) {
-        Ref typeValue = ref(typeVar);
-        Ref inConstraint = arena.make(sig::IN, {Ref::var(SymID(name.data())), typeValue});
+        Term typeValue = term(typeVar);
+        Term inConstraint = arena.make(sig::IN, {Term::var(SymID(name.data())), typeValue});
         auto sort = arena.sort(typeValue);
         if(!sort.has_value() || !sort->is_set()) {
           return make_error(sv, "We only allow type-value of variables to be of type Set.");
         }
-        Ref exists = make_existential(sv, *(sort->sub), name, annots);
+        Term exists = make_existential(sv, *(sort->sub), name, annots);
         return arena.make(sig::AND, {exists, inConstraint});
       }
     }
 
-    Ref make_element_constraint(const std::string& name, const SV& sv) {
+    Term make_element_constraint(const std::string& name, const SV& sv) {
       if(sv.size() < 4) {
         return make_error(sv, "`" + name + "` expects 3 parameters, but we got `" + std::to_string(sv.size()-1) + "` parameters");
       }
-      Ref index = ref(sv[1]);
-      Refs array = make_refs();
+      Term index = term(sv[1]);
+      Terms array = make_terms();
       if(!resolve_array(sv, sv[2], array)) {
-        return Ref::boolean(false);
+        return Term::boolean(false);
       }
-      Ref value = ref(sv[3]);
+      Term value = term(sv[3]);
       SymID eq = name.find("bool") != std::string::npos ? sig::EQUIV
         : (name.find("float") != std::string::npos ? sig::REQ
         : (name.find("set") != std::string::npos ? sig::EQ : sig::ZEQ));
-      Refs seq = make_refs();
+      Terms children = make_terms();
       for(int i = 0; i < array.size(); ++i) {
         // index = (i+1) ==> varName = value
-        Ref premise = arena.make(sig::ZEQ, {index, arena.make_int(i+1)});
-        Ref conclusion = arena.make(eq, {array[i], value});
-        seq.push_back(arena.make(sig::IMPLY, {premise, conclusion}));
+        Term premise = arena.make(sig::ZEQ, {index, arena.make_int(i+1)});
+        Term conclusion = arena.make(eq, {array[i], value});
+        children.push_back(arena.make(sig::IMPLY, {premise, conclusion}));
       }
-      return make(sig::AND, seq);
+      return make(sig::AND, children);
     }
 
-    Ref resolve_bool(const SV& sv, const std::any& any) {
+    Term resolve_bool(const SV& sv, const std::any& any) {
       try {
-        Ref boolParam = ref(any);
+        Term boolParam = term(any);
         if(boolParam.is_var()) {
           std::string paramName(boolParam.var().data());
           if(params.contains(paramName)) {
@@ -821,12 +821,12 @@ public:
       }
     }
 
-    /** Add the elements of the array to `seq`.
+    /** Add the elements of the array to `children`.
      * The array can either be a literal array directly, or the name of an array.
      * \return `false` if `any` is not an array (an error is reported). */
-    bool resolve_array(const SV& sv, const std::any& any, Refs& seq) {
+    bool resolve_array(const SV& sv, const std::any& any, Terms& children) {
       try {
-        Ref arrayVar = ref(any);
+        Term arrayVar = term(any);
         if(arrayVar.is_var()) {
           std::string arrayName(arrayVar.var().data());
           if(arrays.contains(arrayName)) {
@@ -834,10 +834,10 @@ public:
             for(int i = 0; i < size; ++i) {
               auto varName = make_array_access(arrayName, i);
               if(params.contains(varName)) {
-                seq.push_back(params[varName]);
+                children.push_back(params[varName]);
               }
               else {
-                seq.push_back(Ref::var(SymID(varName.data())));
+                children.push_back(Term::var(SymID(varName.data())));
               }
             }
           }
@@ -855,7 +855,7 @@ public:
         try {
           auto array = std::any_cast<SV>(any);
           for(int i = 0; i < array.size(); ++i) {
-            seq.push_back(ref(array[i]));
+            children.push_back(term(array[i]));
           }
         }
         catch(const std::bad_any_cast&) {
@@ -867,15 +867,15 @@ public:
     }
 
     /** `sig` is the integer comparison (`sig::ZEQ`, `sig::ZLEQ` or `sig::ZNEQ`), it is mapped to the real comparison for `float_lin_*` constraints. */
-    Ref make_linear_constraint(const std::string& name, SymID sig, const SV& sv) {
+    Term make_linear_constraint(const std::string& name, SymID sig, const SV& sv) {
       if(sv.size() != 4 && sv.size() != 5) {
         return make_error(sv, "`" + name + "` expects 3 (or 4 if reified) parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
       }
-      Refs as = make_refs();
-      if(!resolve_array(sv, sv[1], as)) { return Ref::boolean(false); }
-      Refs bs = make_refs();
-      if(!resolve_array(sv, sv[2], bs)) { return Ref::boolean(false); }
-      Ref c = ref(sv[3]);
+      Terms as = make_terms();
+      if(!resolve_array(sv, sv[1], as)) { return Term::boolean(false); }
+      Terms bs = make_terms();
+      if(!resolve_array(sv, sv[2], bs)) { return Term::boolean(false); }
+      Term c = term(sv[3]);
       if(as.size() != bs.size()) {
         return make_error(sv, "`" + name + "` expects arrays of the same size.");
       }
@@ -886,31 +886,31 @@ public:
       if(is_float) {
         sig = sig == sig::ZEQ ? sig::REQ : (sig == sig::ZLEQ ? sig::RLEQ : sig::RNEQ);
       }
-      Refs sum = make_refs();
+      Terms sum = make_terms();
       for(int i = 0; i < as.size(); ++i) {
-        Ref b = is_bool ? arena.make(sig::BOOL2INT, {bs[i]}) : bs[i];
+        Term b = is_bool ? arena.make(sig::BOOL2INT, {bs[i]}) : bs[i];
         sum.push_back(arena.make(mul, {as[i], b}));
       }
-      Ref linearCons =
+      Term linearCons =
           sum.size() == 1
         ? arena.make(sig, {sum[0], c})
         : arena.make(sig, {make(add, sum), c});
       if(sv.size() == 5) { // reified version.
-        return arena.make(sig::EQUIV, {ref(sv[4]), linearCons});
+        return arena.make(sig::EQUIV, {term(sv[4]), linearCons});
       }
       else {
         return linearCons;
       }
     }
 
-    Ref make_boolean_constraint(const std::string& name, SymID sig, const SV& sv) {
+    Term make_boolean_constraint(const std::string& name, SymID sig, const SV& sv) {
       if(sv.size() != 2 && sv.size() != 3) {
         return make_error(sv, "`" + name + "` expects 1 (or 2 if reified) parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
       }
-      Refs array = make_refs();
-      if(!resolve_array(sv, sv[1], array)) { return Ref::boolean(false); }
+      Terms array = make_terms();
+      if(!resolve_array(sv, sv[1], array)) { return Term::boolean(false); }
       if(sv.size() == 3) { // reified
-        Ref b = ref(sv[2]);
+        Term b = term(sv[2]);
         return arena.make(sig::EQUIV, {b, make(sig, array)});
       }
       else {
@@ -918,23 +918,23 @@ public:
       }
     }
 
-    Ref make_boolean_clause(const std::string& name, const SV& sv) {
+    Term make_boolean_clause(const std::string& name, const SV& sv) {
       if(sv.size() != 3 && sv.size() != 4) {
         return make_error(sv, "`" + name + "` expects 2 (or 3 if reified) parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
       }
-      Refs as = make_refs();
-      if(!resolve_array(sv, sv[1], as)) { return Ref::boolean(false); }
-      Refs bs = make_refs();
-      if(!resolve_array(sv, sv[2], bs)) { return Ref::boolean(false); }
-      Refs negs = make_refs();
+      Terms as = make_terms();
+      if(!resolve_array(sv, sv[1], as)) { return Term::boolean(false); }
+      Terms bs = make_terms();
+      if(!resolve_array(sv, sv[2], bs)) { return Term::boolean(false); }
+      Terms negs = make_terms();
       for(int i = 0; i < bs.size(); ++i) {
         negs.push_back(arena.make(sig::NOT, {bs[i]}));
       }
-      Ref pos_clause = make(sig::OR, as);
-      Ref neg_clause = make(sig::OR, negs);
-      Ref clause = arena.make(sig::OR, {pos_clause, neg_clause});
+      Term pos_clause = make(sig::OR, as);
+      Term neg_clause = make(sig::OR, negs);
+      Term clause = arena.make(sig::OR, {pos_clause, neg_clause});
       if(sv.size() == 4) {
-        return arena.make(sig::EQUIV, {ref(sv[3]), clause});
+        return arena.make(sig::EQUIV, {term(sv[3]), clause});
       }
       else {
         return clause;
@@ -945,15 +945,15 @@ public:
      * If `f` represents the values taken by an integer variable, then 2147483647 and {} are the wildcards.
      * If `f` represents the values taken by a set of integer variable, then {2147483647} is the wildcard.
      */
-    bool is_wildcard(Ref f, const So& sort) {
+    bool is_wildcard(Term f, const So& sort) {
       if(sort.is_int()) {
         return (arena.is_int(f) && arena.int_value(f) == 2147483647)
             || (arena.is_set(f) && arena.set_intervals(f).size() == 0);
       }
       else if(sort.is_set() && arena.is_set(f) && arena.set_intervals(f).size() == 1) {
         auto range = arena.set_intervals(f)[0];
-        Ref l = battery::get<0>(range);
-        Ref u = battery::get<1>(range);
+        Term l = battery::get<0>(range);
+        Term u = battery::get<1>(range);
         return arena.is_int(l) && arena.is_int(u) && arena.int_value(l) == 2147483647 && arena.int_value(u) == 2147483647;
       }
       return false;
@@ -972,7 +972,7 @@ public:
 
     /** The number of rows of a basic table is the number of cells divided by the number of columns of the table (twice the number of variables).
      * (The former `TFormula` parser divided by the number of variables, and thus read past the end of the table.) */
-    Ref make_table_constraint(const std::string& name, const SV& sv, TableKind kind) {
+    Term make_table_constraint(const std::string& name, const SV& sv, TableKind kind) {
       bool positive = true;
       int header_idx = 1;
       int table_idx = 2;
@@ -983,16 +983,16 @@ public:
         if(sv.size() != 4) {
           return make_error(sv, "`" + name + "` expects 3 parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
         }
-        Ref boolParam = resolve_bool(sv, sv[1]);
+        Term boolParam = resolve_bool(sv, sv[1]);
         if(!boolParam.is_bool()) { return boolParam; }
         positive = boolParam.boolean();
         ++header_idx;
         ++table_idx;
       }
-      Refs header = make_refs();
-      if(!resolve_array(sv, sv[header_idx], header)) { return Ref::boolean(false); }
-      Refs table = make_refs();
-      if(!resolve_array(sv, sv[table_idx], table)) { return Ref::boolean(false); }
+      Terms header = make_terms();
+      if(!resolve_array(sv, sv[header_idx], header)) { return Term::boolean(false); }
+      Terms table = make_terms();
+      if(!resolve_array(sv, sv[table_idx], table)) { return Term::boolean(false); }
       size_t num_t_cols = (kind == TableKind::BASIC) ? header.size() * 2 : header.size();
       if(table.size() % num_t_cols != 0) {
         return make_error(sv, "`" + name + "` expects the number of variables is equal to the number of columns of the table (or twice for basic tables).");
@@ -1000,13 +1000,13 @@ public:
       size_t num_cols = header.size();
       size_t num_rows = table.size() / num_t_cols;
       So sort = sort_of_table_constraint(name);
-      Refs disjuncts = make_refs();
+      Terms disjuncts = make_terms();
       for(int i = 0; i < num_rows; ++i) {
-        Refs conjuncts = make_refs();
+        Terms conjuncts = make_terms();
         for(int z = 0; z < num_cols; ++z) {
           int j = z * (kind == TableKind::BASIC ? 2 : 1);
-          Ref cell = table[i*num_t_cols + j];
-          Ref var = header[z];
+          Term cell = table[i*num_t_cols + j];
+          Term var = header[z];
           switch(kind) {
             case TableKind::SHORT: {
               if(is_wildcard(cell, sort)) { continue; }
@@ -1028,8 +1028,8 @@ public:
               break;
             }
             case TableKind::BASIC: {
-              Ref l = cell;
-              Ref u = table[i*num_t_cols + j + 1];
+              Term l = cell;
+              Term u = table[i*num_t_cols + j + 1];
               if(!arena.is_set(l) && !arena.is_int(l) && !arena.is_set(u) && !arena.is_int(u)) {
                 return make_error(sv, "`" + name + "` expects each cell to be an integer or a set.");
               }
@@ -1054,7 +1054,7 @@ public:
           }
         }
         if(conjuncts.size() == 0) {
-          return Ref::boolean(true);
+          return Term::boolean(true);
         }
         else if(conjuncts.size() == 1) {
           disjuncts.push_back(conjuncts[0]);
@@ -1064,7 +1064,7 @@ public:
         }
       }
       if(disjuncts.size() == 0) {
-        return Ref::boolean(false);
+        return Term::boolean(false);
       }
       else if(disjuncts.size() == 1) {
         return disjuncts[0];
@@ -1074,58 +1074,58 @@ public:
       }
     }
 
-    Ref make_solve_item(const SV& sv) {
+    Term make_solve_item(const SV& sv) {
       if(sv.size() == 1) {
-        return ref(sv[0]);
+        return term(sv[0]);
       }
       else {
-        if(arena.is_true(ref(sv[1]))) {
-          return ref(sv[0]);
+        if(arena.is_true(term(sv[1]))) {
+          return term(sv[0]);
         }
         else {
-          return arena.make(sig::AND, {ref(sv[0]), ref(sv[1])});
+          return arena.make(sig::AND, {term(sv[0]), term(sv[1])});
         }
       }
     }
 
-    void make_seq_search(const SV& sv, Refs& seq) {
+    void make_seq_search(const SV& sv, Terms& children) {
       for(int i = 0; i < sv.size(); ++i) {
-        Ref sub_search = ref(sv[i]);
+        Term sub_search = term(sv[i]);
         if(arena.is_app_of(sub_search, sig::AND)) {
           for(int j = 0; j < arena.arity(sub_search); ++j) {
-            seq.push_back(arena.child(sub_search, j));
+            children.push_back(arena.child(sub_search, j));
           }
         }
         else {
-          seq.push_back(sub_search);
+          children.push_back(sub_search);
         }
       }
     }
 
-    Ref make_seq_search(const SV& sv) {
-      Refs seq = make_refs();
-      make_seq_search(sv, seq);
-      return make(sig::AND, seq);
+    Term make_seq_search(const SV& sv) {
+      Terms children = make_terms();
+      make_seq_search(sv, children);
+      return make(sig::AND, children);
     }
 
     /** If the search annotation is not given an array of variables, the error is reported (the former `TFormula` parser read its elements anyway, which is undefined behavior). */
-    Ref make_base_search(const SV& sv) {
-      Refs seq = make_refs();
-      seq.push_back(make(std::any_cast<std::string>(sv[1]), make_refs()));
-      seq.push_back(make(std::any_cast<std::string>(sv[2]), make_refs()));
-      Refs array = make_refs();
+    Term make_base_search(const SV& sv) {
+      Terms children = make_terms();
+      children.push_back(make(std::any_cast<std::string>(sv[1]), make_terms()));
+      children.push_back(make(std::any_cast<std::string>(sv[2]), make_terms()));
+      Terms array = make_terms();
       resolve_array(sv, sv[0], array);
       for(int i = 0; i < array.size(); ++i) {
         if(array[i].is_var()) {
-          seq.push_back(array[i]);
+          children.push_back(array[i]);
         }
       }
-      return make("search", seq);
+      return make("search", children);
     }
 
-    Ref make_search_annotations(const SV& sv) {
+    Term make_search_annotations(const SV& sv) {
       if(sv.size() == 1) {
-        return ref(sv[0]);
+        return term(sv[0]);
       }
       else {
         return make_seq_search(sv);

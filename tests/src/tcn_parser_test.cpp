@@ -73,8 +73,8 @@ TEST(TCNParser, Structure) {
   Arena a;
   SolverOutput<standard_allocator> out{standard_allocator{}};
   ASSERT_TRUE(parse_tcn(file, a, out));
-  auto x = [](int i) { return Ref::var(SymID("x" + std::to_string(i))); };
-  std::vector<Ref> expected = {
+  auto x = [](int i) { return Term::var(SymID("x" + std::to_string(i))); };
+  std::vector<Term> expected = {
     a.make_exists(SymID("x0"), Sort<standard_allocator>(Sort<standard_allocator>::Int)),
     a.make(sig::ZGEQ, {x(0), a.make_int(0)}),
     a.make(sig::ZLEQ, {x(0), a.make_int(10)}),

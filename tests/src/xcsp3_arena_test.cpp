@@ -463,9 +463,9 @@ TEST(XCSP3ArenaParser, MissingFile) {
 /* --- The structure of the arena --- */
 
 namespace {
-  Ref v(const char* name) { return Ref::var(SymID(name)); }
+  Term v(const char* name) { return Term::var(SymID(name)); }
 
-  void expect_roots(const Arena& a, const std::vector<Ref>& expected) {
+  void expect_roots(const Arena& a, const std::vector<Term>& expected) {
     ASSERT_EQ(a.roots().size(), expected.size());
     for(size_t i = 0; i < expected.size(); ++i) {
       EXPECT_TRUE(a.equal(a.roots()[i], expected[i])) << "root " << i;
@@ -571,7 +571,7 @@ TEST(XCSP3ArenaParser, StructureElementRankFirst) {
     "<element> <list> x[] </list> <index rank=\"first\"> i </index> <value> 2 </value> </element>"), a));
   auto roots = a.roots();
   ASSERT_EQ(roots.size(), 3 + 6 + 2 + 4);
-  Ref m0 = a.make(sig::ZEQ, {v("x[0]"), a.make_int(2)});
+  Term m0 = a.make(sig::ZEQ, {v("x[0]"), a.make_int(2)});
   EXPECT_TRUE(a.equal(roots[9], a.make(sig::ZGEQ, {v("i"), a.make_int(0)})));
   EXPECT_TRUE(a.equal(roots[10], a.make(sig::ZLEQ, {v("i"), a.make_int(1)})));
   EXPECT_TRUE(a.equal(roots[11], a.make(sig::IMPLY, {a.make(sig::ZEQ, {v("i"), a.make_int(0)}), m0})));
@@ -582,8 +582,8 @@ TEST(XCSP3ArenaParser, StructureElementRankFirst) {
 /** The formula is added to the roots already in the arena. */
 TEST(XCSP3ArenaParser, AppendsToRoots) {
   Arena a;
-  a.push_root(Ref::boolean(true));
+  a.push_root(Term::boolean(true));
   ASSERT_TRUE(parse_xcsp3_str(instance("<var id=\"x\"> 0..1 </var>\n", "<intension> eq(x,1) </intension>"), a));
   ASSERT_EQ(a.roots().size(), 1 + 3 + 1);
-  EXPECT_EQ(a.roots()[0], Ref::boolean(true));
+  EXPECT_EQ(a.roots()[0], Term::boolean(true));
 }

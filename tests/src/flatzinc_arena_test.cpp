@@ -494,9 +494,9 @@ TEST(FlatZincArenaParser, GoldenTurboTests) {
 }
 
 /** The roots of an arena, as a vector. */
-std::vector<Ref> roots_of(const Arena& arena) {
+std::vector<Term> roots_of(const Arena& arena) {
   auto rs = arena.roots();
-  return std::vector<Ref>(rs.begin(), rs.end());
+  return std::vector<Term>(rs.begin(), rs.end());
 }
 
 TEST(FlatZincArenaParser, LinearConstraint) {
@@ -504,17 +504,17 @@ TEST(FlatZincArenaParser, LinearConstraint) {
   ASSERT_TRUE(parse_flatzinc_str("var int: x; var int: y; constraint int_lin_le([2,3],[x,y],5);", arena));
   auto roots = roots_of(arena);
   ASSERT_EQ(roots.size(), 3);
-  Ref x = Ref::var(SymID("x"));
-  Ref y = Ref::var(SymID("y"));
+  Term x = Term::var(SymID("x"));
+  Term y = Term::var(SymID("y"));
   EXPECT_TRUE(arena.is_exists(roots[0]));
   EXPECT_EQ(arena.exists_var(roots[0]), SymID("x"));
   EXPECT_TRUE(arena.exists_sort(roots[0]).is_int());
   EXPECT_EQ(arena.exists_var(roots[1]), SymID("y"));
   Arena expected_arena;
-  Ref sum = expected_arena.make(sig::ZADD, {
+  Term sum = expected_arena.make(sig::ZADD, {
     expected_arena.make(sig::ZMUL, {expected_arena.make_int(2), x}),
     expected_arena.make(sig::ZMUL, {expected_arena.make_int(3), y})});
-  Ref expected = expected_arena.make(sig::ZLEQ, {sum, expected_arena.make_int(5)});
+  Term expected = expected_arena.make(sig::ZLEQ, {sum, expected_arena.make_int(5)});
   EXPECT_TRUE(arena.equal(roots[2], expected_arena, expected));
 }
 
@@ -524,13 +524,13 @@ TEST(FlatZincArenaParser, VariableWithDomain) {
   auto roots = roots_of(arena);
   ASSERT_EQ(roots.size(), 4);
   Arena e;
-  Ref x = Ref::var(SymID("x"));
-  Ref s = Ref::var(SymID("s"));
+  Term x = Term::var(SymID("x"));
+  Term s = Term::var(SymID("s"));
   EXPECT_TRUE(arena.equal(roots[0], e, e.make_exists(SymID("x"), Sort<standard_allocator>(Sort<standard_allocator>::Int))));
   EXPECT_TRUE(arena.equal(roots[1], e, e.make(sig::IN, {x, e.make_set({e.make_int(1), e.make_int(10)})})));
   EXPECT_TRUE(arena.equal(roots[2], e, e.make_exists(SymID("s"), Sort<standard_allocator>(Sort<standard_allocator>::Set, Sort<standard_allocator>(Sort<standard_allocator>::Int)))));
-  Ref empty = e.make_set(battery::span<const Ref>());
-  Ref sub = e.make_set({e.make_int(1), e.make_int(5)});
+  Term empty = e.make_set(battery::span<const Term>());
+  Term sub = e.make_set({e.make_int(1), e.make_int(5)});
   EXPECT_TRUE(arena.equal(roots[3], e, e.make(sig::IN, {s, e.make_set({empty, sub})})));
 }
 
@@ -540,10 +540,10 @@ TEST(FlatZincArenaParser, SearchAnnotation) {
   auto roots = roots_of(arena);
   ASSERT_EQ(roots.size(), 4);
   Arena e;
-  Ref x = Ref::var(SymID("x"));
-  Ref y = Ref::var(SymID("y"));
-  Ref none = e.make(SymID("first_fail"), battery::span<const Ref>(), false);
-  Ref val = e.make(SymID("indomain_min"), battery::span<const Ref>(), false);
+  Term x = Term::var(SymID("x"));
+  Term y = Term::var(SymID("y"));
+  Term none = e.make(SymID("first_fail"), battery::span<const Term>(), false);
+  Term val = e.make(SymID("indomain_min"), battery::span<const Term>(), false);
   EXPECT_TRUE(arena.equal(roots[2], e, e.make(SymID("search"), {none, val, x, y}, false)));
   EXPECT_TRUE(arena.equal(roots[3], e, e.make(sig::MINIMIZE, {x})));
 }
@@ -555,10 +555,10 @@ TEST(FlatZincArenaParser, BasicTable) {
   auto roots = roots_of(arena);
   ASSERT_EQ(roots.size(), 3);
   Arena e;
-  Ref x = Ref::var(SymID("x"));
-  Ref y = Ref::var(SymID("y"));
-  Ref row1 = e.make(sig::AND, {e.make(sig::ZGEQ, {x, e.make_int(1)}), e.make(sig::ZLEQ, {x, e.make_int(5)}), e.make(sig::ZLEQ, {y, e.make_int(3)})});
-  Ref row2 = e.make(sig::AND, {e.make(sig::ZGEQ, {x, e.make_int(4)}), e.make(sig::ZLEQ, {x, e.make_int(4)}), e.make(sig::ZGEQ, {y, e.make_int(0)})});
+  Term x = Term::var(SymID("x"));
+  Term y = Term::var(SymID("y"));
+  Term row1 = e.make(sig::AND, {e.make(sig::ZGEQ, {x, e.make_int(1)}), e.make(sig::ZLEQ, {x, e.make_int(5)}), e.make(sig::ZLEQ, {y, e.make_int(3)})});
+  Term row2 = e.make(sig::AND, {e.make(sig::ZGEQ, {x, e.make_int(4)}), e.make(sig::ZLEQ, {x, e.make_int(4)}), e.make(sig::ZGEQ, {y, e.make_int(0)})});
   EXPECT_TRUE(arena.equal(roots[2], e, e.make(sig::OR, {row1, row2})));
 
   Arena arena2;
@@ -566,12 +566,12 @@ TEST(FlatZincArenaParser, BasicTable) {
   roots = roots_of(arena2);
   ASSERT_EQ(roots.size(), 2);
   Arena e2;
-  Ref s = Ref::var(SymID("s"));
-  Ref one = e2.make_set({e2.make_int(1), e2.make_int(1)});
-  Ref upto3 = e2.make_set({e2.make_int(1), e2.make_int(3)});
-  Ref five = e2.make_set({e2.make_int(5), e2.make_int(5)});
-  Ref r1 = e2.make(sig::AND, {e2.make(sig::SUPSETEQ, {s, one}), e2.make(sig::SUBSETEQ, {s, upto3})});
-  Ref r2 = e2.make(sig::SUBSETEQ, {s, five});
+  Term s = Term::var(SymID("s"));
+  Term one = e2.make_set({e2.make_int(1), e2.make_int(1)});
+  Term upto3 = e2.make_set({e2.make_int(1), e2.make_int(3)});
+  Term five = e2.make_set({e2.make_int(5), e2.make_int(5)});
+  Term r1 = e2.make(sig::AND, {e2.make(sig::SUPSETEQ, {s, one}), e2.make(sig::SUBSETEQ, {s, upto3})});
+  Term r2 = e2.make(sig::SUBSETEQ, {s, five});
   EXPECT_TRUE(arena2.equal(roots[1], e2, e2.make(sig::OR, {r1, r2})));
 }
 
@@ -590,15 +590,15 @@ TEST(FlatZincArenaParser, ParametersAreShared) {
   auto roots = roots_of(twice);
   ASSERT_EQ(roots.size(), 5);
   // The coefficients are the same blocks in both constraints.
-  Ref sum1 = twice.child(roots[3], 0);
-  Ref sum2 = twice.child(roots[4], 0);
+  Term sum1 = twice.child(roots[3], 0);
+  Term sum2 = twice.child(roots[4], 0);
   for(int i = 0; i < 3; ++i) {
-    Ref coef = twice.child(twice.child(sum1, i), 0);
+    Term coef = twice.child(twice.child(sum1, i), 0);
     EXPECT_TRUE(coef.is_block());
     EXPECT_EQ(coef, twice.child(twice.child(sum2, i), 0));
   }
   // The second constraint only adds its own blocks: sig::ZLEQ (2+2 words), sig::ZADD (2+3 words and one padding word) and three sig::ZMUL (3 * (2+2) words); a copy of the coefficients would add 3 * 4 words.
-  size_t constraint_bytes = (4 + 6 + 3 * 4) * sizeof(Ref);
+  size_t constraint_bytes = (4 + 6 + 3 * 4) * sizeof(Term);
   EXPECT_EQ(twice.bytes() - once.bytes(), constraint_bytes);
 }
 
@@ -615,7 +615,7 @@ TEST(FlatZincArenaParser, ParameterArrayShared) {
   auto roots = roots_of(arena);
   ASSERT_EQ(roots.size(), 6);
   // sig::RLEQ(sig::RADD(sig::RMUL(1.5, f), sig::RMUL(2.5, g)), 3.0)
-  Ref coef1 = arena.child(arena.child(arena.child(roots[3], 0), 0), 0);
+  Term coef1 = arena.child(arena.child(arena.child(roots[3], 0), 0), 0);
   EXPECT_TRUE(arena.is_real(coef1));
   // sig::AND(sig::IMPLY(sig::ZEQ(i, 1), sig::REQ(1.5, f)), sig::IMPLY(sig::ZEQ(i, 2), sig::REQ(2.5, f))), split into two roots.
   ASSERT_TRUE(arena.is_app_of(roots[4], sig::IMPLY));

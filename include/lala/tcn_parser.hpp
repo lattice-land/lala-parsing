@@ -190,23 +190,23 @@ struct TCNArenaSink {
     arena.push_root(arena.make_exists(SymID(x), Sort<Allocator>(Sort<Allocator>::Int)));
   }
   void bound(const std::string& x, SymID sig, logic_int k) {
-    arena.push_root(arena.make(sig, {Ref::var(SymID(x)), arena.make_int(k)}));
+    arena.push_root(arena.make(sig, {Term::var(SymID(x)), arena.make_int(k)}));
   }
   void ternary(const std::string& x, const std::string& y, SymID op, const std::string& z) {
-    Ref rhs = arena.make(op, {Ref::var(SymID(y)), Ref::var(SymID(z))});
-    arena.push_root(arena.make(sig::ZEQ, {Ref::var(SymID(x)), rhs}));
+    Term rhs = arena.make(op, {Term::var(SymID(y)), Term::var(SymID(z))});
+    arena.push_root(arena.make(sig::ZEQ, {Term::var(SymID(x)), rhs}));
   }
   void search(const std::string& var_order, const std::string& val_order, const std::vector<std::string>& vars) {
-    battery::vector<Ref, Allocator> args(arena.get_allocator());
+    battery::vector<Term, Allocator> args(arena.get_allocator());
     args.push_back(arena.make(SymID(var_order), {}, false));
     args.push_back(arena.make(SymID(val_order), {}, false));
     for(const auto& v : vars) {
-      args.push_back(Ref::var(SymID(v)));
+      args.push_back(Term::var(SymID(v)));
     }
-    arena.push_root(arena.make(SymID("search"), battery::span<const Ref>(args.data(), args.size()), false));
+    arena.push_root(arena.make(SymID("search"), battery::span<const Term>(args.data(), args.size()), false));
   }
   void minimize(const std::string& x) {
-    arena.push_root(arena.make(sig::MINIMIZE, {Ref::var(SymID(x))}));
+    arena.push_root(arena.make(sig::MINIMIZE, {Term::var(SymID(x))}));
   }
 };
 

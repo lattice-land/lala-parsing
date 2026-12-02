@@ -157,9 +157,9 @@ private:
     return arena.make(sig, battery::span<const Ref>(children.data(), children.size()));
   }
 
-  /** An application of an extended symbol (never flattened). */
-  Ref make_nary(const char* esig, const std::vector<Ref>& children) {
-    return arena.make(SymID(esig), battery::span<const Ref>(children.data(), children.size()), false);
+  /** An application of the extended symbol `name` (never flattened). */
+  Ref make_nary(const char* name, const std::vector<Ref>& children) {
+    return arena.make(SymID(name), battery::span<const Ref>(children.data(), children.size()), false);
   }
 
   Ref to_lala_logical_variable(XVariable* variable) {

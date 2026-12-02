@@ -15,7 +15,6 @@
 #include "XCSP3CoreParser.h"
 
 #include "lala/logic/ast.hpp"
-#include "lala/logic/formula_arena.hpp"
 
 #include "solver_output.hpp"
 

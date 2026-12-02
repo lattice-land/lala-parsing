@@ -6,7 +6,6 @@
 #include <functional>
 #include <peglib.h>
 #include <lala/logic/ast.hpp>
-#include <lala/logic/formula_arena.hpp>
 
 namespace lala {
 

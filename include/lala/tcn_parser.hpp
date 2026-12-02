@@ -9,7 +9,6 @@
 #include "battery/shared_ptr.hpp"
 #include <vector>
 #include "lala/logic/ast.hpp"
-#include "lala/logic/formula_arena.hpp"
 #include "solver_output.hpp"
 
 namespace lala {

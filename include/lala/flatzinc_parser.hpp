@@ -17,7 +17,6 @@
 #include <cinttypes>
 #include "battery/shared_ptr.hpp"
 #include "lala/logic/ast.hpp"
-#include "lala/logic/formula_arena.hpp"
 #include "lala/logic/algorithm.hpp"
 #include "solver_output.hpp"
 

@@ -50,7 +50,7 @@ TEST(FlatZincParser, AbstractOnConstraintIsIgnored) {
   EXPECT_TRUE(types.empty());
   EXPECT_NE(err.find("abstract"), std::string::npos);
   ASSERT_EQ(arena.roots().size(), 2);
-  EXPECT_TRUE(arena.is_app_of(arena.roots()[1], ZLEQ));
+  EXPECT_TRUE(arena.is_app_of(arena.roots()[1], sig::ZLEQ));
 }
 
 /** Without a table, `abstract(n)` is accepted and has no effect on the formula. */

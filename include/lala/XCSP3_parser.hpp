@@ -71,7 +71,7 @@ inline void displayList(const std::vector<XCSP3Core::XVariable*>& list, const st
  * the existential quantifiers of the variables (in their order of declaration, the auxiliary variables included), followed by the constraints.
  * `build_formula` adds them to the roots of the arena.
  * The unsupported constraints throw a `std::runtime_error`.
- * The XCSP3 names that clash with the symbols of `lala` (e.g., the `OrderType` `LT` and the `Sig` `LT`) are qualified. */
+ * The XCSP3 names that clash with the symbols of `lala` (e.g., the `OrderType` `sig::LT` and the `SymID` `sig::LT`) are qualified. */
 template <class Allocator>
 class XCSP3ArenaCallbacks : public XCSP3Core::XCSP3CoreCallbacks {
 public:
@@ -145,15 +145,15 @@ private:
     return Ref::var(SymID(name.c_str()));
   }
 
-  Ref make_unary(Sig sig, Ref child) {
+  Ref make_unary(SymID sig, Ref child) {
     return arena.make(sig, {child});
   }
 
-  Ref make_binary(Ref lhs, Sig sig, Ref rhs) {
+  Ref make_binary(Ref lhs, SymID sig, Ref rhs) {
     return arena.make(sig, {lhs, rhs});
   }
 
-  Ref make_nary(Sig sig, const std::vector<Ref>& children) {
+  Ref make_nary(SymID sig, const std::vector<Ref>& children) {
     return arena.make(sig, battery::span<const Ref>(children.data(), children.size()));
   }
 
@@ -175,29 +175,29 @@ private:
     return sort.has_value() && sort->is_bool();
   }
 
-  static Sig convert(OrderType op) {
+  static SymID convert(OrderType op) {
     switch(op) {
-      case XCSP3Core::LT: return ZLT;
-      case XCSP3Core::LE: return ZLEQ;
-      case XCSP3Core::GT: return ZGT;
-      case XCSP3Core::GE: return ZGEQ;
-      case XCSP3Core::EQ: return ZEQ;
-      case XCSP3Core::NE: return ZNEQ;
-      case XCSP3Core::IN: return lala::IN;
+      case XCSP3Core::LT: return sig::ZLT;
+      case XCSP3Core::LE: return sig::ZLEQ;
+      case XCSP3Core::GT: return sig::ZGT;
+      case XCSP3Core::GE: return sig::ZGEQ;
+      case XCSP3Core::EQ: return sig::ZEQ;
+      case XCSP3Core::NE: return sig::ZNEQ;
+      case XCSP3Core::IN: return sig::IN;
       default:
         throw std::runtime_error("convert: unsupported operator");
     }
   }
 
-  static Sig to_lala_operator(OrderType op) {
+  static SymID to_lala_operator(OrderType op) {
     switch(op) {
-      case XCSP3Core::LE: return ZLEQ;
-      case XCSP3Core::LT: return ZLT;
-      case XCSP3Core::GE: return ZGEQ;
-      case XCSP3Core::GT: return ZGT;
-      case XCSP3Core::IN: return lala::IN;
-      case XCSP3Core::NE: return ZNEQ;
-      case XCSP3Core::EQ: return ZEQ;
+      case XCSP3Core::LE: return sig::ZLEQ;
+      case XCSP3Core::LT: return sig::ZLT;
+      case XCSP3Core::GE: return sig::ZGEQ;
+      case XCSP3Core::GT: return sig::ZGT;
+      case XCSP3Core::IN: return sig::IN;
+      case XCSP3Core::NE: return sig::ZNEQ;
+      case XCSP3Core::EQ: return sig::ZEQ;
       default:
         throw std::runtime_error("the operator " + std::to_string(static_cast<int>(op)) + " is not supported.");
     }
@@ -217,8 +217,8 @@ private:
     SymID auxVar("aux_" + std::to_string(auxiliaryVariables));
     auxiliaryVariables++;
     variables.push_back(arena.make_exists(auxVar, sort_type(sort_type::Int)));
-    constraints.push_back(make_binary(Ref::var(auxVar), ZLEQ, make_z(maxValue)));
-    constraints.push_back(make_binary(Ref::var(auxVar), ZGEQ, make_z(0)));
+    constraints.push_back(make_binary(Ref::var(auxVar), sig::ZLEQ, make_z(maxValue)));
+    constraints.push_back(make_binary(Ref::var(auxVar), sig::ZGEQ, make_z(0)));
     return auxVar;
   }
 
@@ -237,51 +237,51 @@ private:
   }
 
   Ref make_formula(Node* node) {
-    Sig sig;
+    SymID sig;
     switch(node->type) {
       case XCSP3Core::OUNDEF:
         throw std::runtime_error("found an undefined symbol (`OUNDEF`) which seems to indicate a bug in the XCSP3 model.");
-      case XCSP3Core::ONEG: sig = ZNEG; break;
-      case XCSP3Core::OABS: sig = ZABS; break;
-      case XCSP3Core::OSQR: sig = ZPOW; break;
-      case XCSP3Core::OADD: sig = ZADD; break;
-      case XCSP3Core::OSUB: sig = ZSUB; break;
-      case XCSP3Core::OMUL: sig = ZMUL; break;
+      case XCSP3Core::ONEG: sig = sig::ZNEG; break;
+      case XCSP3Core::OABS: sig = sig::ZABS; break;
+      case XCSP3Core::OSQR: sig = sig::ZPOW; break;
+      case XCSP3Core::OADD: sig = sig::ZADD; break;
+      case XCSP3Core::OSUB: sig = sig::ZSUB; break;
+      case XCSP3Core::OMUL: sig = sig::ZMUL; break;
       // XCSP3 follows the semantics of C++ (`/` and `%`), i.e., truncated division.
-      case XCSP3Core::ODIV: sig = ZTDIV; break;
-      case XCSP3Core::OMOD: sig = ZTMOD; break;
-      case XCSP3Core::OPOW: sig = ZPOW; break;
+      case XCSP3Core::ODIV: sig = sig::ZTDIV; break;
+      case XCSP3Core::OMOD: sig = sig::ZTMOD; break;
+      case XCSP3Core::OPOW: sig = sig::ZPOW; break;
       case XCSP3Core::ODIST: throw std::runtime_error("unsupported DIST");
-      case XCSP3Core::OMIN: sig = ZMIN; break;
-      case XCSP3Core::OMAX: sig = ZMAX; break;
-      case XCSP3Core::OLT: sig = ZLT; break;
-      case XCSP3Core::OLE: sig = ZLEQ; break;
-      case XCSP3Core::OGE: sig = ZGEQ; break;
-      case XCSP3Core::OGT: sig = ZGT; break;
-      case XCSP3Core::ONE: sig = ZNEQ; break;
-      case XCSP3Core::OEQ: sig = ZEQ; break;
+      case XCSP3Core::OMIN: sig = sig::ZMIN; break;
+      case XCSP3Core::OMAX: sig = sig::ZMAX; break;
+      case XCSP3Core::OLT: sig = sig::ZLT; break;
+      case XCSP3Core::OLE: sig = sig::ZLEQ; break;
+      case XCSP3Core::OGE: sig = sig::ZGEQ; break;
+      case XCSP3Core::OGT: sig = sig::ZGT; break;
+      case XCSP3Core::ONE: sig = sig::ZNEQ; break;
+      case XCSP3Core::OEQ: sig = sig::ZEQ; break;
       case XCSP3Core::OSET: throw std::runtime_error("unsupported set");
-      case XCSP3Core::OIN: sig = lala::IN; break;
+      case XCSP3Core::OIN: sig = sig::IN; break;
       case XCSP3Core::ONOTIN: throw std::runtime_error("unsupported notin");
-      case XCSP3Core::ONOT: sig = NOT; break;
-      case XCSP3Core::OAND: sig = AND; break;
-      case XCSP3Core::OOR: sig = OR; break;
-      case XCSP3Core::OXOR: sig = XOR; break;
-      case XCSP3Core::OIFF: sig = EQUIV; break;
-      case XCSP3Core::OIMP: sig = IMPLY; break;
-      case XCSP3Core::OIF: sig = ITE; break;
-      case XCSP3Core::OCARD: sig = CARD; break;
-      case XCSP3Core::OUNION: sig = UNION; break;
-      case XCSP3Core::OINTER: sig = INTERSECTION; break;
+      case XCSP3Core::ONOT: sig = sig::NOT; break;
+      case XCSP3Core::OAND: sig = sig::AND; break;
+      case XCSP3Core::OOR: sig = sig::OR; break;
+      case XCSP3Core::OXOR: sig = sig::XOR; break;
+      case XCSP3Core::OIFF: sig = sig::EQUIV; break;
+      case XCSP3Core::OIMP: sig = sig::IMPLY; break;
+      case XCSP3Core::OIF: sig = sig::ITE; break;
+      case XCSP3Core::OCARD: sig = sig::CARD; break;
+      case XCSP3Core::OUNION: sig = sig::UNION; break;
+      case XCSP3Core::OINTER: sig = sig::INTERSECTION; break;
       case XCSP3Core::ODIFF:
       case XCSP3Core::OSDIFF:
       case XCSP3Core::OHULL:
       case XCSP3Core::ODJOINT:
         throw std::runtime_error("unsupported set operation");
-      case XCSP3Core::OSUBSET: sig = SUBSET; break;
-      case XCSP3Core::OSUBSEQ: sig = SUBSETEQ; break;
-      case XCSP3Core::OSUPSEQ: sig = SUPSETEQ; break;
-      case XCSP3Core::OSUPSET: sig = SUPSET; break;
+      case XCSP3Core::OSUBSET: sig = sig::SUBSET; break;
+      case XCSP3Core::OSUBSEQ: sig = sig::SUBSETEQ; break;
+      case XCSP3Core::OSUPSEQ: sig = sig::SUPSETEQ; break;
+      case XCSP3Core::OSUPSET: sig = sig::SUPSET; break;
       case XCSP3Core::OCONVEX:
       case XCSP3Core::OFDIV:
       case XCSP3Core::OFMOD:
@@ -315,19 +315,19 @@ private:
     if(node->type == XCSP3Core::OSQR) {
       seq.push_back(make_z(2)); // we represent `x SQR` by `x POW 2`.
     }
-    /** XCSP3 freely mixes Booleans and integers (variables are integers); we insert the conversions `BOOL2INT` and `INT2BOOL` where needed. */
-    auto to_int = [&](Ref& g) { if(is_bool(g)) { g = make_unary(BOOL2INT, g); } };
-    auto to_bool = [&](Ref& g) { if(!is_bool(g)) { g = make_unary(INT2BOOL, g); } };
+    /** XCSP3 freely mixes Booleans and integers (variables are integers); we insert the conversions `sig::BOOL2INT` and `sig::INT2BOOL` where needed. */
+    auto to_int = [&](Ref& g) { if(is_bool(g)) { g = make_unary(sig::BOOL2INT, g); } };
+    auto to_bool = [&](Ref& g) { if(!is_bool(g)) { g = make_unary(sig::INT2BOOL, g); } };
     if(is_z_arith(sig) || is_z_comparison(sig)) {
       for(size_t i = 0; i < seq.size(); ++i) { to_int(seq[i]); }
     }
-    else if(sig == lala::IN) {
+    else if(sig == sig::IN) {
       to_int(seq[0]);
     }
     else if(is_logical(sig)) {
       for(size_t i = 0; i < seq.size(); ++i) { to_bool(seq[i]); }
     }
-    else if(sig == ITE && seq.size() == 3) {
+    else if(sig == sig::ITE && seq.size() == 3) {
       to_bool(seq[0]);
       if(is_bool(seq[1]) != is_bool(seq[2])) {
         to_int(seq[1]);
@@ -345,34 +345,34 @@ private:
   void buildElementWithIndex(XVariable *index, int startIndex, RankType rank, const std::vector<Ref>& matches) {
     Ref idx = to_lala_logical_variable(index);
     int n = static_cast<int>(matches.size());
-    constraints.push_back(make_binary(idx, ZGEQ, make_z(startIndex)));
-    constraints.push_back(make_binary(idx, ZLEQ, make_z(startIndex + n - 1)));
+    constraints.push_back(make_binary(idx, sig::ZGEQ, make_z(startIndex)));
+    constraints.push_back(make_binary(idx, sig::ZLEQ, make_z(startIndex + n - 1)));
     for(int k = 0; k < n; ++k) {
-      constraints.push_back(make_binary(make_binary(idx, ZEQ, make_z(startIndex + k)), IMPLY, matches[k]));
+      constraints.push_back(make_binary(make_binary(idx, sig::ZEQ, make_z(startIndex + k)), sig::IMPLY, matches[k]));
       if(rank == XCSP3Core::FIRST || rank == XCSP3Core::LAST) {
-        constraints.push_back(make_binary(matches[k], IMPLY,
-          make_binary(idx, rank == XCSP3Core::FIRST ? ZLEQ : ZGEQ, make_z(startIndex + k))));
+        constraints.push_back(make_binary(matches[k], sig::IMPLY,
+          make_binary(idx, rank == XCSP3Core::FIRST ? sig::ZLEQ : sig::ZGEQ, make_z(startIndex + k))));
       }
     }
   }
 
-  void buildObjective(Sig optimization_kind, ExpressionObjective, std::vector<XVariable *> &list, std::vector<int> &coefs) {
+  void buildObjective(SymID optimization_kind, ExpressionObjective, std::vector<XVariable *> &list, std::vector<int> &coefs) {
     std::vector<Ref> sequences;
     Ref optVariable = Ref::var(buildAuxVariableInteger());
     for(size_t i = 0; i < list.size(); i++) {
-      sequences.push_back(make_binary(make_lvar(list[i]->id), ZMUL, make_z(coefs[i])));
+      sequences.push_back(make_binary(make_lvar(list[i]->id), sig::ZMUL, make_z(coefs[i])));
     }
-    constraints.push_back(make_binary(optVariable, ZEQ, make_nary(ZADD, sequences)));
+    constraints.push_back(make_binary(optVariable, sig::ZEQ, make_nary(sig::ZADD, sequences)));
     constraints.push_back(make_unary(optimization_kind, optVariable));
   }
 
-  void buildObjective(Sig optimization_kind, ExpressionObjective, std::vector<XVariable *> &list) {
+  void buildObjective(SymID optimization_kind, ExpressionObjective, std::vector<XVariable *> &list) {
     std::vector<Ref> sequences;
     Ref optVariable = Ref::var(buildAuxVariableInteger());
     for(size_t i = 0; i < list.size(); i++) {
       sequences.push_back(make_lvar(list[i]->id));
     }
-    constraints.push_back(make_binary(optVariable, ZEQ, make_nary(ZADD, sequences)));
+    constraints.push_back(make_binary(optVariable, sig::ZEQ, make_nary(sig::ZADD, sequences)));
     constraints.push_back(make_unary(optimization_kind, optVariable));
   }
 
@@ -501,8 +501,8 @@ public:
     SymID lvar(id.c_str());
     output.add_var(id.c_str());
     variables.push_back(arena.make_exists(lvar, sort_type(sort_type::Int)));
-    constraints.push_back(make_binary(Ref::var(lvar), ZLEQ, make_z(maxValue)));
-    constraints.push_back(make_binary(Ref::var(lvar), ZGEQ, make_z(minValue)));
+    constraints.push_back(make_binary(Ref::var(lvar), sig::ZLEQ, make_z(maxValue)));
+    constraints.push_back(make_binary(Ref::var(lvar), sig::ZGEQ, make_z(minValue)));
   }
 
   void buildVariableInteger(std::string id, std::vector<int> &values) override {
@@ -532,7 +532,7 @@ public:
     bounds.push_back(make_z(start));
     bounds.push_back(make_z(end));
     Ref set = arena.make_set(battery::span<const Ref>(bounds.data(), bounds.size()));
-    constraints.push_back(make_binary(Ref::var(lvar), lala::IN, set));
+    constraints.push_back(make_binary(Ref::var(lvar), sig::IN, set));
   }
 
   void buildConstraintExtension(std::string id, XVariable *variable, std::vector<int> &tuples, bool support, bool hasStar) override {
@@ -544,8 +544,8 @@ public:
     lastUnaryTuples = tuples;
     std::vector<Ref> seq;
     // Supports: `x` is equal to one of the values. Conflicts: `x` is different from all of them.
-    Sig sig = support ? ZEQ : ZNEQ;
-    Sig connective = support ? OR : AND;
+    SymID sig = support ? sig::ZEQ : sig::ZNEQ;
+    SymID connective = support ? sig::OR : sig::AND;
     for(size_t i = 0; i < tuples.size(); ++i) {
       if(tuples[i] == INT_MAX && hasStar) {
         // A star matches every value: a table of supports is always satisfied, and a table of conflicts never is.
@@ -585,7 +585,7 @@ public:
       }
       return;
     }
-    Sig sig = support ? ZEQ : ZNEQ;
+    SymID sig = support ? sig::ZEQ : sig::ZNEQ;
     if(table_decomposition == TableDecomposition::ELEMENTS && support) {
       size_t numVars = tuples[0].size();
       Ref auxVar = Ref::var(buildAuxVariableInteger(tuples.size() - 1));
@@ -594,9 +594,9 @@ public:
           // index = j ==> varName = value
           if(!hasStar || tuples[j][i] != INT_MAX) {
             constraints.push_back(make_binary(
-              make_binary(auxVar, ZEQ, make_z(j)),
-              IMPLY,
-              make_binary(to_lala_logical_variable(list[i]), ZEQ, make_z(tuples[j][i]))));
+              make_binary(auxVar, sig::ZEQ, make_z(j)),
+              sig::IMPLY,
+              make_binary(to_lala_logical_variable(list[i]), sig::ZEQ, make_z(tuples[j][i]))));
           }
         }
       }
@@ -622,8 +622,8 @@ public:
     }
     else {
       // Disjunctive decomposition.
-      Sig internal_sig = support ? AND : OR;
-      Sig external_sig = support ? OR : AND;
+      SymID internal_sig = support ? sig::AND : sig::OR;
+      SymID external_sig = support ? sig::OR : sig::AND;
       std::vector<Ref> external_seq;
       for(size_t i = 0; i < tuples.size(); ++i) {
         std::vector<Ref> internal_seq;
@@ -686,7 +686,7 @@ public:
     // x - y <op> -k
     constraints.push_back(
       make_binary(
-        make_binary(make_lvar(x->id), ZSUB, make_lvar(y->id)),
+        make_binary(make_lvar(x->id), sig::ZSUB, make_lvar(y->id)),
         convert(op),
         make_z(-k)));
   }
@@ -747,7 +747,7 @@ public:
     }
     for(size_t i = 0; i + 1 < list.size(); ++i) {
       for(size_t j = i+1; j < list.size(); ++j) {
-        constraints.push_back(make_binary(make_lvar(list[i]->id), ZNEQ, make_lvar(list[j]->id)));
+        constraints.push_back(make_binary(make_lvar(list[i]->id), sig::ZNEQ, make_lvar(list[j]->id)));
       }
     }
   }
@@ -874,13 +874,13 @@ public:
       }
       std::cout << cond << std::endl;
     }
-    Sig sig = to_lala_operator(cond.op);
+    SymID sig = to_lala_operator(cond.op);
     Ref right = to_lala_formula(cond);
     std::vector<Ref> seq;
     for(size_t i = 0; i < list.size(); i++) {
-      seq.push_back(make_binary(to_lala_logical_variable(list[i]), ZMUL, make_z(coeffs[i])));
+      seq.push_back(make_binary(to_lala_logical_variable(list[i]), sig::ZMUL, make_z(coeffs[i])));
     }
-    Ref add = make_nary(ZADD, seq);
+    Ref add = make_nary(sig::ZADD, seq);
     constraints.push_back(make_binary(add, sig, right));
   }
 
@@ -891,13 +891,13 @@ public:
       displayList(list, "+");
       std::cout << cond << std::endl;
     }
-    Sig sig = to_lala_operator(cond.op);
+    SymID sig = to_lala_operator(cond.op);
     Ref right = to_lala_formula(cond);
     std::vector<Ref> seq;
     for(auto var : list) {
       seq.push_back(to_lala_logical_variable(var));
     }
-    Ref add = make_nary(ZADD, seq);
+    Ref add = make_nary(sig::ZADD, seq);
     constraints.push_back(make_binary(add, sig, right));
   }
 
@@ -916,13 +916,13 @@ public:
       }
       std::cout << cond << std::endl;
     }
-    Sig sig = to_lala_operator(cond.op);
+    SymID sig = to_lala_operator(cond.op);
     Ref right = to_lala_formula(cond);
     std::vector<Ref> seq;
     for(size_t i = 0; i < list.size(); i++) {
-      seq.push_back(make_binary(to_lala_logical_variable(list[i]), ZMUL, to_lala_logical_variable(coeffs[i])));
+      seq.push_back(make_binary(to_lala_logical_variable(list[i]), sig::ZMUL, to_lala_logical_variable(coeffs[i])));
     }
-    Ref add = make_nary(ZADD, seq);
+    Ref add = make_nary(sig::ZADD, seq);
     constraints.push_back(make_binary(add, sig, right));
   }
 
@@ -1196,9 +1196,9 @@ public:
     Ref v = make_z(value);
     std::vector<Ref> seq;
     for(auto& variable : list) {
-      seq.push_back(make_binary(to_lala_logical_variable(variable), ZEQ, v));
+      seq.push_back(make_binary(to_lala_logical_variable(variable), sig::ZEQ, v));
     }
-    constraints.push_back(make_nary(OR, seq));
+    constraints.push_back(make_nary(sig::OR, seq));
   }
 
   void buildConstraintElement(std::string, std::vector<XVariable *> &list, XVariable *value) override {
@@ -1211,9 +1211,9 @@ public:
     Ref v = to_lala_logical_variable(value);
     std::vector<Ref> seq;
     for(auto& variable : list) {
-      seq.push_back(make_binary(to_lala_logical_variable(variable), ZEQ, v));
+      seq.push_back(make_binary(to_lala_logical_variable(variable), sig::ZEQ, v));
     }
-    constraints.push_back(make_nary(OR, seq));
+    constraints.push_back(make_nary(sig::OR, seq));
   }
 
   // `list[index - startIndex] op k`, where `(op, k)` is the condition.
@@ -1225,7 +1225,7 @@ public:
     for(size_t i = 0; i < list.size(); ++i) {
       // The right operand is built before the operator: when both are unsupported, the error is the one of the operand.
       Ref right = to_lala_formula(xc);
-      Sig sig = to_lala_operator(xc.op);
+      SymID sig = to_lala_operator(xc.op);
       matches.push_back(make_binary(to_lala_logical_variable(list[i]), sig, right));
     }
     buildElementWithIndex(index, startIndex, XCSP3Core::ANY, matches);
@@ -1242,7 +1242,7 @@ public:
     }
     std::vector<Ref> matches;
     for(size_t i = 0; i < list.size(); ++i) {
-      matches.push_back(make_binary(to_lala_logical_variable(list[i]), ZEQ, make_z(value)));
+      matches.push_back(make_binary(to_lala_logical_variable(list[i]), sig::ZEQ, make_z(value)));
     }
     buildElementWithIndex(index, startIndex, rank, matches);
   }
@@ -1270,21 +1270,21 @@ public:
     Ref r = to_lala_logical_variable(rowIndex);
     Ref c = to_lala_logical_variable(colIndex);
     // The indices are positions of the matrix.
-    constraints.push_back(make_binary(r, ZGEQ, make_z(startRowIndex)));
-    constraints.push_back(make_binary(r, ZLEQ, make_z(startRowIndex + rows - 1)));
-    constraints.push_back(make_binary(c, ZGEQ, make_z(startColIndex)));
-    constraints.push_back(make_binary(c, ZLEQ, make_z(startColIndex + cols - 1)));
+    constraints.push_back(make_binary(r, sig::ZGEQ, make_z(startRowIndex)));
+    constraints.push_back(make_binary(r, sig::ZLEQ, make_z(startRowIndex + rows - 1)));
+    constraints.push_back(make_binary(c, sig::ZGEQ, make_z(startColIndex)));
+    constraints.push_back(make_binary(c, sig::ZLEQ, make_z(startColIndex + cols - 1)));
     for(int i = 0; i < rows; ++i) {
       for(int j = 0; j < cols; ++j) {
         // rowIndex = startRowIndex + i /\ colIndex = startColIndex + j ==> value = matrix[i][j]
         Ref at = make_binary(
-          make_binary(r, ZEQ, make_z(startRowIndex + i)),
-          AND,
-          make_binary(c, ZEQ, make_z(startColIndex + j)));
+          make_binary(r, sig::ZEQ, make_z(startRowIndex + i)),
+          sig::AND,
+          make_binary(c, sig::ZEQ, make_z(startColIndex + j)));
         constraints.push_back(make_binary(
           at,
-          IMPLY,
-          make_binary(make_z(matrix[i][j]), ZEQ, to_lala_logical_variable(value))));
+          sig::IMPLY,
+          make_binary(make_z(matrix[i][j]), sig::ZEQ, to_lala_logical_variable(value))));
       }
     }
   }
@@ -1300,7 +1300,7 @@ public:
     }
     std::vector<Ref> matches;
     for(size_t i = 0; i < list.size(); ++i) {
-      matches.push_back(make_binary(to_lala_logical_variable(list[i]), ZEQ, to_lala_logical_variable(value)));
+      matches.push_back(make_binary(to_lala_logical_variable(list[i]), sig::ZEQ, to_lala_logical_variable(value)));
     }
     buildElementWithIndex(index, startIndex, rank, matches);
   }
@@ -1316,7 +1316,7 @@ public:
     }
     std::vector<Ref> matches;
     for(size_t i = 0; i < list.size(); ++i) {
-      matches.push_back(make_binary(make_z(list[i]), ZEQ, to_lala_logical_variable(value)));
+      matches.push_back(make_binary(make_z(list[i]), sig::ZEQ, to_lala_logical_variable(value)));
     }
     buildElementWithIndex(index, startIndex, rank, matches);
   }
@@ -1457,13 +1457,13 @@ public:
           continue;
         }
         // b_ij <=> s_i <= s_j < s_i + l_i
-        Ref left = make_binary(to_lala_logical_variable(origins[i]), ZLEQ, to_lala_logical_variable(origins[j]));
-        Ref right = make_binary(to_lala_logical_variable(origins[j]), ZLT, make_binary(to_lala_logical_variable(origins[i]), ZADD, make_z(lengths[i])));
+        Ref left = make_binary(to_lala_logical_variable(origins[i]), sig::ZLEQ, to_lala_logical_variable(origins[j]));
+        Ref right = make_binary(to_lala_logical_variable(origins[j]), sig::ZLT, make_binary(to_lala_logical_variable(origins[i]), sig::ZADD, make_z(lengths[i])));
         Ref bij = Ref::var(buildAuxVariableBoolean());
-        constraints.push_back(make_binary(bij, EQUIV, make_binary(left, AND, right)));
-        sum.push_back(make_binary(make_z(heights[i]), ZMUL, make_unary(BOOL2INT, bij)));
+        constraints.push_back(make_binary(bij, sig::EQUIV, make_binary(left, sig::AND, right)));
+        sum.push_back(make_binary(make_z(heights[i]), sig::ZMUL, make_unary(sig::BOOL2INT, bij)));
       }
-      Ref load = make_nary(ZADD, sum);
+      Ref load = make_nary(sig::ZADD, sum);
       constraints.push_back(make_binary(load, to_lala_operator(xc.op), to_lala_formula(xc)));
     }
   }
@@ -1540,14 +1540,14 @@ public:
     if(debug) {
       std::cout << "\n    objective: minimize variable " << x << std::endl;
     }
-    constraints.push_back(make_unary(lala::MINIMIZE, make_lvar(x->id)));
+    constraints.push_back(make_unary(sig::MINIMIZE, make_lvar(x->id)));
   }
 
   void buildObjectiveMaximizeVariable(XVariable *x) override {
     if(debug) {
       std::cout << "\n    objective: maximize variable " << x << std::endl;
     }
-    constraints.push_back(make_unary(lala::MAXIMIZE, make_lvar(x->id)));
+    constraints.push_back(make_unary(sig::MAXIMIZE, make_lvar(x->id)));
   }
 
   void buildObjectiveMinimize(ExpressionObjective type, std::vector<XVariable *> &list, std::vector<int> &coefs) override {
@@ -1559,7 +1559,7 @@ public:
     if(type != XCSP3Core::SUM_O) {
       throw std::runtime_error("minimization of type " + std::to_string(type) + " unsupported");
     }
-    buildObjective(lala::MINIMIZE, type, list, coefs);
+    buildObjective(sig::MINIMIZE, type, list, coefs);
   }
 
   void buildObjectiveMaximize(ExpressionObjective type, std::vector<XVariable *> &list, std::vector<int> &coefs) override {
@@ -1571,7 +1571,7 @@ public:
     if(type != XCSP3Core::SUM_O) {
       throw std::runtime_error("maximization of type " + std::to_string(type) + " unsupported");
     }
-    buildObjective(lala::MAXIMIZE, type, list, coefs);
+    buildObjective(sig::MAXIMIZE, type, list, coefs);
   }
 
   void buildObjectiveMinimize(ExpressionObjective type, std::vector<XVariable *> &list) override {
@@ -1582,7 +1582,7 @@ public:
     if(type != XCSP3Core::SUM_O) {
       throw std::runtime_error("minimization of type " + std::to_string(type) + " unsupported");
     }
-    buildObjective(lala::MINIMIZE, type, list);
+    buildObjective(sig::MINIMIZE, type, list);
   }
 
   void buildObjectiveMaximize(ExpressionObjective type, std::vector<XVariable *> &list) override {
@@ -1593,7 +1593,7 @@ public:
     if(type != XCSP3Core::SUM_O) {
       throw std::runtime_error("maximization of type " + std::to_string(type) + " unsupported");
     }
-    buildObjective(lala::MAXIMIZE, type, list);
+    buildObjective(sig::MAXIMIZE, type, list);
   }
 
   void buildAnnotationDecision(std::vector<XVariable*> &list) override {

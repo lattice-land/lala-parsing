@@ -76,16 +76,16 @@ TEST(TCNParser, Structure) {
   auto x = [](int i) { return Ref::var(SymID("x" + std::to_string(i))); };
   std::vector<Ref> expected = {
     a.make_exists(SymID("x0"), Sort<standard_allocator>(Sort<standard_allocator>::Int)),
-    a.make(ZGEQ, {x(0), a.make_int(0)}),
-    a.make(ZLEQ, {x(0), a.make_int(10)}),
+    a.make(sig::ZGEQ, {x(0), a.make_int(0)}),
+    a.make(sig::ZLEQ, {x(0), a.make_int(10)}),
     a.make_exists(SymID("x1"), Sort<standard_allocator>(Sort<standard_allocator>::Int)),
-    a.make(ZLEQ, {x(1), a.make_int(5)}),
+    a.make(sig::ZLEQ, {x(1), a.make_int(5)}),
     a.make_exists(SymID("x2"), Sort<standard_allocator>(Sort<standard_allocator>::Int)),
-    a.make(ZGEQ, {x(2), a.make_int(-3)}),
-    a.make(ZEQ, {x(2), a.make(ZADD, {x(0), x(1)})}),
-    a.make(ZEQ, {x(0), a.make(ZFDIV, {x(1), x(2)})}),
+    a.make(sig::ZGEQ, {x(2), a.make_int(-3)}),
+    a.make(sig::ZEQ, {x(2), a.make(sig::ZADD, {x(0), x(1)})}),
+    a.make(sig::ZEQ, {x(0), a.make(sig::ZFDIV, {x(1), x(2)})}),
     a.make(SymID("search"), {a.make(SymID("first_fail"), {}, false), a.make(SymID("indomain_min"), {}, false), x(0), x(1)}, false),
-    a.make(MINIMIZE, {x(2)})
+    a.make(sig::MINIMIZE, {x(2)})
   };
   ASSERT_EQ(a.roots().size(), expected.size());
   for(size_t i = 0; i < expected.size(); ++i) {

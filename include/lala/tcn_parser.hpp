@@ -16,19 +16,19 @@ namespace lala {
 
 namespace impl {
 
-/** Map a TCN operator symbol to its Sig.
+/** Map a TCN operator symbol to its SymID.
  *  Divisions and moduli use their lala names (tdiv, fdiv, cdiv, ediv, tmod, fmod, cmod, emod).
  */
-inline Sig tcn_symbol_to_sig(const std::string& sym) {
-  if(sym == "+") return ZADD;
-  if(sym == "*") return ZMUL;
-  for(Sig sig : {ZTDIV, ZFDIV, ZCDIV, ZEDIV, ZTMOD, ZFMOD, ZCMOD, ZEMOD}) {
+inline SymID tcn_symbol_to_sig(const std::string& sym) {
+  if(sym == "+") return sig::ZADD;
+  if(sym == "*") return sig::ZMUL;
+  for(SymID sig : {sig::ZTDIV, sig::ZFDIV, sig::ZCDIV, sig::ZEDIV, sig::ZTMOD, sig::ZFMOD, sig::ZCMOD, sig::ZEMOD}) {
     if(sym == string_of_sig(sig)) return sig;
   }
-  if(sym == "A") return ZMAX;
-  if(sym == "I") return ZMIN;
-  if(sym == "L") return ZLEQ;
-  if(sym == "=") return ZEQ;
+  if(sym == "A") return sig::ZMAX;
+  if(sym == "I") return sig::ZMIN;
+  if(sym == "L") return sig::ZLEQ;
+  if(sym == "=") return sig::ZEQ;
   std::cerr << "TCN parser: unknown operator '" << sym << "'" << std::endl;
   exit(EXIT_FAILURE);
 }
@@ -117,7 +117,7 @@ bool read_tcn(const std::string& filename, Sink& sink) {
                   << "' for variable x" << i << std::endl;
         return false;
       }
-      sink.bound(name, ZGEQ, lb);
+      sink.bound(name, sig::ZGEQ, lb);
     }
     // Upper bound constraint (skip when "inf")
     if(ub_str != "inf") {
@@ -128,7 +128,7 @@ bool read_tcn(const std::string& filename, Sink& sink) {
                   << "' for variable x" << i << std::endl;
         return false;
       }
-      sink.bound(name, ZLEQ, ub);
+      sink.bound(name, sig::ZLEQ, ub);
     }
   }
 
@@ -189,12 +189,12 @@ struct TCNArenaSink {
   void exists(const std::string& x) {
     arena.push_root(arena.make_exists(SymID(x), Sort<Allocator>(Sort<Allocator>::Int)));
   }
-  void bound(const std::string& x, Sig sig, logic_int k) {
+  void bound(const std::string& x, SymID sig, logic_int k) {
     arena.push_root(arena.make(sig, {Ref::var(SymID(x)), arena.make_int(k)}));
   }
-  void ternary(const std::string& x, const std::string& y, Sig op, const std::string& z) {
+  void ternary(const std::string& x, const std::string& y, SymID op, const std::string& z) {
     Ref rhs = arena.make(op, {Ref::var(SymID(y)), Ref::var(SymID(z))});
-    arena.push_root(arena.make(ZEQ, {Ref::var(SymID(x)), rhs}));
+    arena.push_root(arena.make(sig::ZEQ, {Ref::var(SymID(x)), rhs}));
   }
   void search(const std::string& var_order, const std::string& val_order, const std::vector<std::string>& vars) {
     battery::vector<Ref, Allocator> args(arena.get_allocator());
@@ -206,7 +206,7 @@ struct TCNArenaSink {
     arena.push_root(arena.make(SymID("search"), battery::span<const Ref>(args.data(), args.size()), false));
   }
   void minimize(const std::string& x) {
-    arena.push_root(arena.make(MINIMIZE, {Ref::var(SymID(x))}));
+    arena.push_root(arena.make(sig::MINIMIZE, {Ref::var(SymID(x))}));
   }
 };
 

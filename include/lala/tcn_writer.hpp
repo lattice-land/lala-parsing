@@ -9,19 +9,19 @@
 
 namespace lala {
 
-/** Map a Sig to its TCN operator symbol.
+/** Map a SymID to its TCN operator symbol.
  *  Divisions and moduli use their lala names (tdiv, fdiv, cdiv, ediv, tmod, fmod, cmod, emod).
  */
-inline const char* tcn_sig_to_symbol(Sig op) {
+inline const char* tcn_sig_to_symbol(SymID op) {
   switch(op) {
-    case ZADD: return "+";
-    case ZMUL: return "*";
-    case ZTDIV: case ZFDIV: case ZCDIV: case ZEDIV:
-    case ZTMOD: case ZFMOD: case ZCMOD: case ZEMOD: return string_of_sig(op);
-    case ZMAX: return "A";
-    case ZMIN: return "I";
-    case ZLEQ: return "L";
-    case ZEQ: return "=";
+    case sig::ZADD: return "+";
+    case sig::ZMUL: return "*";
+    case sig::ZTDIV: case sig::ZFDIV: case sig::ZCDIV: case sig::ZEDIV:
+    case sig::ZTMOD: case sig::ZFMOD: case sig::ZCMOD: case sig::ZEMOD: return string_of_sig(op);
+    case sig::ZMAX: return "A";
+    case sig::ZMIN: return "I";
+    case sig::ZLEQ: return "L";
+    case sig::ZEQ: return "=";
     default:
       std::cerr << "Unsupported operator in TCN dump: " << string_of_sig_txt(op) << std::endl;
       exit(EXIT_FAILURE);
@@ -72,7 +72,8 @@ inline std::string tcn_upper_bound_to_string(const Bound& bound) {
  *
  *  `obj` is the index of the variable to minimize, or -1 for a satisfaction problem.
  *  Store and IProp are duck-typed: only the methods used below
- *  (vars(), num_deductions(), load_deduce(i)) need to be available.
+ *  (vars(), num_deductions(), load_deduce(i)) need to be available, and a function `symbol_of`
+ *  on the operator of a bytecode, found by argument-dependent lookup (e.g. for lala-pc's `PIROp`).
  */
 template <class Store, class IProp>
 void write_preprocessed_tcn(std::ostream& out, const Store& store, const IProp& iprop, int obj = -1) {
@@ -90,7 +91,7 @@ void write_preprocessed_tcn(std::ostream& out, const Store& store, const IProp& 
     auto bytecode = iprop.load_deduce(i);
     out << bytecode.x << ' '
         << bytecode.y << ' '
-        << tcn_sig_to_symbol(bytecode.op) << ' '
+        << tcn_sig_to_symbol(symbol_of(bytecode.op)) << ' '
         << bytecode.z << '\n';
   }
 }

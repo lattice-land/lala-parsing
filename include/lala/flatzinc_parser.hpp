@@ -191,8 +191,8 @@ public:
     parser["FunctionCall"] = [this](const SV &sv) { return function_call(sv); };
     parser["PredicateCall"] = [this](const SV &sv) { return predicate_call(sv); };
     parser["Statements"] = [this](const SV &sv) { make_statements(sv); };
-    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(MINIMIZE, {ref(sv[0])}); };
-    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(MAXIMIZE, {ref(sv[0])}); };
+    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(sig::MINIMIZE, {ref(sv[0])}); };
+    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(sig::MAXIMIZE, {ref(sv[0])}); };
     parser["SatisfyItem"] = [](const SV &sv) { return Ref::boolean(true); };
     parser["SolveItem"] = [this](const SV &sv) { return make_solve_item(sv);};
     parser["SearchAnnotations"] = [this](const SV &sv) { return make_search_annotations(sv);};
@@ -222,14 +222,9 @@ public:
       return Refs(arena.get_allocator());
     }
 
-    /** `sig(children...)`, the children `sig(...)` are merged into the new term if `sig` is associative. */
-    Ref make(Sig sig, const Refs& children) {
-      return arena.make(sig, battery::span<const Ref>(children.data(), children.size()));
-    }
-
-    /** An application of the extended symbol `name` (never flattened). */
-    Ref make(const std::string& name, const Refs& children) {
-      return arena.make(SymID(name), battery::span<const Ref>(children.data(), children.size()), false);
+    /** `op(children...)`, the children `op(...)` are merged into the new term if `op` is a built-in associative symbol (an extended symbol, e.g. `SymID("search")`, is never flattened). */
+    Ref make(SymID op, const Refs& children) {
+      return arena.make(op, battery::span<const Ref>(children.data(), children.size()));
     }
 
     Ref make_empty_set() {
@@ -244,7 +239,7 @@ public:
       return Ref::boolean(false);
     }
 
-    Ref make_arity_error(const SV& sv, Sig sig, int expected, int obtained) {
+    Ref make_arity_error(const SV& sv, SymID sig, int expected, int obtained) {
       return make_error(sv, "The symbol `" + std::string(string_of_sig(sig)) +
         "` expects `" + std::to_string(expected) + "` parameters" +
         ", but we got `" + std::to_string(obtained) + "` parameters.");
@@ -354,11 +349,11 @@ public:
           return Ref::boolean(false);
         }
         for(int i = 0; i < array.size(); ++i) {
-          Sig eq = eq_of_decl(term(decl[i]));
+          SymID eq = eq_of_decl(term(decl[i]));
           decl.push_back(arena.make(eq, {Ref::var(SymID(make_array_access(name, i))), array[i]}));
         }
       }
-      return make(AND, decl);
+      return make(sig::AND, decl);
     }
 
     Ref update_with_annotations(const SV& sv, Ref formula, const SV& annots) {
@@ -395,18 +390,18 @@ public:
       return formula;
     }
 
-    Ref make_binary(Sig sig, const SV &sv) {
+    Ref make_binary(SymID sig, const SV &sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()/*size_t*/) - 1);
       }
       return arena.make(sig, {ref(sv[1]), ref(sv[2])});
     }
 
-    Ref make_unary_fun_eq(Sig sig, const SV &sv) {
+    Ref make_unary_fun_eq(SymID sig, const SV &sv) {
       return make_unary_fun_eq(sig, sv, eq_of_result(sig));
     }
 
-    Ref make_unary_fun_eq(Sig sig, const SV &sv, Sig eq_kind) {
+    Ref make_unary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 1, static_cast<int>(sv.size()) - 2);
       }
@@ -414,37 +409,37 @@ public:
       return arena.make(eq_kind, {fun, ref(sv[2])});
     }
 
-    Ref make_unary_fun(Sig sig, const SV &sv) {
+    Ref make_unary_fun(SymID sig, const SV &sv) {
       if(sv.size() != 2) {
         return make_arity_error(sv, sig, 1, static_cast<int>(sv.size()) - 1);
       }
       return arena.make(sig, {ref(sv[1])});
     }
 
-    Ref make_binary_fun_eq(Sig sig, const SV &sv) {
+    Ref make_binary_fun_eq(SymID sig, const SV &sv) {
       return make_binary_fun_eq(sig, sv, eq_of_result(sig));
     }
 
-    Ref make_binary_fun_eq(Sig sig, const SV &sv, Sig eq_kind) {
+    Ref make_binary_fun_eq(SymID sig, const SV &sv, SymID eq_kind) {
       if(sv.size() != 4) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 2);
       }
       Ref left = arena.make(sig, {ref(sv[1]), ref(sv[2])});
       Ref right = ref(sv[3]);
-      if(eq_kind == EQUIV && term(right).is_true()) {
+      if(eq_kind == sig::EQUIV && term(right).is_true()) {
         return left;
       }
       return arena.make(eq_kind, {left, right});
     }
 
-    Ref make_binary_fun(Sig sig, const SV& sv) {
+    Ref make_binary_fun(SymID sig, const SV& sv) {
       if(sv.size() != 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 1);
       }
       return arena.make(sig, {ref(sv[1]), ref(sv[2])});
     }
 
-    Ref make_nary_fun(Sig sig, const SV &sv) {
+    Ref make_nary_fun(SymID sig, const SV &sv) {
       Refs seq = make_refs();
       for(int i = 1; i < sv.size(); ++i) {
         seq.push_back(ref(sv[i]));
@@ -452,7 +447,7 @@ public:
       return make(sig, seq);
     }
 
-    Ref make_nary_fun_eq(Sig sig, const SV &sv) {
+    Ref make_nary_fun_eq(SymID sig, const SV &sv) {
       if(sv.size() < 3) {
         return make_arity_error(sv, sig, 2, static_cast<int>(sv.size()) - 1);
       }
@@ -464,159 +459,159 @@ public:
 
     Ref make_float_in(const SV &sv) {
       Ref x = ref(sv[1]);
-      Ref lb = arena.make(RGEQ, {x, ref(sv[2])});
-      Ref ub = arena.make(RLEQ, {x, ref(sv[3])});
-      return arena.make(AND, {lb, ub});
+      Ref lb = arena.make(sig::RGEQ, {x, ref(sv[2])});
+      Ref ub = arena.make(sig::RLEQ, {x, ref(sv[3])});
+      return arena.make(sig::AND, {lb, ub});
     }
 
     Ref make_log(int base, const SV &sv) {
-      return arena.make(RLOG, {ref(sv[1]), arena.make_real(base, base)});
+      return arena.make(sig::RLOG, {ref(sv[1]), arena.make_real(base, base)});
     }
 
     Ref make_log_eq(int base, const SV &sv) {
       if(sv.size() != 3) {
-        return make_arity_error(sv, RLOG, 1, static_cast<int>(sv.size()) - 2);
+        return make_arity_error(sv, sig::RLOG, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(REQ, {make_log(base, sv), ref(sv[2])});
+      return arena.make(sig::REQ, {make_log(base, sv), ref(sv[2])});
     }
 
     /** `bool2int(a, b)`: b = bool2int(a). */
     Ref make_bool2int(const SV &sv) {
       if(sv.size() != 3) {
-        return make_arity_error(sv, BOOL2INT, 1, static_cast<int>(sv.size()) - 2);
+        return make_arity_error(sv, sig::BOOL2INT, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(ZEQ, {arena.make(BOOL2INT, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::ZEQ, {arena.make(sig::BOOL2INT, {ref(sv[1])}), ref(sv[2])});
     }
 
     /** `int2float(a, b)`: b = int2real(a). */
     Ref make_int2float(const SV &sv) {
       if(sv.size() != 3) {
-        return make_arity_error(sv, INT2REAL, 1, static_cast<int>(sv.size()) - 2);
+        return make_arity_error(sv, sig::INT2REAL, 1, static_cast<int>(sv.size()) - 2);
       }
-      return arena.make(REQ, {arena.make(INT2REAL, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::REQ, {arena.make(sig::INT2REAL, {ref(sv[1])}), ref(sv[2])});
     }
 
     /** `bool_lt(a, b)`: a < b, that is, `not a /\ b`. */
     Ref make_bool_lt(const SV &sv) {
       if(sv.size() != 3) {
-        return make_arity_error(sv, AND, 2, static_cast<int>(sv.size()) - 1);
+        return make_arity_error(sv, sig::AND, 2, static_cast<int>(sv.size()) - 1);
       }
-      return arena.make(AND, {arena.make(NOT, {ref(sv[1])}), ref(sv[2])});
+      return arena.make(sig::AND, {arena.make(sig::NOT, {ref(sv[1])}), ref(sv[2])});
     }
 
     Ref predicate_call(const SV &sv) {
       auto name = std::any_cast<std::string>(sv[0]);
-      if (name == "int_le") { return make_binary(ZLEQ, sv); }
-      if (name == "int_lt") { return make_binary(ZLT, sv); }
-      if (name == "int_ge") { return make_binary(ZGEQ, sv); }
-      if (name == "int_gt") { return make_binary(ZGT, sv); }
-      if (name == "int_eq") { return make_binary(ZEQ, sv); }
-      if (name == "int_ne") { return make_binary(ZNEQ, sv); }
-      if (name == "int_abs") { return make_unary_fun_eq(ZABS, sv); }
-      if (name == "int_neg") { return make_unary_fun_eq(ZNEG, sv); }
-      if (name == "int_div") { return make_binary_fun_eq(ZTDIV, sv); }
-      if (name == "int_ediv") { return make_binary_fun_eq(ZEDIV, sv); }
-      if (name == "int_tdiv") { return make_binary_fun_eq(ZTDIV, sv); }
-      if (name == "int_cdiv") { return make_binary_fun_eq(ZCDIV, sv); }
-      if (name == "int_fdiv") { return make_binary_fun_eq(ZFDIV, sv); }
-      if (name == "int_mod") { return make_binary_fun_eq(ZTMOD, sv); }
-      if (name == "int_emod") { return make_binary_fun_eq(ZEMOD, sv); }
-      if (name == "int_tmod") { return make_binary_fun_eq(ZTMOD, sv); }
-      if (name == "int_cmod") { return make_binary_fun_eq(ZCMOD, sv); }
-      if (name == "int_fmod") { return make_binary_fun_eq(ZFMOD, sv); }
-      if (name == "int_plus") { return make_binary_fun_eq(ZADD, sv); }
-      if (name == "int_minus") { return make_binary_fun_eq(ZSUB, sv); }
-      if (name == "int_pow") { return make_binary_fun_eq(ZPOW, sv); }
-      if (name == "int_times") { return make_binary_fun_eq(ZMUL, sv); }
-      if (name == "int_max") { return make_binary_fun_eq(ZMAX, sv); }
-      if (name == "int_min") { return make_binary_fun_eq(ZMIN, sv); }
-      if (name == "int_eq_reif") { return make_binary_fun_eq(ZEQ, sv, EQUIV); }
-      if (name == "int_le_reif") { return make_binary_fun_eq(ZLEQ, sv, EQUIV); }
-      if (name == "int_lt_reif") { return make_binary_fun_eq(ZLT, sv, EQUIV); }
-      if (name == "int_ne_reif") { return make_binary_fun_eq(ZNEQ, sv, EQUIV); }
+      if (name == "int_le") { return make_binary(sig::ZLEQ, sv); }
+      if (name == "int_lt") { return make_binary(sig::ZLT, sv); }
+      if (name == "int_ge") { return make_binary(sig::ZGEQ, sv); }
+      if (name == "int_gt") { return make_binary(sig::ZGT, sv); }
+      if (name == "int_eq") { return make_binary(sig::ZEQ, sv); }
+      if (name == "int_ne") { return make_binary(sig::ZNEQ, sv); }
+      if (name == "int_abs") { return make_unary_fun_eq(sig::ZABS, sv); }
+      if (name == "int_neg") { return make_unary_fun_eq(sig::ZNEG, sv); }
+      if (name == "int_div") { return make_binary_fun_eq(sig::ZTDIV, sv); }
+      if (name == "int_ediv") { return make_binary_fun_eq(sig::ZEDIV, sv); }
+      if (name == "int_tdiv") { return make_binary_fun_eq(sig::ZTDIV, sv); }
+      if (name == "int_cdiv") { return make_binary_fun_eq(sig::ZCDIV, sv); }
+      if (name == "int_fdiv") { return make_binary_fun_eq(sig::ZFDIV, sv); }
+      if (name == "int_mod") { return make_binary_fun_eq(sig::ZTMOD, sv); }
+      if (name == "int_emod") { return make_binary_fun_eq(sig::ZEMOD, sv); }
+      if (name == "int_tmod") { return make_binary_fun_eq(sig::ZTMOD, sv); }
+      if (name == "int_cmod") { return make_binary_fun_eq(sig::ZCMOD, sv); }
+      if (name == "int_fmod") { return make_binary_fun_eq(sig::ZFMOD, sv); }
+      if (name == "int_plus") { return make_binary_fun_eq(sig::ZADD, sv); }
+      if (name == "int_minus") { return make_binary_fun_eq(sig::ZSUB, sv); }
+      if (name == "int_pow") { return make_binary_fun_eq(sig::ZPOW, sv); }
+      if (name == "int_times") { return make_binary_fun_eq(sig::ZMUL, sv); }
+      if (name == "int_max") { return make_binary_fun_eq(sig::ZMAX, sv); }
+      if (name == "int_min") { return make_binary_fun_eq(sig::ZMIN, sv); }
+      if (name == "int_eq_reif") { return make_binary_fun_eq(sig::ZEQ, sv, sig::EQUIV); }
+      if (name == "int_le_reif") { return make_binary_fun_eq(sig::ZLEQ, sv, sig::EQUIV); }
+      if (name == "int_lt_reif") { return make_binary_fun_eq(sig::ZLT, sv, sig::EQUIV); }
+      if (name == "int_ne_reif") { return make_binary_fun_eq(sig::ZNEQ, sv, sig::EQUIV); }
       if (name == "bool2int") { return make_bool2int(sv); }
-      if (name == "bool_eq") { return make_binary(EQUIV, sv); }
-      if (name == "bool_le") { return make_binary(IMPLY, sv); }
+      if (name == "bool_eq") { return make_binary(sig::EQUIV, sv); }
+      if (name == "bool_le") { return make_binary(sig::IMPLY, sv); }
       if (name == "bool_lt") { return make_bool_lt(sv); }
-      if (name == "bool_imply") { return make_binary(IMPLY, sv); }
-      if (name == "bool_eq_reif") { return make_binary_fun_eq(EQUIV, sv, EQUIV); }
-      if (name == "bool_le_reif") { return make_binary_fun_eq(IMPLY, sv, EQUIV); }
+      if (name == "bool_imply") { return make_binary(sig::IMPLY, sv); }
+      if (name == "bool_eq_reif") { return make_binary_fun_eq(sig::EQUIV, sv, sig::EQUIV); }
+      if (name == "bool_le_reif") { return make_binary_fun_eq(sig::IMPLY, sv, sig::EQUIV); }
       if (name == "bool_lt_reif") {
         if(sv.size() != 4) {
-          return make_arity_error(sv, AND, 3, static_cast<int>(sv.size()) - 1);
+          return make_arity_error(sv, sig::AND, 3, static_cast<int>(sv.size()) - 1);
         }
-        Ref lt = arena.make(AND, {arena.make(NOT, {ref(sv[1])}), ref(sv[2])});
-        return arena.make(EQUIV, {lt, ref(sv[3])});
+        Ref lt = arena.make(sig::AND, {arena.make(sig::NOT, {ref(sv[1])}), ref(sv[2])});
+        return arena.make(sig::EQUIV, {lt, ref(sv[3])});
       }
-      if (name == "bool_and") { return make_binary_fun_eq(AND, sv, EQUIV); }
+      if (name == "bool_and") { return make_binary_fun_eq(sig::AND, sv, sig::EQUIV); }
       if (name == "bool_not") {
-        if(sv.size() == 3) { return make_binary(XOR, sv); }
-        else { return make_unary_fun(NOT, sv); }
+        if(sv.size() == 3) { return make_binary(sig::XOR, sv); }
+        else { return make_unary_fun(sig::NOT, sv); }
       }
-      if (name == "bool_or") { return make_binary_fun_eq(OR, sv, EQUIV); }
-      if (name == "nbool_and") { return make_nary_fun(AND, sv); }
-      if (name == "nbool_or") { return make_nary_fun(OR, sv); }
-      if (name == "nbool_equiv") { return make_nary_fun(EQUIV, sv); }
+      if (name == "bool_or") { return make_binary_fun_eq(sig::OR, sv, sig::EQUIV); }
+      if (name == "nbool_and") { return make_nary_fun(sig::AND, sv); }
+      if (name == "nbool_or") { return make_nary_fun(sig::OR, sv); }
+      if (name == "nbool_equiv") { return make_nary_fun(sig::EQUIV, sv); }
       if (name == "bool_xor") {
-        if(sv.size() == 3) { return make_binary(XOR, sv); }
-        else { return make_binary_fun_eq(XOR, sv, EQUIV); }
+        if(sv.size() == 3) { return make_binary(sig::XOR, sv); }
+        else { return make_binary_fun_eq(sig::XOR, sv, sig::EQUIV); }
       }
-      if (name == "set_card") { return make_unary_fun_eq(CARD, sv); }
-      if (name == "set_diff") { return make_binary_fun_eq(DIFFERENCE, sv); }
-      if (name == "set_eq") { return make_binary(EQ, sv); }
-      if (name == "set_eq_reif") { return make_binary_fun_eq(EQ, sv, EQUIV); }
-      if (name == "set_in") { return make_binary(IN, sv); }
-      if (name == "set_in_reif") { return make_binary_fun_eq(IN, sv, EQUIV); }
-      if (name == "set_intersect") { return make_binary_fun_eq(INTERSECTION, sv); }
-      if (name == "set_union") { return make_binary_fun_eq(UNION, sv); }
-      if (name == "set_ne") { return make_binary(NEQ, sv); }
-      if (name == "set_ne_reif") { return make_binary_fun_eq(NEQ, sv, EQUIV); }
-      if (name == "set_subset") { return make_binary(SUBSETEQ, sv); }
-      if (name == "set_subset_reif") { return make_binary_fun_eq(SUBSETEQ, sv, EQUIV); }
-      if (name == "set_superset") { return make_binary(SUPSETEQ, sv); }
-      if (name == "set_symdiff") { return make_binary_fun_eq(SYMMETRIC_DIFFERENCE, sv); }
-      if (name == "set_le") { return make_binary(LEQ, sv); }
-      if (name == "set_le_reif") { return make_binary_fun_eq(LEQ, sv, EQUIV); }
-      if (name == "set_lt") { return make_binary(LT, sv); }
-      if (name == "set_lt_reif") { return make_binary_fun_eq(LT, sv, EQUIV); }
-      if (name == "float_abs") { return make_unary_fun_eq(RABS, sv); }
-      if (name == "float_neg") { return make_unary_fun_eq(RNEG, sv); }
-      if (name == "float_plus") { return make_binary_fun_eq(RADD, sv); }
-      if (name == "float_minus") { return make_binary_fun_eq(RSUB, sv); }
-      if (name == "float_times") { return make_binary_fun_eq(RMUL, sv); }
-      if (name == "float_acos") { return make_unary_fun_eq(RACOS, sv); }
-      if (name == "float_acosh") { return make_unary_fun_eq(RACOSH, sv); }
-      if (name == "float_asin") { return make_unary_fun_eq(RASIN, sv); }
-      if (name == "float_asinh") { return make_unary_fun_eq(RASINH, sv); }
-      if (name == "float_atan") { return make_unary_fun_eq(RATAN, sv); }
-      if (name == "float_atanh") { return make_unary_fun_eq(RATANH, sv); }
-      if (name == "float_cos") { return make_unary_fun_eq(RCOS, sv); }
-      if (name == "float_cosh") { return make_unary_fun_eq(RCOSH, sv); }
-      if (name == "float_sin") { return make_unary_fun_eq(RSIN, sv); }
-      if (name == "float_sinh") { return make_unary_fun_eq(RSINH, sv); }
-      if (name == "float_tan") { return make_unary_fun_eq(RTAN, sv); }
-      if (name == "float_tanh") { return make_unary_fun_eq(RTANH, sv); }
-      if (name == "float_div") { return make_binary_fun_eq(RDIV, sv); }
-      if (name == "float_eq") { return make_binary(REQ, sv); }
-      if (name == "float_eq_reif") { return make_binary_fun_eq(REQ, sv, EQUIV); }
-      if (name == "float_le") { return make_binary(RLEQ, sv); }
-      if (name == "float_le_reif") { return make_binary_fun_eq(RLEQ, sv, EQUIV); }
-      if (name == "float_ne") { return make_binary(RNEQ, sv); }
-      if (name == "float_ne_reif") { return make_binary_fun_eq(RNEQ, sv, EQUIV); }
-      if (name == "float_lt") { return make_binary(RLT, sv); }
-      if (name == "float_lt_reif") { return make_binary_fun_eq(RLT, sv, EQUIV); }
+      if (name == "set_card") { return make_unary_fun_eq(sig::CARD, sv); }
+      if (name == "set_diff") { return make_binary_fun_eq(sig::DIFFERENCE, sv); }
+      if (name == "set_eq") { return make_binary(sig::EQ, sv); }
+      if (name == "set_eq_reif") { return make_binary_fun_eq(sig::EQ, sv, sig::EQUIV); }
+      if (name == "set_in") { return make_binary(sig::IN, sv); }
+      if (name == "set_in_reif") { return make_binary_fun_eq(sig::IN, sv, sig::EQUIV); }
+      if (name == "set_intersect") { return make_binary_fun_eq(sig::INTERSECTION, sv); }
+      if (name == "set_union") { return make_binary_fun_eq(sig::UNION, sv); }
+      if (name == "set_ne") { return make_binary(sig::NEQ, sv); }
+      if (name == "set_ne_reif") { return make_binary_fun_eq(sig::NEQ, sv, sig::EQUIV); }
+      if (name == "set_subset") { return make_binary(sig::SUBSETEQ, sv); }
+      if (name == "set_subset_reif") { return make_binary_fun_eq(sig::SUBSETEQ, sv, sig::EQUIV); }
+      if (name == "set_superset") { return make_binary(sig::SUPSETEQ, sv); }
+      if (name == "set_symdiff") { return make_binary_fun_eq(sig::SYMMETRIC_DIFFERENCE, sv); }
+      if (name == "set_le") { return make_binary(sig::LEQ, sv); }
+      if (name == "set_le_reif") { return make_binary_fun_eq(sig::LEQ, sv, sig::EQUIV); }
+      if (name == "set_lt") { return make_binary(sig::LT, sv); }
+      if (name == "set_lt_reif") { return make_binary_fun_eq(sig::LT, sv, sig::EQUIV); }
+      if (name == "float_abs") { return make_unary_fun_eq(sig::RABS, sv); }
+      if (name == "float_neg") { return make_unary_fun_eq(sig::RNEG, sv); }
+      if (name == "float_plus") { return make_binary_fun_eq(sig::RADD, sv); }
+      if (name == "float_minus") { return make_binary_fun_eq(sig::RSUB, sv); }
+      if (name == "float_times") { return make_binary_fun_eq(sig::RMUL, sv); }
+      if (name == "float_acos") { return make_unary_fun_eq(sig::RACOS, sv); }
+      if (name == "float_acosh") { return make_unary_fun_eq(sig::RACOSH, sv); }
+      if (name == "float_asin") { return make_unary_fun_eq(sig::RASIN, sv); }
+      if (name == "float_asinh") { return make_unary_fun_eq(sig::RASINH, sv); }
+      if (name == "float_atan") { return make_unary_fun_eq(sig::RATAN, sv); }
+      if (name == "float_atanh") { return make_unary_fun_eq(sig::RATANH, sv); }
+      if (name == "float_cos") { return make_unary_fun_eq(sig::RCOS, sv); }
+      if (name == "float_cosh") { return make_unary_fun_eq(sig::RCOSH, sv); }
+      if (name == "float_sin") { return make_unary_fun_eq(sig::RSIN, sv); }
+      if (name == "float_sinh") { return make_unary_fun_eq(sig::RSINH, sv); }
+      if (name == "float_tan") { return make_unary_fun_eq(sig::RTAN, sv); }
+      if (name == "float_tanh") { return make_unary_fun_eq(sig::RTANH, sv); }
+      if (name == "float_div") { return make_binary_fun_eq(sig::RDIV, sv); }
+      if (name == "float_eq") { return make_binary(sig::REQ, sv); }
+      if (name == "float_eq_reif") { return make_binary_fun_eq(sig::REQ, sv, sig::EQUIV); }
+      if (name == "float_le") { return make_binary(sig::RLEQ, sv); }
+      if (name == "float_le_reif") { return make_binary_fun_eq(sig::RLEQ, sv, sig::EQUIV); }
+      if (name == "float_ne") { return make_binary(sig::RNEQ, sv); }
+      if (name == "float_ne_reif") { return make_binary_fun_eq(sig::RNEQ, sv, sig::EQUIV); }
+      if (name == "float_lt") { return make_binary(sig::RLT, sv); }
+      if (name == "float_lt_reif") { return make_binary_fun_eq(sig::RLT, sv, sig::EQUIV); }
       if (name == "float_in") { return make_float_in(sv); }
       if (name == "float_in_reif") {
-        return arena.make(EQUIV, {make_float_in(sv), ref(sv[4])});
+        return arena.make(sig::EQUIV, {make_float_in(sv), ref(sv[4])});
       }
       if (name == "float_log10") { return make_log_eq(10, sv); }
       if (name == "float_log2") { return make_log_eq(2, sv); }
-      if (name == "float_min") { return make_binary_fun_eq(RMIN, sv); }
-      if (name == "float_max") { return make_binary_fun_eq(RMAX, sv); }
-      if (name == "float_exp") { return make_unary_fun_eq(REXP, sv); }
-      if (name == "float_ln") { return make_unary_fun_eq(RLN, sv); }
-      if (name == "float_pow") { return make_binary_fun_eq(RPOW, sv); }
-      if (name == "float_sqrt") { return make_unary_fun_eq(RSQRT, sv); }
+      if (name == "float_min") { return make_binary_fun_eq(sig::RMIN, sv); }
+      if (name == "float_max") { return make_binary_fun_eq(sig::RMAX, sv); }
+      if (name == "float_exp") { return make_unary_fun_eq(sig::REXP, sv); }
+      if (name == "float_ln") { return make_unary_fun_eq(sig::RLN, sv); }
+      if (name == "float_pow") { return make_binary_fun_eq(sig::RPOW, sv); }
+      if (name == "float_sqrt") { return make_unary_fun_eq(sig::RSQRT, sv); }
       if (name == "int2float") { return make_int2float(sv); }
       if (name == "array_int_element" || name == "array_var_int_element"
         || name == "array_bool_element" || name == "array_var_bool_element"
@@ -625,28 +620,28 @@ public:
       {
         return make_element_constraint(name, sv);
       }
-      if (name == "array_int_minimum") { return make_nary_fun_eq(ZMIN, sv); }
-      if (name == "array_float_minimum") { return make_nary_fun_eq(RMIN, sv); }
-      if (name == "array_int_maximum") { return make_nary_fun_eq(ZMAX, sv); }
-      if (name == "array_float_maximum") { return make_nary_fun_eq(RMAX, sv); }
+      if (name == "array_int_minimum") { return make_nary_fun_eq(sig::ZMIN, sv); }
+      if (name == "array_float_minimum") { return make_nary_fun_eq(sig::RMIN, sv); }
+      if (name == "array_int_maximum") { return make_nary_fun_eq(sig::ZMAX, sv); }
+      if (name == "array_float_maximum") { return make_nary_fun_eq(sig::RMAX, sv); }
       if (name == "int_lin_eq" || name == "bool_lin_eq" || name == "float_lin_eq" ||
               name == "int_lin_eq_reif" || name == "bool_lin_eq_reif" || name == "float_lin_eq_reif")
       {
-        return make_linear_constraint(name, ZEQ, sv);
+        return make_linear_constraint(name, sig::ZEQ, sv);
       }
       if (name == "int_lin_le" || name == "bool_lin_le" || name == "float_lin_le" ||
               name == "int_lin_le_reif" || name == "bool_lin_le_reif" || name == "float_lin_le_reif")
       {
-        return make_linear_constraint(name, ZLEQ, sv);
+        return make_linear_constraint(name, sig::ZLEQ, sv);
       }
       if (name == "int_lin_ne" || name == "bool_lin_ne" || name == "float_lin_ne" ||
               name == "int_lin_ne_reif" || name == "bool_lin_ne_reif" || name == "float_lin_ne_reif")
       {
-        return make_linear_constraint(name, ZNEQ, sv);
+        return make_linear_constraint(name, sig::ZNEQ, sv);
       }
-      if (name == "array_bool_and") { return make_boolean_constraint(name, AND, sv); }
-      if (name == "array_bool_or") { return make_boolean_constraint(name, OR, sv); }
-      if (name == "array_bool_xor") { return make_boolean_constraint(name, XOR, sv); }
+      if (name == "array_bool_and") { return make_boolean_constraint(name, sig::AND, sv); }
+      if (name == "array_bool_or") { return make_boolean_constraint(name, sig::OR, sv); }
+      if (name == "array_bool_xor") { return make_boolean_constraint(name, sig::XOR, sv); }
       if (name == "bool_clause" || name == "bool_clause_reif") {
         return make_boolean_clause(name, sv);
       }
@@ -677,57 +672,57 @@ public:
       }
       else {
         error = err;
-        if (name == "int_abs") { return make_unary_fun(ZABS, sv); }
-        if (name == "int_neg") { return make_unary_fun(ZNEG, sv); }
-        if (name == "int_div") { return make_binary_fun(ZTDIV, sv); }
-        if (name == "int_ediv") { return make_binary_fun(ZEDIV, sv); }
-        if (name == "int_fdiv") { return make_binary_fun(ZFDIV, sv); }
-        if (name == "int_cdiv") { return make_binary_fun(ZCDIV, sv); }
-        if (name == "int_tdiv") { return make_binary_fun(ZTDIV, sv); }
-        if (name == "int_mod") { return make_binary_fun(ZTMOD, sv); }
-        if (name == "int_plus") { return make_binary_fun(ZADD, sv); }
-        if (name == "int_minus") { return make_binary_fun(ZSUB, sv); }
-        if (name == "int_pow") { return make_binary_fun(ZPOW, sv); }
-        if (name == "int_times") { return make_binary_fun(ZMUL, sv); }
-        if (name == "int_max") { return make_binary_fun(ZMAX, sv); }
-        if (name == "int_min") { return make_binary_fun(ZMIN, sv); }
-        if (name == "bool2int") { return make_unary_fun(BOOL2INT, sv); }
-        if (name == "int2float") { return make_unary_fun(INT2REAL, sv); }
-        if (name == "bool_and") { return make_binary_fun(AND, sv); }
-        if (name == "bool_not") { return make_unary_fun(NOT, sv); }
-        if (name == "bool_or") { return make_binary_fun(OR, sv); }
-        if (name == "bool_xor") { return make_binary_fun(XOR, sv); }
-        if (name == "set_card") { return make_unary_fun(CARD, sv); }
-        if (name == "set_diff") { return make_binary_fun(DIFFERENCE, sv); }
-        if (name == "set_intersect") { return make_binary_fun(INTERSECTION, sv); }
-        if (name == "set_union") { return make_binary_fun(UNION, sv); }
-        if (name == "set_symdiff") { return make_binary_fun(SYMMETRIC_DIFFERENCE, sv); }
-        if (name == "float_abs") { return make_unary_fun(RABS, sv); }
-        if (name == "float_neg") { return make_unary_fun(RNEG, sv); }
-        if (name == "float_plus") { return make_binary_fun(RADD, sv); }
-        if (name == "float_minus") { return make_binary_fun(RSUB, sv); }
-        if (name == "float_times") { return make_binary_fun(RMUL, sv); }
-        if (name == "float_acos") { return make_unary_fun(RACOS, sv); }
-        if (name == "float_acosh") { return make_unary_fun(RACOSH, sv); }
-        if (name == "float_asin") { return make_unary_fun(RASIN, sv); }
-        if (name == "float_asinh") { return make_unary_fun(RASINH, sv); }
-        if (name == "float_atan") { return make_unary_fun(RATAN, sv); }
-        if (name == "float_atanh") { return make_unary_fun(RATANH, sv); }
-        if (name == "float_cos") { return make_unary_fun(RCOS, sv); }
-        if (name == "float_cosh") { return make_unary_fun(RCOSH, sv); }
-        if (name == "float_sin") { return make_unary_fun(RSIN, sv); }
-        if (name == "float_sinh") { return make_unary_fun(RSINH, sv); }
-        if (name == "float_tan") { return make_unary_fun(RTAN, sv); }
-        if (name == "float_tanh") { return make_unary_fun(RTANH, sv); }
-        if (name == "float_div") { return make_binary_fun(RDIV, sv); }
+        if (name == "int_abs") { return make_unary_fun(sig::ZABS, sv); }
+        if (name == "int_neg") { return make_unary_fun(sig::ZNEG, sv); }
+        if (name == "int_div") { return make_binary_fun(sig::ZTDIV, sv); }
+        if (name == "int_ediv") { return make_binary_fun(sig::ZEDIV, sv); }
+        if (name == "int_fdiv") { return make_binary_fun(sig::ZFDIV, sv); }
+        if (name == "int_cdiv") { return make_binary_fun(sig::ZCDIV, sv); }
+        if (name == "int_tdiv") { return make_binary_fun(sig::ZTDIV, sv); }
+        if (name == "int_mod") { return make_binary_fun(sig::ZTMOD, sv); }
+        if (name == "int_plus") { return make_binary_fun(sig::ZADD, sv); }
+        if (name == "int_minus") { return make_binary_fun(sig::ZSUB, sv); }
+        if (name == "int_pow") { return make_binary_fun(sig::ZPOW, sv); }
+        if (name == "int_times") { return make_binary_fun(sig::ZMUL, sv); }
+        if (name == "int_max") { return make_binary_fun(sig::ZMAX, sv); }
+        if (name == "int_min") { return make_binary_fun(sig::ZMIN, sv); }
+        if (name == "bool2int") { return make_unary_fun(sig::BOOL2INT, sv); }
+        if (name == "int2float") { return make_unary_fun(sig::INT2REAL, sv); }
+        if (name == "bool_and") { return make_binary_fun(sig::AND, sv); }
+        if (name == "bool_not") { return make_unary_fun(sig::NOT, sv); }
+        if (name == "bool_or") { return make_binary_fun(sig::OR, sv); }
+        if (name == "bool_xor") { return make_binary_fun(sig::XOR, sv); }
+        if (name == "set_card") { return make_unary_fun(sig::CARD, sv); }
+        if (name == "set_diff") { return make_binary_fun(sig::DIFFERENCE, sv); }
+        if (name == "set_intersect") { return make_binary_fun(sig::INTERSECTION, sv); }
+        if (name == "set_union") { return make_binary_fun(sig::UNION, sv); }
+        if (name == "set_symdiff") { return make_binary_fun(sig::SYMMETRIC_DIFFERENCE, sv); }
+        if (name == "float_abs") { return make_unary_fun(sig::RABS, sv); }
+        if (name == "float_neg") { return make_unary_fun(sig::RNEG, sv); }
+        if (name == "float_plus") { return make_binary_fun(sig::RADD, sv); }
+        if (name == "float_minus") { return make_binary_fun(sig::RSUB, sv); }
+        if (name == "float_times") { return make_binary_fun(sig::RMUL, sv); }
+        if (name == "float_acos") { return make_unary_fun(sig::RACOS, sv); }
+        if (name == "float_acosh") { return make_unary_fun(sig::RACOSH, sv); }
+        if (name == "float_asin") { return make_unary_fun(sig::RASIN, sv); }
+        if (name == "float_asinh") { return make_unary_fun(sig::RASINH, sv); }
+        if (name == "float_atan") { return make_unary_fun(sig::RATAN, sv); }
+        if (name == "float_atanh") { return make_unary_fun(sig::RATANH, sv); }
+        if (name == "float_cos") { return make_unary_fun(sig::RCOS, sv); }
+        if (name == "float_cosh") { return make_unary_fun(sig::RCOSH, sv); }
+        if (name == "float_sin") { return make_unary_fun(sig::RSIN, sv); }
+        if (name == "float_sinh") { return make_unary_fun(sig::RSINH, sv); }
+        if (name == "float_tan") { return make_unary_fun(sig::RTAN, sv); }
+        if (name == "float_tanh") { return make_unary_fun(sig::RTANH, sv); }
+        if (name == "float_div") { return make_binary_fun(sig::RDIV, sv); }
         if (name == "float_log10") { return make_log(10, sv); }
         if (name == "float_log2") { return make_log(2, sv); }
-        if (name == "float_min") { return make_binary_fun(RMIN, sv); }
-        if (name == "float_max") { return make_binary_fun(RMAX, sv); }
-        if (name == "float_exp") { return make_unary_fun(REXP, sv); }
-        if (name == "float_ln") { return make_unary_fun(RLN, sv); }
-        if (name == "float_pow") { return make_binary_fun(RPOW, sv); }
-        if (name == "float_sqrt") { return make_unary_fun(RSQRT, sv); }
+        if (name == "float_min") { return make_binary_fun(sig::RMIN, sv); }
+        if (name == "float_max") { return make_binary_fun(sig::RMAX, sv); }
+        if (name == "float_exp") { return make_unary_fun(sig::REXP, sv); }
+        if (name == "float_ln") { return make_unary_fun(sig::RLN, sv); }
+        if (name == "float_pow") { return make_binary_fun(sig::RPOW, sv); }
+        if (name == "float_sqrt") { return make_unary_fun(sig::RSQRT, sv); }
         return make_error(sv, "Unknown function or predicate symbol `" + name + "`");
       }
     }
@@ -757,9 +752,9 @@ public:
       auto name = std::any_cast<std::string>(sv[1]);
       Ref var_decl = make_variable_decl(sv, name, sv[0], sv[2]);
       if(sv.size() == 4) {
-        Sig eq = eq_of_decl(term(var_decl));
+        SymID eq = eq_of_decl(term(var_decl));
         Ref init = arena.make(eq, {Ref::var(SymID(name.data())), ref(sv[3])});
-        return arena.make(AND, {var_decl, init});
+        return arena.make(sig::AND, {var_decl, init});
       }
       else {
         return var_decl;
@@ -773,13 +768,13 @@ public:
       }
       catch(const std::bad_any_cast&) {
         Ref typeValue = ref(typeVar);
-        Ref inConstraint = arena.make(IN, {Ref::var(SymID(name.data())), typeValue});
+        Ref inConstraint = arena.make(sig::IN, {Ref::var(SymID(name.data())), typeValue});
         auto sort = term(typeValue).sort();
         if(!sort.has_value() || !sort->is_set()) {
           return make_error(sv, "We only allow type-value of variables to be of type Set.");
         }
         Ref exists = make_existential(sv, *(sort->sub), name, annots);
-        return arena.make(AND, {exists, inConstraint});
+        return arena.make(sig::AND, {exists, inConstraint});
       }
     }
 
@@ -793,17 +788,17 @@ public:
         return Ref::boolean(false);
       }
       Ref value = ref(sv[3]);
-      Sig eq = name.find("bool") != std::string::npos ? EQUIV
-        : (name.find("float") != std::string::npos ? REQ
-        : (name.find("set") != std::string::npos ? EQ : ZEQ));
+      SymID eq = name.find("bool") != std::string::npos ? sig::EQUIV
+        : (name.find("float") != std::string::npos ? sig::REQ
+        : (name.find("set") != std::string::npos ? sig::EQ : sig::ZEQ));
       Refs seq = make_refs();
       for(int i = 0; i < array.size(); ++i) {
         // index = (i+1) ==> varName = value
-        Ref premise = arena.make(ZEQ, {index, arena.make_int(i+1)});
+        Ref premise = arena.make(sig::ZEQ, {index, arena.make_int(i+1)});
         Ref conclusion = arena.make(eq, {array[i], value});
-        seq.push_back(arena.make(IMPLY, {premise, conclusion}));
+        seq.push_back(arena.make(sig::IMPLY, {premise, conclusion}));
       }
-      return make(AND, seq);
+      return make(sig::AND, seq);
     }
 
     Ref resolve_bool(const SV& sv, const std::any& any) {
@@ -875,8 +870,8 @@ public:
       return true;
     }
 
-    /** `sig` is the integer comparison (`ZEQ`, `ZLEQ` or `ZNEQ`), it is mapped to the real comparison for `float_lin_*` constraints. */
-    Ref make_linear_constraint(const std::string& name, Sig sig, const SV& sv) {
+    /** `sig` is the integer comparison (`sig::ZEQ`, `sig::ZLEQ` or `sig::ZNEQ`), it is mapped to the real comparison for `float_lin_*` constraints. */
+    Ref make_linear_constraint(const std::string& name, SymID sig, const SV& sv) {
       if(sv.size() != 4 && sv.size() != 5) {
         return make_error(sv, "`" + name + "` expects 3 (or 4 if reified) parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
       }
@@ -890,14 +885,14 @@ public:
       }
       bool is_float = name.starts_with("float_");
       bool is_bool = name.starts_with("bool_");
-      Sig mul = is_float ? RMUL : ZMUL;
-      Sig add = is_float ? RADD : ZADD;
+      SymID mul = is_float ? sig::RMUL : sig::ZMUL;
+      SymID add = is_float ? sig::RADD : sig::ZADD;
       if(is_float) {
-        sig = sig == ZEQ ? REQ : (sig == ZLEQ ? RLEQ : RNEQ);
+        sig = sig == sig::ZEQ ? sig::REQ : (sig == sig::ZLEQ ? sig::RLEQ : sig::RNEQ);
       }
       Refs sum = make_refs();
       for(int i = 0; i < as.size(); ++i) {
-        Ref b = is_bool ? arena.make(BOOL2INT, {bs[i]}) : bs[i];
+        Ref b = is_bool ? arena.make(sig::BOOL2INT, {bs[i]}) : bs[i];
         sum.push_back(arena.make(mul, {as[i], b}));
       }
       Ref linearCons =
@@ -905,14 +900,14 @@ public:
         ? arena.make(sig, {sum[0], c})
         : arena.make(sig, {make(add, sum), c});
       if(sv.size() == 5) { // reified version.
-        return arena.make(EQUIV, {ref(sv[4]), linearCons});
+        return arena.make(sig::EQUIV, {ref(sv[4]), linearCons});
       }
       else {
         return linearCons;
       }
     }
 
-    Ref make_boolean_constraint(const std::string& name, Sig sig, const SV& sv) {
+    Ref make_boolean_constraint(const std::string& name, SymID sig, const SV& sv) {
       if(sv.size() != 2 && sv.size() != 3) {
         return make_error(sv, "`" + name + "` expects 1 (or 2 if reified) parameters, but we got `" + std::to_string(sv.size() - 1) + "` parameters");
       }
@@ -920,7 +915,7 @@ public:
       if(!resolve_array(sv, sv[1], array)) { return Ref::boolean(false); }
       if(sv.size() == 3) { // reified
         Ref b = ref(sv[2]);
-        return arena.make(EQUIV, {b, make(sig, array)});
+        return arena.make(sig::EQUIV, {b, make(sig, array)});
       }
       else {
         return make(sig, array);
@@ -937,13 +932,13 @@ public:
       if(!resolve_array(sv, sv[2], bs)) { return Ref::boolean(false); }
       Refs negs = make_refs();
       for(int i = 0; i < bs.size(); ++i) {
-        negs.push_back(arena.make(NOT, {bs[i]}));
+        negs.push_back(arena.make(sig::NOT, {bs[i]}));
       }
-      Ref pos_clause = make(OR, as);
-      Ref neg_clause = make(OR, negs);
-      Ref clause = arena.make(OR, {pos_clause, neg_clause});
+      Ref pos_clause = make(sig::OR, as);
+      Ref neg_clause = make(sig::OR, negs);
+      Ref clause = arena.make(sig::OR, {pos_clause, neg_clause});
       if(sv.size() == 4) {
-        return arena.make(EQUIV, {ref(sv[3]), clause});
+        return arena.make(sig::EQUIV, {ref(sv[3]), clause});
       }
       else {
         return clause;
@@ -1034,7 +1029,7 @@ public:
                 return make_error(sv, "`" + name + "` expects each cell to be a set.");
               }
               if(is_wildcard(cell, sort)) { continue; }
-              conjuncts.push_back(arena.make(IN, {var, cell}));
+              conjuncts.push_back(arena.make(sig::IN, {var, cell}));
               break;
             }
             case TableKind::BASIC: {
@@ -1045,18 +1040,18 @@ public:
               }
               if(!is_wildcard(l, sort)) {
                 if(arena.is_int(l)) {
-                  conjuncts.push_back(arena.make(ZGEQ, {var, l}));
+                  conjuncts.push_back(arena.make(sig::ZGEQ, {var, l}));
                 }
                 else {
-                  conjuncts.push_back(arena.make(SUPSETEQ, {var, l}));
+                  conjuncts.push_back(arena.make(sig::SUPSETEQ, {var, l}));
                 }
               }
               if(!is_wildcard(u, sort)) {
                 if(arena.is_int(u)) {
-                  conjuncts.push_back(arena.make(ZLEQ, {var, u}));
+                  conjuncts.push_back(arena.make(sig::ZLEQ, {var, u}));
                 }
                 else {
-                  conjuncts.push_back(arena.make(SUBSETEQ, {var, u}));
+                  conjuncts.push_back(arena.make(sig::SUBSETEQ, {var, u}));
                 }
               }
               break;
@@ -1070,7 +1065,7 @@ public:
           disjuncts.push_back(conjuncts[0]);
         }
         else {
-          disjuncts.push_back(make(AND, conjuncts));
+          disjuncts.push_back(make(sig::AND, conjuncts));
         }
       }
       if(disjuncts.size() == 0) {
@@ -1080,7 +1075,7 @@ public:
         return disjuncts[0];
       }
       else {
-        return make(OR, disjuncts);
+        return make(sig::OR, disjuncts);
       }
     }
 
@@ -1093,7 +1088,7 @@ public:
           return ref(sv[0]);
         }
         else {
-          return arena.make(AND, {ref(sv[0]), ref(sv[1])});
+          return arena.make(sig::AND, {ref(sv[0]), ref(sv[1])});
         }
       }
     }
@@ -1101,7 +1096,7 @@ public:
     void make_seq_search(const SV& sv, Refs& seq) {
       for(int i = 0; i < sv.size(); ++i) {
         Ref sub_search = ref(sv[i]);
-        if(arena.is_app_of(sub_search, AND)) {
+        if(arena.is_app_of(sub_search, sig::AND)) {
           for(int j = 0; j < arena.arity(sub_search); ++j) {
             seq.push_back(arena.child(sub_search, j));
           }
@@ -1115,7 +1110,7 @@ public:
     Ref make_seq_search(const SV& sv) {
       Refs seq = make_refs();
       make_seq_search(sv, seq);
-      return make(AND, seq);
+      return make(sig::AND, seq);
     }
 
     /** If the search annotation is not given an array of variables, the error is reported (the former `TFormula` parser read its elements anyway, which is undefined behavior). */

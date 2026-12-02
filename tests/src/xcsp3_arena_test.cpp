@@ -483,11 +483,11 @@ TEST(XCSP3ArenaParser, StructureVariablesAndIntension) {
   expect_roots(a, {
     a.make_exists(SymID("x"), SortT(SortT::Int)),
     a.make_exists(SymID("y"), SortT(SortT::Int)),
-    a.make(ZLEQ, {v("x"), a.make_int(10)}),
-    a.make(ZGEQ, {v("x"), a.make_int(0)}),
-    a.make(lala::IN, {v("y"), a.make_set({a.make_int(1), a.make_int(1), a.make_int(3), a.make_int(4), a.make_int(7), a.make_int(7)})}),
+    a.make(sig::ZLEQ, {v("x"), a.make_int(10)}),
+    a.make(sig::ZGEQ, {v("x"), a.make_int(0)}),
+    a.make(sig::IN, {v("y"), a.make_set({a.make_int(1), a.make_int(1), a.make_int(3), a.make_int(4), a.make_int(7), a.make_int(7)})}),
     // The nested additions are flattened.
-    a.make(ZLEQ, {a.make(ZADD, {v("x"), v("y"), a.make_int(2)}, false), a.make_int(5)})
+    a.make(sig::ZLEQ, {a.make(sig::ZADD, {v("x"), v("y"), a.make_int(2)}, false), a.make_int(5)})
   });
   EXPECT_EQ(describe(out), "x;y;|v <instantiation> <list>x y</list> <values><x> <y></values> </instantiation>\n");
 }
@@ -504,13 +504,13 @@ TEST(XCSP3ArenaParser, StructureConjunctionAndConversions) {
     "<extension> <list> x </list> <conflicts> 0 1 </conflicts> </extension>"), a));
   ASSERT_EQ(a.roots().size(), 2 + 4 + 2 + 1 + 2 + 2);
   auto roots = a.roots();
-  EXPECT_TRUE(a.equal(roots[6], a.make(ZEQ, {v("x"), v("y")})));
-  EXPECT_TRUE(a.equal(roots[7], a.make(OR, {a.make(ZNEQ, {v("y"), a.make_int(0)}), a.make(INT2BOOL, {v("x")})})));
-  EXPECT_TRUE(a.equal(roots[8], a.make(ZEQ, {a.make(ZADD, {a.make(BOOL2INT, {a.make(ZEQ, {v("x"), a.make_int(1)})}), v("y")}), a.make_int(1)})));
-  EXPECT_TRUE(a.equal(roots[9], a.make(ZNEQ, {v("x"), a.make_int(1)})));
-  EXPECT_TRUE(a.equal(roots[10], a.make(ZNEQ, {v("x"), a.make_int(2)})));
-  EXPECT_TRUE(a.equal(roots[11], a.make(ZNEQ, {v("x"), a.make_int(0)})));
-  EXPECT_TRUE(a.equal(roots[12], a.make(ZNEQ, {v("x"), a.make_int(1)})));
+  EXPECT_TRUE(a.equal(roots[6], a.make(sig::ZEQ, {v("x"), v("y")})));
+  EXPECT_TRUE(a.equal(roots[7], a.make(sig::OR, {a.make(sig::ZNEQ, {v("y"), a.make_int(0)}), a.make(sig::INT2BOOL, {v("x")})})));
+  EXPECT_TRUE(a.equal(roots[8], a.make(sig::ZEQ, {a.make(sig::ZADD, {a.make(sig::BOOL2INT, {a.make(sig::ZEQ, {v("x"), a.make_int(1)})}), v("y")}), a.make_int(1)})));
+  EXPECT_TRUE(a.equal(roots[9], a.make(sig::ZNEQ, {v("x"), a.make_int(1)})));
+  EXPECT_TRUE(a.equal(roots[10], a.make(sig::ZNEQ, {v("x"), a.make_int(2)})));
+  EXPECT_TRUE(a.equal(roots[11], a.make(sig::ZNEQ, {v("x"), a.make_int(0)})));
+  EXPECT_TRUE(a.equal(roots[12], a.make(sig::ZNEQ, {v("x"), a.make_int(1)})));
 }
 
 /** A sum objective introduces an auxiliary variable (declared with the variables, not in the output) equal to the sum. */
@@ -524,8 +524,8 @@ TEST(XCSP3ArenaParser, StructureObjectiveSum) {
   auto roots = a.roots();
   ASSERT_EQ(roots.size(), 3 + 4 + 1 + 2);
   EXPECT_TRUE(a.equal(roots[2], a.make_exists(SymID("aux_0"), SortT(SortT::Int))));
-  EXPECT_TRUE(a.equal(roots[8], a.make(ZEQ, {v("aux_0"), a.make(ZADD, {a.make(ZMUL, {v("x"), a.make_int(2)}), a.make(ZMUL, {v("y"), a.make_int(3)})})})));
-  EXPECT_TRUE(a.equal(roots[9], a.make(lala::MINIMIZE, {v("aux_0")})));
+  EXPECT_TRUE(a.equal(roots[8], a.make(sig::ZEQ, {v("aux_0"), a.make(sig::ZADD, {a.make(sig::ZMUL, {v("x"), a.make_int(2)}), a.make(sig::ZMUL, {v("y"), a.make_int(3)})})})));
+  EXPECT_TRUE(a.equal(roots[9], a.make(sig::MINIMIZE, {v("aux_0")})));
   EXPECT_EQ(describe(out).substr(0, 5), "x;y;|");
 }
 
@@ -541,9 +541,9 @@ TEST(XCSP3ArenaParser, StructureTables) {
     // x, y, aux_0, the domains of x and y, the domain of aux_0, and 3 implications (the star is skipped).
     ASSERT_EQ(roots.size(), 3 + 4 + 2 + 3);
     EXPECT_TRUE(a.equal(roots[2], a.make_exists(SymID("aux_0"), SortT(SortT::Int))));
-    EXPECT_TRUE(a.equal(roots[7], a.make(ZLEQ, {v("aux_0"), a.make_int(1)})));
-    EXPECT_TRUE(a.equal(roots[9], a.make(IMPLY, {a.make(ZEQ, {v("aux_0"), a.make_int(0)}), a.make(ZEQ, {v("x"), a.make_int(0)})})));
-    EXPECT_TRUE(a.equal(roots[11], a.make(IMPLY, {a.make(ZEQ, {v("aux_0"), a.make_int(0)}), a.make(ZEQ, {v("y"), a.make_int(1)})})));
+    EXPECT_TRUE(a.equal(roots[7], a.make(sig::ZLEQ, {v("aux_0"), a.make_int(1)})));
+    EXPECT_TRUE(a.equal(roots[9], a.make(sig::IMPLY, {a.make(sig::ZEQ, {v("aux_0"), a.make_int(0)}), a.make(sig::ZEQ, {v("x"), a.make_int(0)})})));
+    EXPECT_TRUE(a.equal(roots[11], a.make(sig::IMPLY, {a.make(sig::ZEQ, {v("aux_0"), a.make_int(0)}), a.make(sig::ZEQ, {v("y"), a.make_int(1)})})));
   }
   {
     Arena a;
@@ -557,9 +557,9 @@ TEST(XCSP3ArenaParser, StructureTables) {
     ASSERT_TRUE(parse_xcsp3_str(xml, a, TableDecomposition::DISJUNCTIVE));
     auto roots = a.roots();
     ASSERT_EQ(roots.size(), 2 + 4 + 1);
-    EXPECT_TRUE(a.equal(roots[6], a.make(OR, {
-      a.make(AND, {a.make(ZEQ, {v("x"), a.make_int(0)}), a.make(ZEQ, {v("y"), a.make_int(1)})}),
-      a.make(ZEQ, {v("x"), a.make_int(2)})})));
+    EXPECT_TRUE(a.equal(roots[6], a.make(sig::OR, {
+      a.make(sig::AND, {a.make(sig::ZEQ, {v("x"), a.make_int(0)}), a.make(sig::ZEQ, {v("y"), a.make_int(1)})}),
+      a.make(sig::ZEQ, {v("x"), a.make_int(2)})})));
   }
 }
 
@@ -571,11 +571,11 @@ TEST(XCSP3ArenaParser, StructureElementRankFirst) {
     "<element> <list> x[] </list> <index rank=\"first\"> i </index> <value> 2 </value> </element>"), a));
   auto roots = a.roots();
   ASSERT_EQ(roots.size(), 3 + 6 + 2 + 4);
-  Ref m0 = a.make(ZEQ, {v("x[0]"), a.make_int(2)});
-  EXPECT_TRUE(a.equal(roots[9], a.make(ZGEQ, {v("i"), a.make_int(0)})));
-  EXPECT_TRUE(a.equal(roots[10], a.make(ZLEQ, {v("i"), a.make_int(1)})));
-  EXPECT_TRUE(a.equal(roots[11], a.make(IMPLY, {a.make(ZEQ, {v("i"), a.make_int(0)}), m0})));
-  EXPECT_TRUE(a.equal(roots[12], a.make(IMPLY, {m0, a.make(ZLEQ, {v("i"), a.make_int(0)})})));
+  Ref m0 = a.make(sig::ZEQ, {v("x[0]"), a.make_int(2)});
+  EXPECT_TRUE(a.equal(roots[9], a.make(sig::ZGEQ, {v("i"), a.make_int(0)})));
+  EXPECT_TRUE(a.equal(roots[10], a.make(sig::ZLEQ, {v("i"), a.make_int(1)})));
+  EXPECT_TRUE(a.equal(roots[11], a.make(sig::IMPLY, {a.make(sig::ZEQ, {v("i"), a.make_int(0)}), m0})));
+  EXPECT_TRUE(a.equal(roots[12], a.make(sig::IMPLY, {m0, a.make(sig::ZLEQ, {v("i"), a.make_int(0)})})));
   EXPECT_EQ(a.child(roots[11], 1), a.child(roots[12], 0));
 }
 

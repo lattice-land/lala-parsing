@@ -123,7 +123,6 @@ template <class Allocator>
 class FlatZincArenaParser {
   using allocator_type = Allocator;
   using arena_type = FormulaArena<allocator_type>;
-  using T = Term<allocator_type>;
   using SV = peg::SemanticValues;
   using So = Sort<allocator_type>;
   using Itv = battery::tuple<Ref, Ref>;
@@ -214,9 +213,6 @@ public:
       return std::any_cast<Itv>(any);
     }
 
-    T term(Ref r) const {
-      return T(arena, r);
-    }
 
     Refs make_refs() const {
       return Refs(arena.get_allocator());
@@ -336,7 +332,7 @@ public:
     }
 
     Ref make_variable_array_decl(const SV& sv) {
-      int arraySize = static_cast<int>(term(ref(sv[0])).z());
+      int arraySize = static_cast<int>(arena.int_value(ref(sv[0])));
       auto name = std::any_cast<std::string>(sv[2]);
       arrays[name] = arraySize;
       Refs decl = make_refs();
@@ -349,7 +345,7 @@ public:
           return Ref::boolean(false);
         }
         for(int i = 0; i < array.size(); ++i) {
-          SymID eq = eq_of_decl(term(decl[i]));
+          SymID eq = eq_of_decl(arena, decl[i]);
           decl.push_back(arena.make(eq, {Ref::var(SymID(make_array_access(name, i))), array[i]}));
         }
       }
@@ -362,7 +358,7 @@ public:
         auto name = std::any_cast<std::string>(annot[0]);
         if(name == "abstract") {
           if(arena.is_exists(formula)) {
-            abstract_types[arena.exists_var(formula)] = static_cast<AType>(term(ref(annot[1])).z());
+            abstract_types[arena.exists_var(formula)] = static_cast<AType>(arena.int_value(ref(annot[1])));
           }
           else if(!ignored_annotations.contains("abstract-on-constraint")) {
             ignored_annotations.insert("abstract-on-constraint");
@@ -426,7 +422,7 @@ public:
       }
       Ref left = arena.make(sig, {ref(sv[1]), ref(sv[2])});
       Ref right = ref(sv[3]);
-      if(eq_kind == sig::EQUIV && term(right).is_true()) {
+      if(eq_kind == sig::EQUIV && arena.is_true(right)) {
         return left;
       }
       return arena.make(eq_kind, {left, right});
@@ -731,7 +727,7 @@ public:
     void make_statements(const SV& sv) {
       for(int i = 0; i < sv.size(); ++i) {
         Ref statement = ref(sv[i]);
-        if(!term(statement).is_true()) {
+        if(!arena.is_true(statement)) {
           arena.push_root(statement);
         }
       }
@@ -752,7 +748,7 @@ public:
       auto name = std::any_cast<std::string>(sv[1]);
       Ref var_decl = make_variable_decl(sv, name, sv[0], sv[2]);
       if(sv.size() == 4) {
-        SymID eq = eq_of_decl(term(var_decl));
+        SymID eq = eq_of_decl(arena, var_decl);
         Ref init = arena.make(eq, {Ref::var(SymID(name.data())), ref(sv[3])});
         return arena.make(sig::AND, {var_decl, init});
       }
@@ -769,7 +765,7 @@ public:
       catch(const std::bad_any_cast&) {
         Ref typeValue = ref(typeVar);
         Ref inConstraint = arena.make(sig::IN, {Ref::var(SymID(name.data())), typeValue});
-        auto sort = term(typeValue).sort();
+        auto sort = arena.sort(typeValue);
         if(!sort.has_value() || !sort->is_set()) {
           return make_error(sv, "We only allow type-value of variables to be of type Set.");
         }
@@ -949,17 +945,16 @@ public:
      * If `f` represents the values taken by an integer variable, then 2147483647 and {} are the wildcards.
      * If `f` represents the values taken by a set of integer variable, then {2147483647} is the wildcard.
      */
-    bool is_wildcard(Ref r, const So& sort) {
-      T f = term(r);
+    bool is_wildcard(Ref f, const So& sort) {
       if(sort.is_int()) {
-        return (f.is(T::Z) && f.z() == 2147483647)
-            || (f.is(T::S) && f.s().size() == 0);
+        return (arena.is_int(f) && arena.int_value(f) == 2147483647)
+            || (arena.is_set(f) && arena.set_intervals(f).size() == 0);
       }
-      else if(sort.is_set() && f.is(T::S) && f.s().size() == 1) {
-        auto range = f.s()[0];
-        const T& l = battery::get<0>(range);
-        const T& u = battery::get<1>(range);
-        return l.is(T::Z) && u.is(T::Z) && l.z() == 2147483647 && u.z() == 2147483647;
+      else if(sort.is_set() && arena.is_set(f) && arena.set_intervals(f).size() == 1) {
+        auto range = arena.set_intervals(f)[0];
+        Ref l = battery::get<0>(range);
+        Ref u = battery::get<1>(range);
+        return arena.is_int(l) && arena.is_int(u) && arena.int_value(l) == 2147483647 && arena.int_value(u) == 2147483647;
       }
       return false;
     }
@@ -1021,7 +1016,7 @@ public:
               if(!arena.is_set(cell) && !arena.is_int(cell) && !cell.is_bool()) {
                 return make_error(sv, "`" + name + "` expects each cell to be an integer, a set or a Boolean.");
               }
-              conjuncts.push_back(arena.make(eq_of_value(term(cell)), {var, cell}));
+              conjuncts.push_back(arena.make(eq_of_value(arena, cell), {var, cell}));
               break;
             }
             case TableKind::COMPRESSED: {
@@ -1084,7 +1079,7 @@ public:
         return ref(sv[0]);
       }
       else {
-        if(term(ref(sv[1])).is_true()) {
+        if(arena.is_true(ref(sv[1]))) {
           return ref(sv[0]);
         }
         else {

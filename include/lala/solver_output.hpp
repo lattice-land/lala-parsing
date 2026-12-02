@@ -69,10 +69,10 @@ public:
     , output_arrays(other.output_arrays, allocator),type(other.type)
   {}
 
-private:
-  /** `to_set(sv[i])` is the `i`-th dimension of the array (a set of integers), as a `Term`. */
-  template <class ToSet>
-  void add_array_var_impl(const std::string& name, SymID var_name, const peg::SemanticValues& sv, ToSet&& to_set) {
+public:
+  /** The dimensions of the array in `sv` are sets of integers, terms of `arena` (`FlatZincArenaParser`). */
+  template <class Alloc2>
+  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv, const FormulaArena<Alloc2>& arena) {
     int idx = -1;
     auto array_name = bstring(name.data());
     for(int i = 0; i < output_arrays.size(); ++i) {
@@ -86,21 +86,14 @@ private:
       idx = static_cast<int>(output_arrays.size()) - 1;
       // Add the dimension of the array.
       for(int i = 0; i < sv.size(); ++i) {
-        auto range = to_set(sv[i]);
-        for(int j = 0; j < range.s().size(); ++j) {
-          const auto& itv = range.s()[j];
-          battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(battery::get<0>(itv).z(), battery::get<1>(itv).z()));
+        SetIntervals range = arena.set_intervals(std::any_cast<Ref>(sv[i]));
+        for(int j = 0; j < range.size(); ++j) {
+          auto itv = range[j];
+          battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(arena.int_value(battery::get<0>(itv)), arena.int_value(battery::get<1>(itv))));
         }
       }
     }
     battery::get<3>(output_arrays[idx]).push_back(var_name);
-  }
-
-public:
-  /** The dimensions of the array in `sv` are terms of `arena` (`FlatZincArenaParser`). */
-  template <class Alloc2>
-  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv, const FormulaArena<Alloc2>& arena) {
-    add_array_var_impl(name, var_name, sv, [&arena](const std::any& any) { return Term<Alloc2>(arena, std::any_cast<Ref>(any)); });
   }
 
   void add_var(SymID var_name) {

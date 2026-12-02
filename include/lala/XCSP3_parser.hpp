@@ -171,7 +171,7 @@ private:
   }
 
   bool is_bool(Ref g) const {
-    auto sort = Term<Allocator>(arena, g).sort();
+    auto sort = arena.sort(g);
     return sort.has_value() && sort->is_bool();
   }
 

@@ -944,13 +944,13 @@ public:
      * If `f` represents the values taken by an integer variable, then 2147483647 and {} are the wildcards.
      * If `f` represents the values taken by a set of integer variable, then {2147483647} is the wildcard.
      */
-    bool is_wildcard(Term f, const So& sort) {
+    bool is_wildcard(Term term, const So& sort) {
       if(sort.is_int()) {
-        return (arena.is_int(f) && arena.int_value(f) == 2147483647)
-            || (arena.is_set(f) && arena.set_intervals(f).size() == 0);
+        return (arena.is_int(term) && arena.int_value(term) == 2147483647)
+            || (arena.is_set(term) && arena.set_intervals(term).size() == 0);
       }
-      else if(sort.is_set() && arena.is_set(f) && arena.set_intervals(f).size() == 1) {
-        auto range = arena.set_intervals(f)[0];
+      else if(sort.is_set() && arena.is_set(term) && arena.set_intervals(term).size() == 1) {
+        auto range = arena.set_intervals(term)[0];
         Term l = battery::get<0>(range);
         Term u = battery::get<1>(range);
         return arena.is_int(l) && arena.is_int(u) && arena.int_value(l) == 2147483647 && arena.int_value(u) == 2147483647;

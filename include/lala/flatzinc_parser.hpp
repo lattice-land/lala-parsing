@@ -212,7 +212,6 @@ public:
       return std::any_cast<Itv>(any);
     }
 
-
     Terms make_terms() const {
       return Terms(arena.get_allocator());
     }

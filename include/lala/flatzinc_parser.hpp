@@ -940,9 +940,9 @@ public:
       }
     }
 
-    /** Given a cell `f` in the context of a table constraint, and `sort` the type of the variable.
-     * If `f` represents the values taken by an integer variable, then 2147483647 and {} are the wildcards.
-     * If `f` represents the values taken by a set of integer variable, then {2147483647} is the wildcard.
+    /** Given `term`, a cell in the context of a table constraint, and `sort` the type of the variable.
+     * If `term` represents the values taken by an integer variable, then 2147483647 and {} are the wildcards.
+     * If `term` represents the values taken by a set of integer variable, then {2147483647} is the wildcard.
      */
     bool is_wildcard(Term term, const So& sort) {
       if(sort.is_int()) {

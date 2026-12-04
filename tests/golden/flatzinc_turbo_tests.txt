@@ -1,11 +1,11 @@
 === test-must-fail/fzn/array_bool_element_int_value.fzn
-parsed=yes roots=6 bytes=232 formula=9dc088998cd6d82d output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=8 bytes=272 formula=b06eee5165ac9f21 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/array_init_bool_in_int.fzn
 parsed=yes roots=7 bytes=144 formula=230ac339a99f6c9a output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/array_int_element_bool_index.fzn
-parsed=yes roots=5 bytes=184 formula=e693d27236038267 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=9 bytes=264 formula=7ab9f64795ad30cf output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/array_int_element_bool_value.fzn
-parsed=yes roots=6 bytes=240 formula=52a58dffd78544bf output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=10 bytes=320 formula=3054c4efb6a707ed output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/array_int_minimum_empty.fzn
 parsed=yes roots=3 bytes=88 formula=20e8d57b8ed9d87b output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/bool2int_bool_result.fzn
@@ -91,7 +91,7 @@ parsed=yes roots=11 bytes=320 formula=16f657f3b3b2cdea output=2a3fcf54a7a6120f t
 === test-must-pass/fzn/bug4.fzn
 parsed=yes roots=2388 bytes=52048 formula=e5fdd5008028b4b0 output=63aff8edc2cb1cd4 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-pass/fzn/bug5.fzn
-parsed=yes roots=15 bytes=544 formula=846c65d95efdb280 output=0f831ecfba1df223 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=21 bytes=664 formula=5c10df0126ccd350 output=0f831ecfba1df223 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-pass/fzn/maximize_unconstrained.fzn
 parsed=yes roots=7 bytes=208 formula=700d84295b4a3e4b output=0f831ecfba1df223 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-pass/fzn/maximize_unconstrained2.fzn

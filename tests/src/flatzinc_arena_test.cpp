@@ -613,13 +613,15 @@ TEST(FlatZincArenaParser, ParameterArrayShared) {
   Arena arena;
   ASSERT_TRUE(parse_flatzinc_str(model, arena));
   auto roots = roots_of(arena);
-  ASSERT_EQ(roots.size(), 6);
+  ASSERT_EQ(roots.size(), 8);
   // sig::RLEQ(sig::RADD(sig::RMUL(1.5, f), sig::RMUL(2.5, g)), 3.0)
   Term coef1 = arena.child(arena.child(arena.child(roots[3], 0), 0), 0);
   EXPECT_TRUE(arena.is_real(coef1));
-  // sig::AND(sig::IMPLY(sig::ZEQ(i, 1), sig::REQ(1.5, f)), sig::IMPLY(sig::ZEQ(i, 2), sig::REQ(2.5, f))), split into two roots.
-  ASSERT_TRUE(arena.is_app_of(roots[4], sig::IMPLY));
-  EXPECT_EQ(arena.child(arena.child(roots[4], 1), 0), coef1);
+  // sig::AND(sig::ZGEQ(i, 1), sig::ZLEQ(i, 2), sig::IMPLY(sig::ZEQ(i, 1), sig::REQ(1.5, f)), sig::IMPLY(sig::ZEQ(i, 2), sig::REQ(2.5, f))), split into four roots.
+  EXPECT_TRUE(arena.is_app_of(roots[4], sig::ZGEQ));
+  EXPECT_TRUE(arena.is_app_of(roots[5], sig::ZLEQ));
+  ASSERT_TRUE(arena.is_app_of(roots[6], sig::IMPLY));
+  EXPECT_EQ(arena.child(arena.child(roots[6], 1), 0), coef1);
 }
 
 TEST(FlatZincArenaParser, OutputAndAbstractTypes) {

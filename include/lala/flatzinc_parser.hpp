@@ -785,8 +785,29 @@ public:
       SymID eq = name.find("bool") != std::string::npos ? sig::EQUIV
         : (name.find("float") != std::string::npos ? sig::REQ
         : (name.find("set") != std::string::npos ? sig::EQ : sig::ZEQ));
+      // `index in 1..n /\ as[index] = value` is decomposed into:
+      //   1 <= index /\ index <= n /\ [min(as) <= value /\ value <= max(as)] /\ (index = k ==> as[k] = value) for all k.
+      // The range of `index` is part of the semantics (with an empty array, the constraint is unsatisfiable).
+      // The bounds of `value` are redundant: they are only added when all the elements are integer constants.
+      int n = static_cast<int>(array.size());
       Terms children = make_terms();
-      for(int i = 0; i < array.size(); ++i) {
+      children.push_back(arena.make(sig::ZGEQ, {index, arena.make_int(1)}));
+      children.push_back(arena.make(sig::ZLEQ, {index, arena.make_int(n)}));
+      bool all_int_constants = n > 0;
+      for(int i = 0; i < n && all_int_constants; ++i) {
+        all_int_constants = arena.is_int(array[i]);
+      }
+      if(all_int_constants) {
+        logic_int lb = arena.int_value(array[0]);
+        logic_int ub = lb;
+        for(int i = 1; i < n; ++i) {
+          lb = battery::min(lb, arena.int_value(array[i]));
+          ub = battery::max(ub, arena.int_value(array[i]));
+        }
+        children.push_back(arena.make(sig::ZGEQ, {value, arena.make_int(lb)}));
+        children.push_back(arena.make(sig::ZLEQ, {value, arena.make_int(ub)}));
+      }
+      for(int i = 0; i < n; ++i) {
         // index = (i+1) ==> varName = value
         Term premise = arena.make(sig::ZEQ, {index, arena.make_int(i+1)});
         Term conclusion = arena.make(eq, {array[i], value});

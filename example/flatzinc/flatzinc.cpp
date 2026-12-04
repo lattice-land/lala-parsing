@@ -10,13 +10,14 @@ int main(int argc, char *argv[]) {
     printf("usage: %s <flatzinc-filename.fzn>\n", argv[0]);
     return 1;
   }
-  auto f = parse_flatzinc<battery::standard_allocator>(argv[1]);
-  if(!f) {
+  FormulaArena<battery::standard_allocator> arena;
+  if(!parse_flatzinc(argv[1], arena)) {
     std::cerr << "Could not parse the FlatZinc file " << argv[1] << std::endl;
     return 1;
   }
   else {
-    std::cout << "Successful parsing of the file " << argv[1] << std::endl;
+    std::cout << "Successful parsing of the file " << argv[1] << ": "
+      << arena.roots().size() << " conjuncts, " << arena.bytes() << " bytes." << std::endl;
   }
   return 0;
 }

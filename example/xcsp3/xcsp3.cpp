@@ -10,7 +10,9 @@ int main(int argc, char *argv[]) {
     printf("usage: %s <XCSP3-filename.xml>\n", argv[0]);
     return 1;
   }
-  auto f = parse_xcsp3<battery::standard_allocator>(argv[1],TableDecomposition::TABLE_PREDICATE);
-  f->print(false);
+  FormulaArena<battery::standard_allocator> arena;
+  parse_xcsp3(argv[1], arena, TableDecomposition::TABLE_PREDICATE);
+  arena.print();
+  printf("\n");
   return 0;
 }

@@ -1,0 +1,310 @@
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-03-12_c22.xml
+parsed=yes roots=120 bytes=2120 formula=3a6630b7a241fdb5 output=404ec6a9f3689e2d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-05-15_c22.xml
+parsed=yes roots=171 bytes=3104 formula=fdedf416f97b8af7 output=9c563502a6cd5498 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-07-15_c22.xml
+parsed=yes roots=171 bytes=3224 formula=2186d284690eabf2 output=9c563502a6cd5498 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-07-20_c22.xml
+parsed=yes roots=276 bytes=5064 formula=95fc4b343d05814e output=21d98ec02a9e7f2d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-10-15_c22.xml
+parsed=yes roots=171 bytes=3344 formula=711c592515147b0b output=9c563502a6cd5498 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-10-20_c22.xml
+parsed=yes roots=276 bytes=5224 formula=b89d2885691375f2 output=21d98ec02a9e7f2d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-15-20_c22.xml
+parsed=yes roots=276 bytes=5704 formula=ae988a4efb9ea8fe output=21d98ec02a9e7f2d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-15-30_c22.xml
+parsed=yes roots=561 bytes=10904 formula=0cf47db7cc7e4973 output=d98b9801e5b7f386 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-20-25_c22.xml
+parsed=yes roots=406 bytes=8504 formula=628017afb4329fcb output=c84ccf93526a5408 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/ClockTriplet-20-35_c22.xml
+parsed=yes roots=741 bytes=14664 formula=365e2ce5872bf95f output=4710ddd8b50e8c76 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-08-04_c22.xml
+parsed=yes roots=147 bytes=4624 formula=da9acf8b2e9fe5e2 output=76d81f102b9280ae error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-10-05_c22.xml
+parsed=yes roots=223 bytes=7128 formula=3c7e47d157dc4f26 output=9febf8c6fb8e7fde error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-12-06_c22.xml
+parsed=yes roots=315 bytes=10176 formula=894f84633fc7795a output=ccaf60de16158e32 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-14-07_c22.xml
+parsed=yes roots=423 bytes=13768 formula=73364687d91701de output=0d962a0c173b3a52 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-16-08_c22.xml
+parsed=yes roots=547 bytes=17904 formula=1282e6cb6bcda2f2 output=6c7b7c031ccf730e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-19-09_c22.xml
+parsed=yes roots=763 bytes=25280 formula=c79c200fe576bf0f output=da3668c3b8e5bdd7 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-22-10_c22.xml
+parsed=yes roots=1015 bytes=33576 formula=2516da5479120db0 output=837ea58f7a971a92 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-25-11_c22.xml
+parsed=yes roots=1303 bytes=43448 formula=219516cb4bf88a6d output=ef59215741f5f4b9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-28-12_c22.xml
+parsed=yes roots=1627 bytes=54144 formula=5d85acca5c698828 output=0fab51990226b88a error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/CoinsGrid-31-14_c22.xml
+parsed=yes roots=1987 bytes=66512 formula=590f6c828298e9f1 output=255c91174bd42a13 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/LinearArrangement-MinLA01_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/LinearArrangement-MinLA02_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/LinearArrangement-MinLA07_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/LowAutocorrelation-015_c18.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s1ring01_mc22.xml
+parsed=yes roots=151 bytes=5344 formula=256d715934492dc2 output=456d9a4ba68aa4d6 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s1ring02_mc22.xml
+parsed=yes roots=151 bytes=5344 formula=f8a155df4d7bd2aa output=456d9a4ba68aa4d6 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s2ring01_mc22.xml
+parsed=yes roots=354 bytes=13272 formula=87e56bb0378ea91c output=6cb8622c5f1aa886 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s2ring02_mc22.xml
+parsed=yes roots=354 bytes=13272 formula=18fe85120a123f3c output=6cb8622c5f1aa886 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring01_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=d1b14b2660099d16 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring02_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=7741d3672ea3ed0c output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring04_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=0e7422805886d77c output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring08_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=594e00f2cf49aca5 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring10_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=1e50d5f968750775 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCOP/Sonet-s3ring15_mc22.xml
+parsed=yes roots=600 bytes=23160 formula=cef446a9020249f3 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/CostasArray-15_mc22.xml
+parsed=yes roots=1021 bytes=22872 formula=29c3690b6ce0dd9f output=dd010678855f2db1 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/CostasArray-16_mc22.xml
+parsed=yes roots=1204 bytes=26752 formula=f4bb286483176dfe output=dc1beb75f62c50ce error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/CostasArray-17_mc22.xml
+parsed=yes roots=1407 bytes=31016 formula=1d1df93c95b07242 output=f19a3a03b11a10b8 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/CostasArray-18_mc22.xml
+parsed=yes roots=1631 bytes=35680 formula=3445b8df70b1b6fe output=73d3c264e934231b error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Eternity-06-06_mc22.xml
+parsed=yes roots=27042 bytes=1260864 formula=38dd31c545fe94e7 output=ebfdaa49e607c8dc error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Eternity-07-07_mc22.xml
+parsed=yes roots=49854 bytes=2332624 formula=75541e3ae30d0a5b output=615d47c0796e61db error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Eternity-08-06_mc22.xml
+parsed=yes roots=47854 bytes=2238576 formula=38e8d983402ae21e output=e2de32ee06e2e5f5 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Eternity-08-07_mc22.xml
+parsed=yes roots=65007 bytes=3045240 formula=8642896623fe538b output=de39d0962fbdb4d8 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Haystacks-ext-04_c18.xml
+parsed=yes roots=195 bytes=8032 formula=2bd7ad5273a720a0 output=57cd9142cba4f79c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Haystacks-ext-05_c18.xml
+parsed=yes roots=409 bytes=18344 formula=f374d835923eecdf output=2f7e9fdaea154131 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Haystacks-ext-06_c18.xml
+parsed=yes roots=773 bytes=35920 formula=9608933e84b9cb8d output=32e5a015f4d07968 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Haystacks-ext-07_c18.xml
+parsed=yes roots=1350 bytes=65248 formula=2ada3ad7988d6adf output=5c4f5d4ce85185f3 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-04-0003_c18.xml
+parsed=yes roots=840 bytes=13792 formula=2ea4d135b9602bda output=4f0206fc785f2043 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-04-0017_c18.xml
+parsed=yes roots=840 bytes=13792 formula=f4598f2196e66396 output=4f0206fc785f2043 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-05-0006_c18.xml
+parsed=yes roots=2106 bytes=34152 formula=aee7930c9092e7f4 output=d8f1d97d29a3156d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-05-m003_c18.xml
+parsed=yes roots=2106 bytes=34152 formula=843c31cbf609c208 output=d8f1d97d29a3156d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-06-0010_c18.xml
+parsed=yes roots=4497 bytes=72496 formula=d8d88479691e965c output=cb937029e7c95257 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-06-m001_c18.xml
+parsed=yes roots=4497 bytes=72496 formula=3556c5df9163850c output=cb937029e7c95257 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-07-0002_c18.xml
+parsed=yes roots=8553 bytes=137512 formula=a633683860023c09 output=7d028b65a0b025fd error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-07-m011_c18.xml
+parsed=yes roots=8553 bytes=137512 formula=d603a69b92497315 output=7d028b65a0b025fd error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-08-0006_c18.xml
+parsed=yes roots=14922 bytes=239520 formula=083ad8e3736c565c output=e79b7589212f2737 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/MagicHexagon-08-m009_c18.xml
+parsed=yes roots=14922 bytes=239520 formula=5749f1949afff2f2 output=e79b7589212f2737 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/NumberPartitioning-20_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/NumberPartitioning-50_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/NumberPartitioning-80_mc22.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Ortholatin-05_mc22.xml
+parsed=yes roots=2725 bytes=102800 formula=5cbf3baad99420dc output=1d8ab74fb6dda3ca error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Ortholatin-06_mc22.xml
+parsed=yes roots=5382 bytes=209376 formula=e821c500c96db2db output=ff0dd211377c68c8 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Ortholatin-07_mc22.xml
+parsed=yes roots=9653 bytes=383376 formula=e8f1aa1c76f75c40 output=5d92099d33bfe008 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Ortholatin-08_mc22.xml
+parsed=yes roots=16096 bytes=648704 formula=476e3874c601cea3 output=73a34b1dc286ed68 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP22/MiniCSP/Ortholatin-09_mc22.xml
+parsed=yes roots=25353 bytes=1032912 formula=281080024dc9bdc0 output=07f580190c9decd8 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Auction-sum-example_c18_c23.xml
+parsed=yes roots=17 bytes=496 formula=7d1150cc390d4449 output=482437a50ed25a75 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Break-02-00_c23.xml
+parsed=yes roots=47 bytes=2032 formula=9812b2219d6cfb0d output=c7788100df3ce4c1 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/GeneralizedMKP-0-OR05x100-25-1_mini_c23.xml
+parsed=yes roots=230 bytes=26520 formula=190610de8a5960e1 output=87036ab6759a1993 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/GeneralizedMKP-0-OR05x100-50-1_mini_c23.xml
+parsed=yes roots=230 bytes=26520 formula=12598c5db17bfdb1 output=87036ab6759a1993 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/GeneralizedMKP-0-OR05x100-75-1_mini_c23.xml
+parsed=yes roots=230 bytes=26520 formula=00ff74bd6e63f217 output=87036ab6759a1993 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-esc16a_c23.xml
+parsed=yes roots=28413 bytes=1328408 formula=174f84544e181b9f output=ded89032b71c4d44 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-had12_c23.xml
+parsed=yes roots=26871 bytes=1265832 formula=24df87478020c1a5 output=b5cabec09d42a340 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-had14_c23.xml
+parsed=yes roots=50683 bytes=2400296 formula=6a6e77ddac929af4 output=c648a52a30c5d347 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-had16_c23.xml
+parsed=yes roots=87699 bytes=4167248 formula=fe37cebfe9ce0ca7 output=ded89032b71c4d44 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-nug14_c23.xml
+parsed=yes roots=50487 bytes=2401864 formula=72e2fdff09bbeaf6 output=c648a52a30c5d347 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/QuadraticAssignment-nug15_c23.xml
+parsed=yes roots=67068 bytes=3194632 formula=df53520f8083032e output=afca6b9075f069e0 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/SREFLP-mini-Cl07_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s2ring02_mini_c23.xml
+parsed=yes roots=354 bytes=13272 formula=18fe85120a123f3c output=6cb8622c5f1aa886 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring01_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=d1b14b2660099d16 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring02_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=7741d3672ea3ed0c output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring03_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=cfd2dd585d630194 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring04_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=0e7422805886d77c output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring05_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=e45ba784f7c586c1 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring06_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=108a9c2d70841baf output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring07_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=45cd7d826989d39e output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring08_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=594e00f2cf49aca5 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring09_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=e51aa089e1e37793 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring10_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=1e50d5f968750775 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring11_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=3b87ea2559a74e31 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring12_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=fc48680988ccbd9c output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring13_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=c73d808204616f91 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring14_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=e9d2dd051f0f079f output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/Sonet-s3ring15_mini_c23.xml
+parsed=yes roots=600 bytes=23160 formula=cef446a9020249f3 output=767066e7e1c34bc9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/StillLife-table-07_c23.xml
+parsed=yes roots=1248 bytes=47864 formula=f3696e3230910558 output=593a9780ccf2b8ff error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/TravelingSalesman-015-30-00_c23.xml
+parsed=yes roots=9678 bytes=457792 formula=5d7603a2861c2267 output=9126da6cc3bbc5df error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCOP23/TravelingSalesman-015-30-01_c23.xml
+parsed=yes roots=9678 bytes=457792 formula=c328c793b281406d output=9126da6cc3bbc5df error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-02_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-03_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-04_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-05_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-06_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-07_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AnotherMagicSquare-08_mini_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=e21fcba816430272
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-03_mini_c23.xml
+parsed=yes roots=262 bytes=6344 formula=44438bafd7354996 output=91dd1e97a6091847 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-04_mini_c23.xml
+parsed=yes roots=446 bytes=10416 formula=34334163f3ff29e3 output=aedd4fc2731f3b1b error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-05_mini_c23.xml
+parsed=yes roots=744 bytes=16648 formula=4893df90a20d0057 output=3dd4b0a235e6ad83 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-06_mini_c23.xml
+parsed=yes roots=1210 bytes=25728 formula=b561c6581dfdb89c output=3550e09596800bb3 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-07_mini_c23.xml
+parsed=yes roots=1910 bytes=38920 formula=bd42783a0b7a8587 output=fdc571589120c691 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-08_mini_c23.xml
+parsed=yes roots=2922 bytes=57232 formula=806ac87b627e6a88 output=2c3bd6dcf4a2e9c3 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-09_mini_c23.xml
+parsed=yes roots=4336 bytes=82376 formula=3594fac2011f5975 output=816399040a0a6df7 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-10_mini_c23.xml
+parsed=yes roots=6254 bytes=115680 formula=25bed3c7fc184de7 output=44298798b7022155 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-11_mini_c23.xml
+parsed=yes roots=8790 bytes=159304 formula=010dc22cad124a7f output=488bc3a9de86aaad error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/AntimagicSquare-12_mini_c23.xml
+parsed=yes roots=12070 bytes=214896 formula=e0d2870f4ab16717 output=96d47fe287af50ed error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/CalvinPuzzle-table-05_c23.xml
+parsed=yes roots=4124 bytes=183120 formula=48561a1a196d3ff7 output=dae2beddd98284a9 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/CoveringArray-3-04-2-08_mini_c23.xml
+parsed=yes roots=1160 bytes=42560 formula=f9c771e0a90b4f5b output=b95479669d17370e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/CoveringArray-3-05-2-10_mini_c23.xml
+parsed=yes roots=5010 bytes=206640 formula=72b1e96f696b75be output=e63bdb8bee876a86 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K03-P08_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K04-P04_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K04-P06_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K04-P08_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K05-P02_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K05-P03_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K05-P04_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K06-P02_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K06-P03_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/GracefulGraph-K06-P04_c23.xml
+parsed=no roots=0 bytes=0 formula=cbf29ce484222325 output=cbf29ce484222325 error=861acf5e2c650180
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-2-13_c23.xml
+parsed=yes roots=416 bytes=6656 formula=452c88c53fd9b02e output=29f1ae05ece746b3 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-2-14_c23.xml
+parsed=yes roots=476 bytes=7616 formula=e36adbc5f814f354 output=ecd9b6507e06a57e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-2-17_c23.xml
+parsed=yes roots=680 bytes=10880 formula=04c56ceb223d8ac8 output=1df6bd0ad0cf53df error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-2-90_c23.xml
+parsed=yes roots=16740 bytes=267840 formula=23829bd66f5b3368 output=5cd2d0bb742fd9be error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-3-19_c23.xml
+parsed=yes roots=1805 bytes=29032 formula=3a8344fb993067bb output=d85fcdcb1b4a7864 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-3-20_c23.xml
+parsed=yes roots=1990 bytes=32000 formula=5870ef5188d68c95 output=2bf6e49f69ee7248 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-3-21_c23.xml
+parsed=yes roots=2184 bytes=35112 formula=b68600b6d94333d8 output=922355197142516c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-3-90_c23.xml
+parsed=yes roots=37305 bytes=597600 formula=9acc9ae88ed8fcd3 output=0b23c69c5f2279e1 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-4-16_c23.xml
+parsed=yes roots=2256 bytes=36352 formula=2303ccd37c4620c1 output=24c5443a27d3d61e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-4-18_c23.xml
+parsed=yes roots=2826 bytes=45504 formula=48dd0bc6a2c3d1d2 output=f49eee7b306ccd6e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Langford-4-35_c23.xml
+parsed=yes roots=10255 bytes=164640 formula=f7ee46f6a09e06fd output=d2706a6f61798116 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-06_c23.xml
+parsed=yes roots=752 bytes=12192 formula=f5a157dd1281a703 output=b1ddc52ef3d4bf0a error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-09_c23.xml
+parsed=yes roots=3503 bytes=56360 formula=5e425fff058a9a11 output=d8f1d97d29a3156d error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-10_c23.xml
+parsed=yes roots=5272 bytes=84608 formula=e8d88e346436c141 output=9febf8c6fb8e7fde error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-11_c23.xml
+parsed=yes roots=7647 bytes=122728 formula=128963daf17f4afe output=cb937029e7c95257 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-12_c23.xml
+parsed=yes roots=10754 bytes=172368 formula=f3e436c013d5a0d1 output=ccaf60de16158e32 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-14_c23.xml
+parsed=yes roots=19728 bytes=316000 formula=9f338183edad7ae1 output=0d962a0c173b3a52 error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/MagicSquare-sum-16_c23.xml
+parsed=yes roots=33442 bytes=535472 formula=ed3995cacf73bb2b output=6c7b7c031ccf730e error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-10-40-2-7_c23.xml
+parsed=yes roots=340 bytes=9864 formula=be8e136632a9065f output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-10-40-3-5_c23.xml
+parsed=yes roots=340 bytes=9632 formula=4ea988d09791b8cb output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-10-40-3-7_c23.xml
+parsed=yes roots=340 bytes=10864 formula=09c1ecfe133e5a79 output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-15-40-2-7_c23.xml
+parsed=yes roots=340 bytes=9864 formula=d96acc0b3905446d output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-15-40-3-5_c23.xml
+parsed=yes roots=340 bytes=9632 formula=86ad9a92c04542bd output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-15-40-3-7_c23.xml
+parsed=yes roots=340 bytes=10864 formula=ba6cecf5fa0effac output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-20-40-2-7_c23.xml
+parsed=yes roots=340 bytes=9864 formula=f8b37cc429d01fe6 output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-20-40-3-5_c23.xml
+parsed=yes roots=340 bytes=9632 formula=7bbf902fe24df00c output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-20-40-3-7_c23.xml
+parsed=yes roots=340 bytes=10864 formula=b70e92e2e4954670 output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-25-40-2-7_c23.xml
+parsed=yes roots=340 bytes=9864 formula=a5c0099b84e9d3d7 output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-25-40-3-5_c23.xml
+parsed=yes roots=340 bytes=9632 formula=b41ba86da7c9a570 output=546fa195f31bba5c error=cbf29ce484222325
+=== turbo/benchmarks/xcsp3-challenge/XCSP23/MiniCSP23/Primes-25-40-3-7_c23.xml
+parsed=yes roots=340 bytes=10864 formula=df6b141533ec8665 output=546fa195f31bba5c error=cbf29ce484222325

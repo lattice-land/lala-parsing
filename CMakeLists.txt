@@ -21,6 +21,7 @@ else()
 endif()
 option(LALA_PARSING_BUILD_EXAMPLES "LALA_PARSING_BUILD_EXAMPLES" OFF)
 option(LALA_PARSING_BUILD_DOC "LALA_PARSING_BUILD_DOC" OFF)
+option(LALA_PARSING_BUILD_TESTS "LALA_PARSING_BUILD_TESTS" OFF)
 option(LOCAL_DEPS "LOCAL_DEPS" OFF)
 option(WITH_XCSP3PARSER "Add support for parsing XCSP3 .xml files" ON)
 
@@ -96,6 +97,36 @@ endif()
 
 add_executable(example_flatzinc example/flatzinc/flatzinc.cpp)
 target_link_libraries(example_flatzinc PRIVATE lala_parsing)
+
+endif()
+
+# Tests
+
+if(LALA_PARSING_BUILD_TESTS)
+
+FetchContent_Declare(
+  googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG v1.15.2
+  GIT_SHALLOW 1
+)
+# For Windows: Prevent overriding the parent project's compiler/linker settings
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+include(GoogleTest)
+
+# CPU tests (ending with "_test.cpp").
+file(GLOB cpu_test_files tests/src/*_test.cpp)
+foreach(file ${cpu_test_files})
+  cmake_path(GET file STEM test_name)
+  add_executable(${test_name} ${file})
+  target_include_directories(${test_name} PRIVATE tests/include)
+  target_compile_definitions(${test_name} PRIVATE LALA_PARSING_GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/golden")
+  target_link_libraries(${test_name} lala_parsing gtest_main)
+  gtest_discover_tests(${test_name})
+endforeach()
 
 endif()
 

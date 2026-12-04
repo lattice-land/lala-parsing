@@ -1,0 +1,3292 @@
+=== allEqual / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== allEqual / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== allEqual / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== alldiff / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≠ y) ∧ 
+% (x ≠ z) ∧ 
+% (y ≠ z) ∧ 
+% (a[0] ≠ a[1]) ∧ 
+% (a[0] ≠ a[2]) ∧ 
+% (a[0] ≠ a[3]) ∧ 
+% (a[1] ≠ a[2]) ∧ 
+% (a[1] ≠ a[3]) ∧ 
+% (a[2] ≠ a[3]) ∧ 
+% (x ≠ a[0]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== alldiff / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≠ y) ∧ 
+% (x ≠ z) ∧ 
+% (y ≠ z) ∧ 
+% (a[0] ≠ a[1]) ∧ 
+% (a[0] ≠ a[2]) ∧ 
+% (a[0] ≠ a[3]) ∧ 
+% (a[1] ≠ a[2]) ∧ 
+% (a[1] ≠ a[3]) ∧ 
+% (a[2] ≠ a[3]) ∧ 
+% (x ≠ a[0]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== alldiff / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≠ y) ∧ 
+% (x ≠ z) ∧ 
+% (y ≠ z) ∧ 
+% (a[0] ≠ a[1]) ∧ 
+% (a[0] ≠ a[2]) ∧ 
+% (a[0] ≠ a[3]) ∧ 
+% (a[1] ≠ a[2]) ∧ 
+% (a[1] ≠ a[3]) ∧ 
+% (a[2] ≠ a[3]) ∧ 
+% (x ≠ a[0]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== alldiff_except / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== alldiff_except / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== alldiff_except / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== annotations / disjunctive
+parsed: no
+error: annotations unsupported
+formula:
+
+output: 
+=== annotations / elements
+parsed: no
+error: annotations unsupported
+formula:
+
+output: 
+=== annotations / table_predicate
+parsed: no
+error: annotations unsupported
+formula:
+
+output: 
+=== cardinality / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== cardinality / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== cardinality / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== channel / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== channel / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== channel / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== circuit / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== circuit / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== circuit / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== count / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== count / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== count / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== cumulative / disjunctive
+parsed: yes
+error: 
+formula:
+% (var s0:Z ∧ 
+% var s1:Z ∧ 
+% var s2:Z ∧ 
+% var cap:Z ∧ 
+% var aux_0:B ∧ 
+% var aux_1:B ∧ 
+% var aux_2:B ∧ 
+% var aux_3:B ∧ 
+% var aux_4:B ∧ 
+% var aux_5:B ∧ 
+% var aux_6:B ∧ 
+% var aux_7:B ∧ 
+% (s0 ≤ 3) ∧ 
+% (s0 ≥ 0) ∧ 
+% (s1 ≤ 3) ∧ 
+% (s1 ≥ 0) ∧ 
+% (s2 ≤ 3) ∧ 
+% (s2 ≥ 0) ∧ 
+% (cap ≤ 5) ∧ 
+% (cap ≥ 0) ∧ 
+% (aux_0 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (2 * bool2int(aux_0))) ≤ cap) ∧ 
+% (aux_1 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_1))) ≤ cap) ∧ 
+% (aux_2 ⇔ ((s1 ≤ s0) ∧ (s0 < (s1 + 2)))) ∧ 
+% (aux_3 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (1 * bool2int(aux_2)) + (2 * bool2int(aux_3))) < 4) ∧ 
+% (aux_4 ⇔ ((s0 ≤ s1) ∧ (s1 < (s0 + 2)))) ∧ 
+% (aux_5 ⇔ ((s2 ≤ s1) ∧ (s1 < (s2 + 1)))) ∧ 
+% ((1 + (2 * bool2int(aux_4)) + (2 * bool2int(aux_5))) < 4) ∧ 
+% (aux_6 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% (aux_7 ⇔ ((s1 ≤ s2) ∧ (s2 < (s1 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_6)) + (1 * bool2int(aux_7))) < 4))
+output: s0;s1;s2;cap;|v <instantiation> <list>s0 s1 s2 cap</list> <values><s0> <s1> <s2> <cap></values> </instantiation>
+=== cumulative / elements
+parsed: yes
+error: 
+formula:
+% (var s0:Z ∧ 
+% var s1:Z ∧ 
+% var s2:Z ∧ 
+% var cap:Z ∧ 
+% var aux_0:B ∧ 
+% var aux_1:B ∧ 
+% var aux_2:B ∧ 
+% var aux_3:B ∧ 
+% var aux_4:B ∧ 
+% var aux_5:B ∧ 
+% var aux_6:B ∧ 
+% var aux_7:B ∧ 
+% (s0 ≤ 3) ∧ 
+% (s0 ≥ 0) ∧ 
+% (s1 ≤ 3) ∧ 
+% (s1 ≥ 0) ∧ 
+% (s2 ≤ 3) ∧ 
+% (s2 ≥ 0) ∧ 
+% (cap ≤ 5) ∧ 
+% (cap ≥ 0) ∧ 
+% (aux_0 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (2 * bool2int(aux_0))) ≤ cap) ∧ 
+% (aux_1 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_1))) ≤ cap) ∧ 
+% (aux_2 ⇔ ((s1 ≤ s0) ∧ (s0 < (s1 + 2)))) ∧ 
+% (aux_3 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (1 * bool2int(aux_2)) + (2 * bool2int(aux_3))) < 4) ∧ 
+% (aux_4 ⇔ ((s0 ≤ s1) ∧ (s1 < (s0 + 2)))) ∧ 
+% (aux_5 ⇔ ((s2 ≤ s1) ∧ (s1 < (s2 + 1)))) ∧ 
+% ((1 + (2 * bool2int(aux_4)) + (2 * bool2int(aux_5))) < 4) ∧ 
+% (aux_6 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% (aux_7 ⇔ ((s1 ≤ s2) ∧ (s2 < (s1 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_6)) + (1 * bool2int(aux_7))) < 4))
+output: s0;s1;s2;cap;|v <instantiation> <list>s0 s1 s2 cap</list> <values><s0> <s1> <s2> <cap></values> </instantiation>
+=== cumulative / table_predicate
+parsed: yes
+error: 
+formula:
+% (var s0:Z ∧ 
+% var s1:Z ∧ 
+% var s2:Z ∧ 
+% var cap:Z ∧ 
+% var aux_0:B ∧ 
+% var aux_1:B ∧ 
+% var aux_2:B ∧ 
+% var aux_3:B ∧ 
+% var aux_4:B ∧ 
+% var aux_5:B ∧ 
+% var aux_6:B ∧ 
+% var aux_7:B ∧ 
+% (s0 ≤ 3) ∧ 
+% (s0 ≥ 0) ∧ 
+% (s1 ≤ 3) ∧ 
+% (s1 ≥ 0) ∧ 
+% (s2 ≤ 3) ∧ 
+% (s2 ≥ 0) ∧ 
+% (cap ≤ 5) ∧ 
+% (cap ≥ 0) ∧ 
+% (aux_0 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (2 * bool2int(aux_0))) ≤ cap) ∧ 
+% (aux_1 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_1))) ≤ cap) ∧ 
+% (aux_2 ⇔ ((s1 ≤ s0) ∧ (s0 < (s1 + 2)))) ∧ 
+% (aux_3 ⇔ ((s2 ≤ s0) ∧ (s0 < (s2 + 1)))) ∧ 
+% ((2 + (1 * bool2int(aux_2)) + (2 * bool2int(aux_3))) < 4) ∧ 
+% (aux_4 ⇔ ((s0 ≤ s1) ∧ (s1 < (s0 + 2)))) ∧ 
+% (aux_5 ⇔ ((s2 ≤ s1) ∧ (s1 < (s2 + 1)))) ∧ 
+% ((1 + (2 * bool2int(aux_4)) + (2 * bool2int(aux_5))) < 4) ∧ 
+% (aux_6 ⇔ ((s0 ≤ s2) ∧ (s2 < (s0 + 2)))) ∧ 
+% (aux_7 ⇔ ((s1 ≤ s2) ∧ (s2 < (s1 + 2)))) ∧ 
+% ((2 + (2 * bool2int(aux_6)) + (1 * bool2int(aux_7))) < 4))
+output: s0;s1;s2;cap;|v <instantiation> <list>s0 s1 s2 cap</list> <values><s0> <s1> <s2> <cap></values> </instantiation>
+=== cumulative_ge / disjunctive
+parsed: no
+error: constraint unsupported (cumulative with a condition other than le or lt)
+formula:
+
+output: 
+=== cumulative_ge / elements
+parsed: no
+error: constraint unsupported (cumulative with a condition other than le or lt)
+formula:
+
+output: 
+=== cumulative_ge / table_predicate
+parsed: no
+error: constraint unsupported (cumulative with a condition other than le or lt)
+formula:
+
+output: 
+=== dist / disjunctive
+parsed: no
+error: unsupported DIST
+formula:
+
+output: 
+=== dist / elements
+parsed: no
+error: unsupported DIST
+formula:
+
+output: 
+=== dist / table_predicate
+parsed: no
+error: unsupported DIST
+formula:
+
+output: 
+=== element_condition / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] > 6)) ∧ 
+% ((i = 2) ⇒ (x[1] > 6)) ∧ 
+% ((i = 3) ⇒ (x[2] > 6)) ∧ 
+% ((i = 4) ⇒ (x[3] > 6)) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% ((j = 0) ⇒ (x[0] ≠ v)) ∧ 
+% ((j = 1) ⇒ (x[1] ≠ v)) ∧ 
+% ((j = 2) ⇒ (x[2] ≠ v)) ∧ 
+% ((j = 3) ⇒ (x[3] ≠ v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_condition / elements
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] > 6)) ∧ 
+% ((i = 2) ⇒ (x[1] > 6)) ∧ 
+% ((i = 3) ⇒ (x[2] > 6)) ∧ 
+% ((i = 4) ⇒ (x[3] > 6)) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% ((j = 0) ⇒ (x[0] ≠ v)) ∧ 
+% ((j = 1) ⇒ (x[1] ≠ v)) ∧ 
+% ((j = 2) ⇒ (x[2] ≠ v)) ∧ 
+% ((j = 3) ⇒ (x[3] ≠ v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_condition / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] > 6)) ∧ 
+% ((i = 2) ⇒ (x[1] > 6)) ∧ 
+% ((i = 3) ⇒ (x[2] > 6)) ∧ 
+% ((i = 4) ⇒ (x[3] > 6)) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% ((j = 0) ⇒ (x[0] ≠ v)) ∧ 
+% ((j = 1) ⇒ (x[1] ≠ v)) ∧ 
+% ((j = 2) ⇒ (x[2] ≠ v)) ∧ 
+% ((j = 3) ⇒ (x[3] ≠ v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_condition_in / disjunctive
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_in / elements
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_in / table_predicate
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_in_set / disjunctive
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_condition_in_set / elements
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_condition_in_set / table_predicate
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_condition_notin / disjunctive
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_notin / elements
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_notin / table_predicate
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== element_condition_notin_set / disjunctive
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_condition_notin_set / elements
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_condition_notin_set / table_predicate
+parsed: no
+error: the operand type 3 is not supported.
+formula:
+
+output: 
+=== element_constants / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (4 = v)) ∧ 
+% ((i = 1) ⇒ (8 = v)) ∧ 
+% ((i = 2) ⇒ (1 = v)) ∧ 
+% ((i = 3) ⇒ (3 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 4) ∧ 
+% ((j = 1) ⇒ (4 = v)) ∧ 
+% ((4 = v) ⇒ (j ≥ 1)) ∧ 
+% ((j = 2) ⇒ (8 = v)) ∧ 
+% ((8 = v) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (1 = v)) ∧ 
+% ((1 = v) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (3 = v)) ∧ 
+% ((3 = v) ⇒ (j ≥ 4)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_constants / elements
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (4 = v)) ∧ 
+% ((i = 1) ⇒ (8 = v)) ∧ 
+% ((i = 2) ⇒ (1 = v)) ∧ 
+% ((i = 3) ⇒ (3 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 4) ∧ 
+% ((j = 1) ⇒ (4 = v)) ∧ 
+% ((4 = v) ⇒ (j ≥ 1)) ∧ 
+% ((j = 2) ⇒ (8 = v)) ∧ 
+% ((8 = v) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (1 = v)) ∧ 
+% ((1 = v) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (3 = v)) ∧ 
+% ((3 = v) ⇒ (j ≥ 4)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_constants / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (4 = v)) ∧ 
+% ((i = 1) ⇒ (8 = v)) ∧ 
+% ((i = 2) ⇒ (1 = v)) ∧ 
+% ((i = 3) ⇒ (3 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 4) ∧ 
+% ((j = 1) ⇒ (4 = v)) ∧ 
+% ((4 = v) ⇒ (j ≥ 1)) ∧ 
+% ((j = 2) ⇒ (8 = v)) ∧ 
+% ((8 = v) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (1 = v)) ∧ 
+% ((1 = v) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (3 = v)) ∧ 
+% ((3 = v) ⇒ (j ≥ 4)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_index / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] = 3)) ∧ 
+% ((i = 2) ⇒ (x[1] = 3)) ∧ 
+% ((i = 3) ⇒ (x[2] = 3)) ∧ 
+% ((i = 4) ⇒ (x[3] = 3)) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((x[0] = v) ⇒ (i ≤ 0)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((x[1] = v) ⇒ (i ≤ 1)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((x[2] = v) ⇒ (i ≤ 2)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% ((x[3] = v) ⇒ (i ≤ 3)) ∧ 
+% (j ≥ 2) ∧ 
+% (j ≤ 5) ∧ 
+% ((j = 2) ⇒ (x[0] = 5)) ∧ 
+% ((x[0] = 5) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (x[1] = 5)) ∧ 
+% ((x[1] = 5) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (x[2] = 5)) ∧ 
+% ((x[2] = 5) ⇒ (j ≥ 4)) ∧ 
+% ((j = 5) ⇒ (x[3] = 5)) ∧ 
+% ((x[3] = 5) ⇒ (j ≥ 5)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_index / elements
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] = 3)) ∧ 
+% ((i = 2) ⇒ (x[1] = 3)) ∧ 
+% ((i = 3) ⇒ (x[2] = 3)) ∧ 
+% ((i = 4) ⇒ (x[3] = 3)) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((x[0] = v) ⇒ (i ≤ 0)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((x[1] = v) ⇒ (i ≤ 1)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((x[2] = v) ⇒ (i ≤ 2)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% ((x[3] = v) ⇒ (i ≤ 3)) ∧ 
+% (j ≥ 2) ∧ 
+% (j ≤ 5) ∧ 
+% ((j = 2) ⇒ (x[0] = 5)) ∧ 
+% ((x[0] = 5) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (x[1] = 5)) ∧ 
+% ((x[1] = 5) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (x[2] = 5)) ∧ 
+% ((x[2] = 5) ⇒ (j ≥ 4)) ∧ 
+% ((j = 5) ⇒ (x[3] = 5)) ∧ 
+% ((x[3] = 5) ⇒ (j ≥ 5)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_index / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% (i ≥ 1) ∧ 
+% (i ≤ 4) ∧ 
+% ((i = 1) ⇒ (x[0] = 3)) ∧ 
+% ((i = 2) ⇒ (x[1] = 3)) ∧ 
+% ((i = 3) ⇒ (x[2] = 3)) ∧ 
+% ((i = 4) ⇒ (x[3] = 3)) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 3) ∧ 
+% ((i = 0) ⇒ (x[0] = v)) ∧ 
+% ((x[0] = v) ⇒ (i ≤ 0)) ∧ 
+% ((i = 1) ⇒ (x[1] = v)) ∧ 
+% ((x[1] = v) ⇒ (i ≤ 1)) ∧ 
+% ((i = 2) ⇒ (x[2] = v)) ∧ 
+% ((x[2] = v) ⇒ (i ≤ 2)) ∧ 
+% ((i = 3) ⇒ (x[3] = v)) ∧ 
+% ((x[3] = v) ⇒ (i ≤ 3)) ∧ 
+% (j ≥ 2) ∧ 
+% (j ≤ 5) ∧ 
+% ((j = 2) ⇒ (x[0] = 5)) ∧ 
+% ((x[0] = 5) ⇒ (j ≥ 2)) ∧ 
+% ((j = 3) ⇒ (x[1] = 5)) ∧ 
+% ((x[1] = 5) ⇒ (j ≥ 3)) ∧ 
+% ((j = 4) ⇒ (x[2] = 5)) ∧ 
+% ((x[2] = 5) ⇒ (j ≥ 4)) ∧ 
+% ((j = 5) ⇒ (x[3] = 5)) ∧ 
+% ((x[3] = 5) ⇒ (j ≥ 5)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_matrix / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 1) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 2) ∧ 
+% (((i = 0) ∧ (j = 0)) ⇒ (1 = v)) ∧ 
+% (((i = 0) ∧ (j = 1)) ⇒ (2 = v)) ∧ 
+% (((i = 0) ∧ (j = 2)) ⇒ (3 = v)) ∧ 
+% (((i = 1) ∧ (j = 0)) ⇒ (4 = v)) ∧ 
+% (((i = 1) ∧ (j = 1)) ⇒ (5 = v)) ∧ 
+% (((i = 1) ∧ (j = 2)) ⇒ (6 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 3) ∧ 
+% (i ≥ 2) ∧ 
+% (i ≤ 3) ∧ 
+% (((j = 1) ∧ (i = 2)) ⇒ (1 = v)) ∧ 
+% (((j = 1) ∧ (i = 3)) ⇒ (2 = v)) ∧ 
+% (((j = 2) ∧ (i = 2)) ⇒ (3 = v)) ∧ 
+% (((j = 2) ∧ (i = 3)) ⇒ (4 = v)) ∧ 
+% (((j = 3) ∧ (i = 2)) ⇒ (5 = v)) ∧ 
+% (((j = 3) ∧ (i = 3)) ⇒ (6 = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_matrix / elements
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 1) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 2) ∧ 
+% (((i = 0) ∧ (j = 0)) ⇒ (1 = v)) ∧ 
+% (((i = 0) ∧ (j = 1)) ⇒ (2 = v)) ∧ 
+% (((i = 0) ∧ (j = 2)) ⇒ (3 = v)) ∧ 
+% (((i = 1) ∧ (j = 0)) ⇒ (4 = v)) ∧ 
+% (((i = 1) ∧ (j = 1)) ⇒ (5 = v)) ∧ 
+% (((i = 1) ∧ (j = 2)) ⇒ (6 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 3) ∧ 
+% (i ≥ 2) ∧ 
+% (i ≤ 3) ∧ 
+% (((j = 1) ∧ (i = 2)) ⇒ (1 = v)) ∧ 
+% (((j = 1) ∧ (i = 3)) ⇒ (2 = v)) ∧ 
+% (((j = 2) ∧ (i = 2)) ⇒ (3 = v)) ∧ 
+% (((j = 2) ∧ (i = 3)) ⇒ (4 = v)) ∧ 
+% (((j = 3) ∧ (i = 2)) ⇒ (5 = v)) ∧ 
+% (((j = 3) ∧ (i = 3)) ⇒ (6 = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_matrix / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% (i ≥ 0) ∧ 
+% (i ≤ 1) ∧ 
+% (j ≥ 0) ∧ 
+% (j ≤ 2) ∧ 
+% (((i = 0) ∧ (j = 0)) ⇒ (1 = v)) ∧ 
+% (((i = 0) ∧ (j = 1)) ⇒ (2 = v)) ∧ 
+% (((i = 0) ∧ (j = 2)) ⇒ (3 = v)) ∧ 
+% (((i = 1) ∧ (j = 0)) ⇒ (4 = v)) ∧ 
+% (((i = 1) ∧ (j = 1)) ⇒ (5 = v)) ∧ 
+% (((i = 1) ∧ (j = 2)) ⇒ (6 = v)) ∧ 
+% (j ≥ 1) ∧ 
+% (j ≤ 3) ∧ 
+% (i ≥ 2) ∧ 
+% (i ≤ 3) ∧ 
+% (((j = 1) ∧ (i = 2)) ⇒ (1 = v)) ∧ 
+% (((j = 1) ∧ (i = 3)) ⇒ (2 = v)) ∧ 
+% (((j = 2) ∧ (i = 2)) ⇒ (3 = v)) ∧ 
+% (((j = 2) ∧ (i = 3)) ⇒ (4 = v)) ∧ 
+% (((j = 3) ∧ (i = 2)) ⇒ (5 = v)) ∧ 
+% (((j = 3) ∧ (i = 3)) ⇒ (6 = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_member / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% ((x[0] = 4) ∨ (x[1] = 4) ∨ (x[2] = 4) ∨ (x[3] = 4)) ∧ 
+% ((x[0] = v) ∨ (x[2] = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_member / elements
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% ((x[0] = 4) ∨ (x[1] = 4) ∨ (x[2] = 4) ∨ (x[3] = 4)) ∧ 
+% ((x[0] = v) ∨ (x[2] = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== element_member / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x[0]:Z ∧ 
+% var x[1]:Z ∧ 
+% var x[2]:Z ∧ 
+% var x[3]:Z ∧ 
+% var i:Z ∧ 
+% var j:Z ∧ 
+% var v:Z ∧ 
+% (x[0] ≤ 9) ∧ 
+% (x[0] ≥ 0) ∧ 
+% (x[1] ≤ 9) ∧ 
+% (x[1] ≥ 0) ∧ 
+% (x[2] ≤ 9) ∧ 
+% (x[2] ≥ 0) ∧ 
+% (x[3] ≤ 9) ∧ 
+% (x[3] ≥ 0) ∧ 
+% (i ≤ 6) ∧ 
+% (i ≥ 0) ∧ 
+% (j ≤ 3) ∧ 
+% (j ≥ 0) ∧ 
+% (v ≤ 9) ∧ 
+% (v ≥ 0) ∧ 
+% ((x[0] = 4) ∨ (x[1] = 4) ∨ (x[2] = 4) ∨ (x[3] = 4)) ∧ 
+% ((x[0] = v) ∨ (x[2] = v)))
+output: x[0];x[1];x[2];x[3];i;j;v;|v <instantiation> <list>x[0] x[1] x[2] x[3] i j v</list> <values><x[0]> <x[1]> <x[2]> <x[3]> <i> <j> <v></values> </instantiation>
+=== ext_conflict / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% ((x ≠ 0) ∨ (y ≠ 1) ∨ (z ≠ 2)) ∧ 
+% ((x ≠ 1) ∨ (y ≠ 0) ∨ (z ≠ -2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_conflict / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% ((x ≠ 0) ∨ (y ≠ 1) ∨ (z ≠ 2)) ∧ 
+% ((x ≠ 1) ∨ (y ≠ 0) ∨ (z ≠ -2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_conflict / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(2, 3, 0, 1, 2, 1, 0, -2, x, y, z))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_empty / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% false)
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_empty / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% false)
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_empty / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% false)
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (((x = 0) ∧ (y = 1)) ∨ ((x = 1) ∧ (y = 0)) ∨ (x = 2)) ∧ 
+% (((y = 0) ∧ (z = 1)) ∨ ((y = 1) ∧ (z = 0)) ∨ (y = 2)) ∧ 
+% (((a[0] = 0) ∧ (a[1] = 1)) ∨ ((a[0] = 1) ∧ (a[1] = 0)) ∨ (a[0] = 2)) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (a[2] ≠ 0) ∧ 
+% (a[2] ≠ 2))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% var aux_1:Z ∧ 
+% var aux_2:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 2) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 0)) ∧ 
+% ((aux_0 = 1) ⇒ (x = 1)) ∧ 
+% ((aux_0 = 2) ⇒ (x = 2)) ∧ 
+% ((aux_0 = 0) ⇒ (y = 1)) ∧ 
+% ((aux_0 = 1) ⇒ (y = 0)) ∧ 
+% (aux_1 ≤ 2) ∧ 
+% (aux_1 ≥ 0) ∧ 
+% ((aux_1 = 0) ⇒ (y = 0)) ∧ 
+% ((aux_1 = 1) ⇒ (y = 1)) ∧ 
+% ((aux_1 = 2) ⇒ (y = 2)) ∧ 
+% ((aux_1 = 0) ⇒ (z = 1)) ∧ 
+% ((aux_1 = 1) ⇒ (z = 0)) ∧ 
+% (aux_2 ≤ 2) ∧ 
+% (aux_2 ≥ 0) ∧ 
+% ((aux_2 = 0) ⇒ (a[0] = 0)) ∧ 
+% ((aux_2 = 1) ⇒ (a[0] = 1)) ∧ 
+% ((aux_2 = 2) ⇒ (a[0] = 2)) ∧ 
+% ((aux_2 = 0) ⇒ (a[1] = 1)) ∧ 
+% ((aux_2 = 1) ⇒ (a[1] = 0)) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (a[2] ≠ 0) ∧ 
+% (a[2] ≠ 2))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(3, 2, 0, 1, 1, 0, 2, *, x, y) ∧ 
+% tables(3, 2, 0, 1, 1, 0, 2, *, y, z) ∧ 
+% tables(3, 2, 0, 1, 1, 0, 2, *, a[0], a[1]) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (a[2] ≠ 0) ∧ 
+% (a[2] ≠ 2))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group_as / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (((x = 0) ∧ (y = 1)) ∨ ((x = 1) ∧ (y = 0)) ∨ (x = 2)) ∧ 
+% (((y = 0) ∧ (x = 1)) ∨ ((y = 1) ∧ (x = 0)) ∨ (y = 2)) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (y ≠ 0) ∧ 
+% (y ≠ 2) ∧ 
+% ((a[0] ≠ 0) ∨ (a[1] ≠ 1)) ∧ 
+% ((a[0] ≠ 2) ∨ (a[1] ≠ 2)) ∧ 
+% ((a[1] ≠ 0) ∨ (a[2] ≠ 1)) ∧ 
+% ((a[1] ≠ 2) ∨ (a[2] ≠ 2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group_as / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% var aux_1:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 2) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 0)) ∧ 
+% ((aux_0 = 1) ⇒ (x = 1)) ∧ 
+% ((aux_0 = 2) ⇒ (x = 2)) ∧ 
+% ((aux_0 = 0) ⇒ (y = 1)) ∧ 
+% ((aux_0 = 1) ⇒ (y = 0)) ∧ 
+% (aux_1 ≤ 2) ∧ 
+% (aux_1 ≥ 0) ∧ 
+% ((aux_1 = 0) ⇒ (y = 0)) ∧ 
+% ((aux_1 = 1) ⇒ (y = 1)) ∧ 
+% ((aux_1 = 2) ⇒ (y = 2)) ∧ 
+% ((aux_1 = 0) ⇒ (x = 1)) ∧ 
+% ((aux_1 = 1) ⇒ (x = 0)) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (y ≠ 0) ∧ 
+% (y ≠ 2) ∧ 
+% ((a[0] ≠ 0) ∨ (a[1] ≠ 1)) ∧ 
+% ((a[0] ≠ 2) ∨ (a[1] ≠ 2)) ∧ 
+% ((a[1] ≠ 0) ∨ (a[2] ≠ 1)) ∧ 
+% ((a[1] ≠ 2) ∨ (a[2] ≠ 2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_group_as / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(3, 2, 0, 1, 1, 0, 2, *, x, y) ∧ 
+% tables(3, 2, 0, 1, 1, 0, 2, *, y, x) ∧ 
+% (x ≠ 0) ∧ 
+% (x ≠ 2) ∧ 
+% (y ≠ 0) ∧ 
+% (y ≠ 2) ∧ 
+% tables(2, 2, 0, 1, 2, 2, a[0], a[1]) ∧ 
+% tables(2, 2, 0, 1, 2, 2, a[1], a[2]))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_short / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (((x = 0) ∧ (z = 2)) ∨ (z = 1) ∨ ((x = 3) ∧ (y = 3))) ∧ 
+% (a[0] ≠ 0) ∧ 
+% (a[1] ≠ 2))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_short / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 2) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 0)) ∧ 
+% ((aux_0 = 2) ⇒ (x = 3)) ∧ 
+% ((aux_0 = 2) ⇒ (y = 3)) ∧ 
+% ((aux_0 = 0) ⇒ (z = 2)) ∧ 
+% ((aux_0 = 1) ⇒ (z = 1)) ∧ 
+% (a[0] ≠ 0) ∧ 
+% (a[1] ≠ 2))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_short / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(3, 3, 0, *, 2, *, *, 1, 3, 3, *, x, y, z) ∧ 
+% tables(2, 2, 0, *, *, 2, a[0], a[1]))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_single / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (x = 1) ∧ 
+% (y = 2) ∧ 
+% ((x ≠ 1) ∨ (z ≠ 2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_single / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 0) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 1)) ∧ 
+% ((aux_0 = 0) ⇒ (y = 2)) ∧ 
+% ((x ≠ 1) ∨ (z ≠ 2)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_single / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(1, 2, 1, 2, x, y) ∧ 
+% tables(1, 2, 1, 2, x, z) ∧ 
+% tables(1, 2, *, *, x, y))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_support / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (((x = 0) ∧ (y = 1) ∧ (z = 2)) ∨ ((x = 1) ∧ (y = 0) ∧ (z = -2)) ∨ ((x = 3) ∧ (y = 3) ∧ (z = 3))))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_support / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 2) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 0)) ∧ 
+% ((aux_0 = 1) ⇒ (x = 1)) ∧ 
+% ((aux_0 = 2) ⇒ (x = 3)) ∧ 
+% ((aux_0 = 0) ⇒ (y = 1)) ∧ 
+% ((aux_0 = 1) ⇒ (y = 0)) ∧ 
+% ((aux_0 = 2) ⇒ (y = 3)) ∧ 
+% ((aux_0 = 0) ⇒ (z = 2)) ∧ 
+% ((aux_0 = 1) ⇒ (z = -2)) ∧ 
+% ((aux_0 = 2) ⇒ (z = 3)))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_support / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(3, 3, 0, 1, 2, 1, 0, -2, 3, 3, 3, x, y, z))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_unary / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% ((x = 0) ∨ (x = 2) ∨ (x = 3)) ∧ 
+% (y ≠ 1) ∧ 
+% (y ≠ 2) ∧ 
+% (z = 1) ∧ 
+% (a[0] ≠ 1))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_unary / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% ((x = 0) ∨ (x = 2) ∨ (x = 3)) ∧ 
+% (y ≠ 1) ∧ 
+% (y ≠ 2) ∧ 
+% (z = 1) ∧ 
+% (a[0] ≠ 1))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== ext_unary / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% ((x = 0) ∨ (x = 2) ∨ (x = 3)) ∧ 
+% (y ≠ 1) ∧ 
+% (y ≠ 2) ∧ 
+% (z = 1) ∧ 
+% (a[0] ≠ 1))
+output: x;y;z;a[0];a[1];a[2];|v <instantiation> <list>x y z a[0] a[1] a[2]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== instantiation / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== instantiation / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== instantiation / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== intension_arith / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((y * 2) + x) = z) ∧ 
+% (x ≤ (abs(z) + y)) ∧ 
+% (-(x) ≠ (y ^ 2)) ∧ 
+% ((a[0] + a[1] + a[2] + y + z) = (x ^ 2)) ∧ 
+% ((x tdiv 3) = (y tmod 4)) ∧ 
+% (min(x, y, z) < max((a[1] * a[2] * 3), a[0])) ∧ 
+% (x ≥ -999999994) ∧ 
+% (x ≥ -700000000))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_arith / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((y * 2) + x) = z) ∧ 
+% (x ≤ (abs(z) + y)) ∧ 
+% (-(x) ≠ (y ^ 2)) ∧ 
+% ((a[0] + a[1] + a[2] + y + z) = (x ^ 2)) ∧ 
+% ((x tdiv 3) = (y tmod 4)) ∧ 
+% (min(x, y, z) < max((a[1] * a[2] * 3), a[0])) ∧ 
+% (x ≥ -999999994) ∧ 
+% (x ≥ -700000000))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_arith / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((y * 2) + x) = z) ∧ 
+% (x ≤ (abs(z) + y)) ∧ 
+% (-(x) ≠ (y ^ 2)) ∧ 
+% ((a[0] + a[1] + a[2] + y + z) = (x ^ 2)) ∧ 
+% ((x tdiv 3) = (y tmod 4)) ∧ 
+% (min(x, y, z) < max((a[1] * a[2] * 3), a[0])) ∧ 
+% (x ≥ -999999994) ∧ 
+% (x ≥ -700000000))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_group / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((x * 1) + (y * 1) + (z * -1)) ≤ 0) ∧ 
+% (((a[0] * 1) + (a[1] * 1) + (a[2] * -1)) ≤ 0) ∧ 
+% ((a[3] - x) ≠ 0))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_group / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((x * 1) + (y * 1) + (z * -1)) ≤ 0) ∧ 
+% (((a[0] * 1) + (a[1] * 1) + (a[2] * -1)) ≤ 0) ∧ 
+% ((a[3] - x) ≠ 0))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_group / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (((x * 1) + (y * 1) + (z * -1)) ≤ 0) ∧ 
+% (((a[0] * 1) + (a[1] * 1) + (a[2] * -1)) ≤ 0) ∧ 
+% ((a[3] - x) ≠ 0))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_logic / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% ((z ≤ 2) ∨ (x = y)) ∧ 
+% (y ≤ 9) ∧ 
+% (0 ≤ x) ∧ 
+% (z ≠ 4) ∧ 
+% ((x = 1) ∨ (y = 2)) ∧ 
+% ((x - y) ≠ 0) ∧ 
+% ((x = 1) ⊕ (y = 2) ⊕ (z = 3)) ∧ 
+% ((x = 1) ⇔ (y = 2) ⇔ (z = 3)) ∧ 
+% ((x = 1) ⇒ (y = 2)) ∧ 
+% (ite((x < y), x, y) = z) ∧ 
+% (ite((x < y), bool2int((x = 1)), z) = 1) ∧ 
+% ((bool2int((y < z)) + bool2int((x = y)) + a[0]) = 2) ∧ 
+% (int2bool(a[1]) ∨ int2bool(x)) ∧ 
+% (bool2int((y < z)) = bool2int((x = y))) ∧ 
+% ((x = 1) ∨ (x = 3) ∨ (x = 5)) ∧ 
+% (x = 1) ∧ 
+% (y = 2))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_logic / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% ((z ≤ 2) ∨ (x = y)) ∧ 
+% (y ≤ 9) ∧ 
+% (0 ≤ x) ∧ 
+% (z ≠ 4) ∧ 
+% ((x = 1) ∨ (y = 2)) ∧ 
+% ((x - y) ≠ 0) ∧ 
+% ((x = 1) ⊕ (y = 2) ⊕ (z = 3)) ∧ 
+% ((x = 1) ⇔ (y = 2) ⇔ (z = 3)) ∧ 
+% ((x = 1) ⇒ (y = 2)) ∧ 
+% (ite((x < y), x, y) = z) ∧ 
+% (ite((x < y), bool2int((x = 1)), z) = 1) ∧ 
+% ((bool2int((y < z)) + bool2int((x = y)) + a[0]) = 2) ∧ 
+% (int2bool(a[1]) ∨ int2bool(x)) ∧ 
+% (bool2int((y < z)) = bool2int((x = y))) ∧ 
+% ((x = 1) ∨ (x = 3) ∨ (x = 5)) ∧ 
+% (x = 1) ∧ 
+% (y = 2))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_logic / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% ((z ≤ 2) ∨ (x = y)) ∧ 
+% (y ≤ 9) ∧ 
+% (0 ≤ x) ∧ 
+% (z ≠ 4) ∧ 
+% ((x = 1) ∨ (y = 2)) ∧ 
+% ((x - y) ≠ 0) ∧ 
+% ((x = 1) ⊕ (y = 2) ⊕ (z = 3)) ∧ 
+% ((x = 1) ⇔ (y = 2) ⇔ (z = 3)) ∧ 
+% ((x = 1) ⇒ (y = 2)) ∧ 
+% (ite((x < y), x, y) = z) ∧ 
+% (ite((x < y), bool2int((x = 1)), z) = 1) ∧ 
+% ((bool2int((y < z)) + bool2int((x = y)) + a[0]) = 2) ∧ 
+% (int2bool(a[1]) ∨ int2bool(x)) ∧ 
+% (bool2int((y < z)) = bool2int((x = y))) ∧ 
+% ((x = 1) ∨ (x = 3) ∨ (x = 5)) ∧ 
+% (x = 1) ∧ 
+% (y = 2))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_prim / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≤ 4) ∧ 
+% (y ≥ 3) ∧ 
+% ((y - x) < 0) ∧ 
+% ((y - x) ≤ 3) ∧ 
+% ((y - x) = 4) ∧ 
+% ((z - x) ≠ -2) ∧ 
+% ((x - y) = 0) ∧ 
+% (x ≠ 7))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_prim / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≤ 4) ∧ 
+% (y ≥ 3) ∧ 
+% ((y - x) < 0) ∧ 
+% ((y - x) ≤ 3) ∧ 
+% ((y - x) = 4) ∧ 
+% ((z - x) ≠ -2) ∧ 
+% ((x - y) = 0) ∧ 
+% (x ≠ 7))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== intension_prim / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (x ≤ 4) ∧ 
+% (y ≥ 3) ∧ 
+% ((y - x) < 0) ∧ 
+% ((y - x) ≤ 3) ∧ 
+% ((y - x) = 4) ∧ 
+% ((z - x) ≠ -2) ∧ 
+% ((x - y) = 0) ∧ 
+% (x ≠ 7))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== lex / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== lex / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== lex / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== maximum / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== maximum / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== maximum / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== min_max_intension / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (max(x, y, z) = a[0]) ∧ 
+% (min(x, y) = a[1]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== min_max_intension / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (max(x, y, z) = a[0]) ∧ 
+% (min(x, y) = a[1]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== min_max_intension / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var a[3]:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 5) ∧ 
+% (y ≥ -5) ∧ 
+% (z ∈ {1, [3..5], 9}) ∧ 
+% (a[0] ≤ 6) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 6) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 6) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (a[3] ≤ 6) ∧ 
+% (a[3] ≥ 0) ∧ 
+% (max(x, y, z) = a[0]) ∧ 
+% (min(x, y) = a[1]))
+output: x;y;z;a[0];a[1];a[2];a[3];|v <instantiation> <list>x y z a[0] a[1] a[2] a[3]</list> <values><x> <y> <z> <a[0]> <a[1]> <a[2]> <a[3]></values> </instantiation>
+=== minimum / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== minimum / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== minimum / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== noOverlap / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== noOverlap / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== noOverlap / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== nvalues / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== nvalues / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== nvalues / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== obj_aux / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (((x = 0) ∧ (y = 1)) ∨ ((x = 1) ∧ (y = 0))) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_aux / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% var aux_1:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (aux_0 ≤ 1) ∧ 
+% (aux_0 ≥ 0) ∧ 
+% ((aux_0 = 0) ⇒ (x = 0)) ∧ 
+% ((aux_0 = 1) ⇒ (x = 1)) ∧ 
+% ((aux_0 = 0) ⇒ (y = 1)) ∧ 
+% ((aux_0 = 1) ⇒ (y = 0)) ∧ 
+% (aux_1 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_1))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_aux / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% tables(2, 2, 0, 1, 1, 0, x, y) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_expr / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== obj_expr / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== obj_expr / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== obj_max_sum / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_sum / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_sum / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_sum_coeffs / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 4) + (a[1] * 5))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_sum_coeffs / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 4) + (a[1] * 5))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_sum_coeffs / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 4) + (a[1] * 5))) ∧ 
+% maximize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_var / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% maximize(y))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_var / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% maximize(y))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_max_var / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% maximize(y))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_maximum / disjunctive
+parsed: no
+error: maximization of type 4 unsupported
+formula:
+
+output: 
+=== obj_maximum / elements
+parsed: no
+error: maximization of type 4 unsupported
+formula:
+
+output: 
+=== obj_maximum / table_predicate
+parsed: no
+error: maximization of type 4 unsupported
+formula:
+
+output: 
+=== obj_min_sum / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 2) + (y * -1) + (a[0] * 3) + (a[1] * 1) + (a[2] * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_sum / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 2) + (y * -1) + (a[0] * 3) + (a[1] * 1) + (a[2] * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_sum / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 2) + (y * -1) + (a[0] * 3) + (a[1] * 1) + (a[2] * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_sum_bare / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_sum_bare / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_sum_bare / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% var aux_0:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% (aux_0 = ((x * 1) + (y * 1))) ∧ 
+% minimize(aux_0))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_var / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% minimize(x))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_var / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% minimize(x))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_min_var / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var a[0]:Z ∧ 
+% var a[1]:Z ∧ 
+% var a[2]:Z ∧ 
+% (x ≤ 4) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 4) ∧ 
+% (y ≥ -4) ∧ 
+% (a[0] ≤ 2) ∧ 
+% (a[0] ≥ 0) ∧ 
+% (a[1] ≤ 2) ∧ 
+% (a[1] ≥ 0) ∧ 
+% (a[2] ≤ 2) ∧ 
+% (a[2] ≥ 0) ∧ 
+% (3 ≤ (x + y)) ∧ 
+% minimize(x))
+output: x;y;a[0];a[1];a[2];|v <instantiation> <list>x y a[0] a[1] a[2]</list> <values><x> <y> <a[0]> <a[1]> <a[2]></values> </instantiation>
+=== obj_product / disjunctive
+parsed: no
+error: minimization of type 2 unsupported
+formula:
+
+output: 
+=== obj_product / elements
+parsed: no
+error: minimization of type 2 unsupported
+formula:
+
+output: 
+=== obj_product / table_predicate
+parsed: no
+error: minimization of type 2 unsupported
+formula:
+
+output: 
+=== ordered / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== ordered / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== ordered / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== regular / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== regular / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== regular / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== slide / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== slide / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== slide / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== sqrt / disjunctive
+parsed: no
+error: in expression, unexpected keyword sqrt
+formula:
+
+output: 
+=== sqrt / elements
+parsed: no
+error: in expression, unexpected keyword sqrt
+formula:
+
+output: 
+=== sqrt / table_predicate
+parsed: no
+error: in expression, unexpected keyword sqrt
+formula:
+
+output: 
+=== sum / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var c:Z ∧ 
+% var d:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (c ≤ 2) ∧ 
+% (c ≥ 1) ∧ 
+% (d ≤ 2) ∧ 
+% (d ≥ 1) ∧ 
+% ((x + y + z) ≤ 5) ∧ 
+% (((x * 2) + (y * -3) + (z * 4)) ≥ -1) ∧ 
+% (((x * c) + (y * d)) = z) ∧ 
+% ((x + z) ≠ y) ∧ 
+% (((x * 1) + (y * 1)) < 7) ∧ 
+% (((x * 1) + (y * 2) + (z * 3)) > 0))
+output: x;y;z;c;d;|v <instantiation> <list>x y z c d</list> <values><x> <y> <z> <c> <d></values> </instantiation>
+=== sum / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var c:Z ∧ 
+% var d:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (c ≤ 2) ∧ 
+% (c ≥ 1) ∧ 
+% (d ≤ 2) ∧ 
+% (d ≥ 1) ∧ 
+% ((x + y + z) ≤ 5) ∧ 
+% (((x * 2) + (y * -3) + (z * 4)) ≥ -1) ∧ 
+% (((x * c) + (y * d)) = z) ∧ 
+% ((x + z) ≠ y) ∧ 
+% (((x * 1) + (y * 1)) < 7) ∧ 
+% (((x * 1) + (y * 2) + (z * 3)) > 0))
+output: x;y;z;c;d;|v <instantiation> <list>x y z c d</list> <values><x> <y> <z> <c> <d></values> </instantiation>
+=== sum / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var c:Z ∧ 
+% var d:Z ∧ 
+% (x ≤ 3) ∧ 
+% (x ≥ 0) ∧ 
+% (y ≤ 3) ∧ 
+% (y ≥ 0) ∧ 
+% (z ≤ 3) ∧ 
+% (z ≥ -2) ∧ 
+% (c ≤ 2) ∧ 
+% (c ≥ 1) ∧ 
+% (d ≤ 2) ∧ 
+% (d ≥ 1) ∧ 
+% ((x + y + z) ≤ 5) ∧ 
+% (((x * 2) + (y * -3) + (z * 4)) ≥ -1) ∧ 
+% (((x * c) + (y * d)) = z) ∧ 
+% ((x + z) ≠ y) ∧ 
+% (((x * 1) + (y * 1)) < 7) ∧ 
+% (((x * 1) + (y * 2) + (z * 3)) > 0))
+output: x;y;z;c;d;|v <instantiation> <list>x y z c d</list> <values><x> <y> <z> <c> <d></values> </instantiation>
+=== sum_expr / disjunctive
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== sum_expr / elements
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== sum_expr / table_predicate
+parsed: no
+error: constraint unsupported
+formula:
+
+output: 
+=== sum_interval / disjunctive
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== sum_interval / elements
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== sum_interval / table_predicate
+parsed: no
+error: the operand type 1 is not supported.
+formula:
+
+output: 
+=== sum_notin / disjunctive
+parsed: no
+error: the operator 7 is not supported.
+formula:
+
+output: 
+=== sum_notin / elements
+parsed: no
+error: the operator 7 is not supported.
+formula:
+
+output: 
+=== sum_notin / table_predicate
+parsed: no
+error: the operator 7 is not supported.
+formula:
+
+output: 
+=== union / disjunctive
+parsed: no
+error: in expression, unexpected keyword card
+formula:
+
+output: 
+=== union / elements
+parsed: no
+error: in expression, unexpected keyword card
+formula:
+
+output: 
+=== union / table_predicate
+parsed: no
+error: in expression, unexpected keyword card
+formula:
+
+output: 
+=== variables / disjunctive
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var w:Z ∧ 
+% var m[0][0]:Z ∧ 
+% var m[0][1]:Z ∧ 
+% var m[0][2]:Z ∧ 
+% var m[1][0]:Z ∧ 
+% var m[1][1]:Z ∧ 
+% var m[1][2]:Z ∧ 
+% var b[0]:Z ∧ 
+% var b[1]:Z ∧ 
+% var b[2]:Z ∧ 
+% var v:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ∈ {-3, [-1..2], [7..8], 10}) ∧ 
+% (z ≤ 5) ∧ 
+% (z ≥ 5) ∧ 
+% (w ≤ 2000000000) ∧ 
+% (w ≥ -2000000000) ∧ 
+% (m[0][0] ≤ 4) ∧ 
+% (m[0][0] ≥ 0) ∧ 
+% (m[0][1] ≤ 4) ∧ 
+% (m[0][1] ≥ 0) ∧ 
+% (m[0][2] ≤ 4) ∧ 
+% (m[0][2] ≥ 0) ∧ 
+% (m[1][0] ≤ 4) ∧ 
+% (m[1][0] ≥ 0) ∧ 
+% (m[1][1] ≤ 4) ∧ 
+% (m[1][1] ≥ 0) ∧ 
+% (m[1][2] ≤ 4) ∧ 
+% (m[1][2] ≥ 0) ∧ 
+% (b[0] ∈ {[0..1]}) ∧ 
+% (b[1] ∈ {[0..1]}) ∧ 
+% (b[2] ∈ {[0..1]}) ∧ 
+% (v ≤ 10) ∧ 
+% (v ≥ 0) ∧ 
+% ((x - y) ≤ 0))
+output: x;y;z;w;m[0][0];m[0][1];m[0][2];m[1][0];m[1][1];m[1][2];b[0];b[1];b[2];v;|v <instantiation> <list>x y z w m[0][0] m[0][1] m[0][2] m[1][0] m[1][1] m[1][2] b[0] b[1] b[2] v</list> <values><x> <y> <z> <w> <m[0][0]> <m[0][1]> <m[0][2]> <m[1][0]> <m[1][1]> <m[1][2]> <b[0]> <b[1]> <b[2]> <v></values> </instantiation>
+=== variables / elements
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var w:Z ∧ 
+% var m[0][0]:Z ∧ 
+% var m[0][1]:Z ∧ 
+% var m[0][2]:Z ∧ 
+% var m[1][0]:Z ∧ 
+% var m[1][1]:Z ∧ 
+% var m[1][2]:Z ∧ 
+% var b[0]:Z ∧ 
+% var b[1]:Z ∧ 
+% var b[2]:Z ∧ 
+% var v:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ∈ {-3, [-1..2], [7..8], 10}) ∧ 
+% (z ≤ 5) ∧ 
+% (z ≥ 5) ∧ 
+% (w ≤ 2000000000) ∧ 
+% (w ≥ -2000000000) ∧ 
+% (m[0][0] ≤ 4) ∧ 
+% (m[0][0] ≥ 0) ∧ 
+% (m[0][1] ≤ 4) ∧ 
+% (m[0][1] ≥ 0) ∧ 
+% (m[0][2] ≤ 4) ∧ 
+% (m[0][2] ≥ 0) ∧ 
+% (m[1][0] ≤ 4) ∧ 
+% (m[1][0] ≥ 0) ∧ 
+% (m[1][1] ≤ 4) ∧ 
+% (m[1][1] ≥ 0) ∧ 
+% (m[1][2] ≤ 4) ∧ 
+% (m[1][2] ≥ 0) ∧ 
+% (b[0] ∈ {[0..1]}) ∧ 
+% (b[1] ∈ {[0..1]}) ∧ 
+% (b[2] ∈ {[0..1]}) ∧ 
+% (v ≤ 10) ∧ 
+% (v ≥ 0) ∧ 
+% ((x - y) ≤ 0))
+output: x;y;z;w;m[0][0];m[0][1];m[0][2];m[1][0];m[1][1];m[1][2];b[0];b[1];b[2];v;|v <instantiation> <list>x y z w m[0][0] m[0][1] m[0][2] m[1][0] m[1][1] m[1][2] b[0] b[1] b[2] v</list> <values><x> <y> <z> <w> <m[0][0]> <m[0][1]> <m[0][2]> <m[1][0]> <m[1][1]> <m[1][2]> <b[0]> <b[1]> <b[2]> <v></values> </instantiation>
+=== variables / table_predicate
+parsed: yes
+error: 
+formula:
+% (var x:Z ∧ 
+% var y:Z ∧ 
+% var z:Z ∧ 
+% var w:Z ∧ 
+% var m[0][0]:Z ∧ 
+% var m[0][1]:Z ∧ 
+% var m[0][2]:Z ∧ 
+% var m[1][0]:Z ∧ 
+% var m[1][1]:Z ∧ 
+% var m[1][2]:Z ∧ 
+% var b[0]:Z ∧ 
+% var b[1]:Z ∧ 
+% var b[2]:Z ∧ 
+% var v:Z ∧ 
+% (x ≤ 10) ∧ 
+% (x ≥ 0) ∧ 
+% (y ∈ {-3, [-1..2], [7..8], 10}) ∧ 
+% (z ≤ 5) ∧ 
+% (z ≥ 5) ∧ 
+% (w ≤ 2000000000) ∧ 
+% (w ≥ -2000000000) ∧ 
+% (m[0][0] ≤ 4) ∧ 
+% (m[0][0] ≥ 0) ∧ 
+% (m[0][1] ≤ 4) ∧ 
+% (m[0][1] ≥ 0) ∧ 
+% (m[0][2] ≤ 4) ∧ 
+% (m[0][2] ≥ 0) ∧ 
+% (m[1][0] ≤ 4) ∧ 
+% (m[1][0] ≥ 0) ∧ 
+% (m[1][1] ≤ 4) ∧ 
+% (m[1][1] ≥ 0) ∧ 
+% (m[1][2] ≤ 4) ∧ 
+% (m[1][2] ≥ 0) ∧ 
+% (b[0] ∈ {[0..1]}) ∧ 
+% (b[1] ∈ {[0..1]}) ∧ 
+% (b[2] ∈ {[0..1]}) ∧ 
+% (v ≤ 10) ∧ 
+% (v ≥ 0) ∧ 
+% ((x - y) ≤ 0))
+output: x;y;z;w;m[0][0];m[0][1];m[0][2];m[1][0];m[1][1];m[1][2];b[0];b[1];b[2];v;|v <instantiation> <list>x y z w m[0][0] m[0][1] m[0][2] m[1][0] m[1][1] m[1][2] b[0] b[1] b[2] v</list> <values><x> <y> <z> <w> <m[0][0]> <m[0][1]> <m[0][2]> <m[1][0]> <m[1][1]> <m[1][2]> <b[0]> <b[1]> <b[2]> <v></values> </instantiation>

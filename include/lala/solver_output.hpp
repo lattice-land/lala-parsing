@@ -19,7 +19,6 @@ class SolverOutput {
   using bstring = battery::string<Allocator>;
   template<class T> using bvector = battery::vector<T, Allocator>;
   using array_dim_t = bvector<battery::tuple<size_t,size_t>>;
-  using F = TFormula<Allocator>;
 
   bvector<SymID> output_vars;
   // For each array, we store its output dimension characteristics and the list of the variables in the array.
@@ -69,7 +68,10 @@ public:
     , output_arrays(other.output_arrays, allocator),type(other.type)
   {}
 
-  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv) {
+public:
+  /** The dimensions of the array in `sv` are sets of integers, terms of `arena` (`FlatZincArenaParser`). */
+  template <class Alloc2>
+  void add_array_var(const std::string& name, SymID var_name, const peg::SemanticValues& sv, const FormulaArena<Alloc2>& arena) {
     int idx = -1;
     auto array_name = bstring(name.data());
     for(int i = 0; i < output_arrays.size(); ++i) {
@@ -83,10 +85,10 @@ public:
       idx = static_cast<int>(output_arrays.size()) - 1;
       // Add the dimension of the array.
       for(int i = 0; i < sv.size(); ++i) {
-        auto range = std::any_cast<F>(sv[i]);
-        for(int j = 0; j < range.s().size(); ++j) {
-          const auto& itv = range.s()[j];
-          battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(battery::get<0>(itv).z(), battery::get<1>(itv).z()));
+        SetIntervals range = arena.set_intervals(std::any_cast<Term>(sv[i]));
+        for(int j = 0; j < range.size(); ++j) {
+          auto itv = range[j];
+          battery::get<2>(output_arrays[idx]).push_back(battery::make_tuple(arena.int_value(battery::get<0>(itv)), arena.int_value(battery::get<1>(itv))));
         }
       }
     }

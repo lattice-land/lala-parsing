@@ -106,8 +106,8 @@ public:
       x.sort.print_value(b.project(x.avars[0].vid()));
     }
 
-    template <class Alloc, class B, class Env> 
-    CUDA void print_interval(const LVar<Alloc>& vname, const Env& benv, const B& b) const {
+    template <class B, class Env>
+    CUDA void print_interval(SymID vname, const Env& benv, const B& b) const {
       const auto& x = *(benv.variable_of(vname));
       x.sort.print_interval(b.project(x.avars[0].vid()));
     }

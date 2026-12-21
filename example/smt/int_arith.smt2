@@ -1,0 +1,22 @@
+; Integer arithmetic: the operations and comparisons use the integer symbols (ZADD, ZLEQ, ...),
+; printed without a dot (`+`, `≤`), and the numerals are integers.
+(set-logic QF_LIA)
+(declare-const x Int)
+(declare-const y Int)
+(declare-fun z () Int)
+
+; zleq(zadd(x, y, 1), zmul(2, z))
+(assert (<= (+ x y 1) (* 2 z)))
+; Unary minus on a variable is ZNEG; on a numeral, it is folded into a negative constant: zgeq(zneg(x), -5)
+(assert (>= (- x) (- 5)))
+; N-ary subtraction is left-associative: zeq(zsub(zsub(x, y), z), 0)
+(assert (= (- x y z) 0))
+; zlt(x, y), zgt(z, -1)
+(assert (< x y))
+(assert (> z (- 1)))
+; N-ary distinct is the conjunction of the pairwise disequalities: zneq(x, y) ∧ zneq(x, z) ∧ zneq(y, z)
+(assert (distinct x y z))
+; A numeral larger than 2^53 is an exact integer: zleq(x, 9007199254740993)
+(assert (<= x 9007199254740993))
+(check-sat)
+(exit)

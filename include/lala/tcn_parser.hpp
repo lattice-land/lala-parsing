@@ -10,6 +10,7 @@
 #include <vector>
 #include "lala/logic/ast.hpp"
 #include "solver_output.hpp"
+#include "integer_literal.hpp"
 
 namespace lala {
 
@@ -54,6 +55,7 @@ namespace impl {
  *
  *  Variables are identified by their index in the file, and named x0, x1, ..., x{N-1} in the formula.
  *  Bounds: finite integer, "-inf" (no lower bound), or "inf" (no upper bound).
+ *  A lower (resp. upper) bound too small (resp. large) for 64 bits is read as "-inf" (resp. "inf").
  *  Each constraint encodes: x_x = x_y op x_z.
  */
 template <class Sink>
@@ -107,28 +109,21 @@ bool read_tcn(const std::string& filename, Sink& sink) {
     std::string name = var_name(i);
     // Declare variable as integer
     sink.exists(name);
-    // Lower bound constraint (skip when "-inf")
-    if(lb_str != "-inf") {
-      logic_int lb;
-      try { lb = std::stoll(lb_str); }
-      catch(...) {
-        std::cerr << "TCN parser: invalid lower bound '" << lb_str
-                  << "' for variable x" << i << std::endl;
-        return false;
-      }
-      sink.bound(name, sig::ZGEQ, lb);
+    // Bound constraints, skipped when infinite.
+    logic_int lb = impl::minus_infinity;
+    logic_int ub = impl::plus_infinity;
+    if(lb_str != "-inf" && (!impl::parse_integer(lb_str, lb) || lb == impl::plus_infinity)) {
+      std::cerr << "TCN parser: invalid lower bound '" << lb_str
+                << "' for variable x" << i << std::endl;
+      return false;
     }
-    // Upper bound constraint (skip when "inf")
-    if(ub_str != "inf") {
-      logic_int ub;
-      try { ub = std::stoll(ub_str); }
-      catch(...) {
-        std::cerr << "TCN parser: invalid upper bound '" << ub_str
-                  << "' for variable x" << i << std::endl;
-        return false;
-      }
-      sink.bound(name, sig::ZLEQ, ub);
+    if(ub_str != "inf" && (!impl::parse_integer(ub_str, ub) || ub == impl::minus_infinity)) {
+      std::cerr << "TCN parser: invalid upper bound '" << ub_str
+                << "' for variable x" << i << std::endl;
+      return false;
     }
+    if(lb != impl::minus_infinity) { sink.bound(name, sig::ZGEQ, lb); }
+    if(ub != impl::plus_infinity) { sink.bound(name, sig::ZLEQ, ub); }
   }
 
   int m = 0;

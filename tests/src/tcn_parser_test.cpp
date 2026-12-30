@@ -108,3 +108,29 @@ TEST(TCNParser, Errors) {
   EXPECT_FALSE(parse_tcn("/nonexistent/file.tcn", a, out));
   testing::internal::GetCapturedStderr();
 }
+
+/** A bound that is not representable in 64 bits is infinite. */
+TEST(TCNParser, DomainLargerThan64Bits) {
+  std::string huge = "1000000000000000000000000000000"; // 10^30
+  auto parse = [](const std::string& bounds) {
+    Arena a;
+    SolverOutput<standard_allocator> out{standard_allocator{}};
+    std::string file = write_tmp("lala_tcn_bounds.tcn", "1\n" + bounds + "\n0\n");
+    testing::internal::CaptureStderr();
+    bool ok = parse_tcn(file, a, out);
+    testing::internal::GetCapturedStderr();
+    return ok ? golden::captured_stdout([&]{ a.print(); }) : std::string("error");
+  };
+  EXPECT_NE(parse("-inf inf"), "error");
+  EXPECT_EQ(parse("-" + huge + " " + huge), parse("-inf inf"));
+  EXPECT_EQ(parse("-9223372036854775808 9223372036854775807"), parse("-inf inf"));
+  EXPECT_EQ(parse("-" + huge + " 3"), parse("-inf 3"));
+  EXPECT_EQ(parse("+3 " + huge), parse("3 inf"));
+  // The largest finite domain is preserved.
+  EXPECT_NE(parse("-9223372036854775806 9223372036854775806"), parse("-inf inf"));
+  EXPECT_NE(parse("-9223372036854775806 9223372036854775806"), "error");
+  // The variable has no value that is representable.
+  EXPECT_EQ(parse(huge + " inf"), "error");
+  EXPECT_EQ(parse("-inf -" + huge), "error");
+  EXPECT_EQ(parse("0 5x"), "error");
+}

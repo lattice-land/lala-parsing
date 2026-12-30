@@ -19,6 +19,7 @@
 #include "lala/logic/ast.hpp"
 #include "lala/logic/algorithm.hpp"
 #include "solver_output.hpp"
+#include "integer_literal.hpp"
 
 namespace lala {
 
@@ -131,6 +132,7 @@ class FlatZincArenaParser {
   std::map<std::string, Term> params; // Name and value of the parameters occuring in the model.
   std::map<std::string, int> arrays; // Size of all named arrays (parameters and variables).
   bool error; // If an error was found during parsing.
+  bool has_infinite_literal; // If an integer literal of the model is not representable in 64 bits (see `make_integer`).
   bool silent; // If we do not want to output error messages.
   SolverOutput<Allocator>& output;
   AbstractTypes& abstract_types;
@@ -148,7 +150,7 @@ class FlatZincArenaParser {
 
 public:
   FlatZincArenaParser(arena_type& arena, SolverOutput<Allocator>& output, AbstractTypes& abstract_types):
-    arena(arena), error(false), silent(false), output(output), abstract_types(abstract_types) {}
+    arena(arena), error(false), has_infinite_literal(false), silent(false), output(output), abstract_types(abstract_types) {}
 
   /** Parse `input` and add its statements to the roots of the arena (the statements `true` are omitted).
    * \return `false` if the input could not be parsed; the content of the arena is then unspecified. */
@@ -157,7 +159,7 @@ public:
 
     assert(static_cast<bool>(parser) == true);
 
-    parser["Integer"] = [this](const SV &sv) { return arena.make_int(sv.token_to_number<logic_int>()); };
+    parser["Integer"] = [this](const SV &sv) { return make_integer(sv); };
     parser["Real"] = [this](const SV &sv) {
       auto r = string_to_real(sv.token_to_string());
       return arena.make_real(battery::get<0>(r), battery::get<1>(r));
@@ -185,12 +187,12 @@ public:
     parser["SetValue"] = [this](const SV &sv) { return arena.make_set({make_empty_set(), term(sv[0])}); };
     parser["VariableDecl"] = [this](const SV &sv) { return make_variable_init_decl(sv); };
     parser["VarArrayDecl"] = [this](const SV &sv) { return make_variable_array_decl(sv); };
-    parser["ConstraintDecl"] = [this](const SV &sv) { return update_with_annotations(sv, term(sv[0]), std::any_cast<SV>(sv[1])); };
+    parser["ConstraintDecl"] = [this](const SV &sv) { return update_with_annotations(sv, relax_infinite_bounds(sv, term(sv[0])), std::any_cast<SV>(sv[1])); };
     parser["FunctionCall"] = [this](const SV &sv) { return function_call(sv); };
     parser["PredicateCall"] = [this](const SV &sv) { return predicate_call(sv); };
     parser["Statements"] = [this](const SV &sv) { make_statements(sv); };
-    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(sig::MINIMIZE, {term(sv[0])}); };
-    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(sig::MAXIMIZE, {term(sv[0])}); };
+    parser["MinimizeItem"] = [this](const SV &sv) { return arena.make(sig::MINIMIZE, {check_finite(sv, term(sv[0]))}); };
+    parser["MaximizeItem"] = [this](const SV &sv) { return arena.make(sig::MAXIMIZE, {check_finite(sv, term(sv[0]))}); };
     parser["SatisfyItem"] = [](const SV &sv) { return Term::boolean(true); };
     parser["SolveItem"] = [this](const SV &sv) { return make_solve_item(sv);};
     parser["SearchAnnotations"] = [this](const SV &sv) { return make_search_annotations(sv);};
@@ -239,6 +241,85 @@ public:
         ", but we got `" + std::to_string(obtained) + "` parameters.");
     }
 
+    /** An integer that is not representable in 64 bits is mapped to an infinity.
+     * It is only supported as a bound that does not constrain the variable, see `relax_infinite_bounds`. */
+    Term make_integer(const SV& sv) {
+      logic_int k = 0;
+      if(!impl::parse_integer(sv.token(), k)) {
+        return make_error(sv, "Invalid integer `" + sv.token_to_string() + "`.");
+      }
+      has_infinite_literal |= impl::is_infinite(k);
+      return arena.make_int(k);
+    }
+
+    bool is_infinite(Term t, logic_int infinity) const {
+      return arena.is_int(t) && arena.int_value(t) == infinity;
+    }
+
+    bool contains_infinity(Term t) const {
+      if(is_infinite(t, impl::minus_infinity) || is_infinite(t, impl::plus_infinity)) {
+        return true;
+      }
+      if(arena.is_app(t) || arena.is_set(t)) {
+        for(Term child : arena.children(t)) {
+          if(contains_infinity(child)) { return true; }
+        }
+      }
+      return false;
+    }
+
+    /** Replacing an integer by an infinity is not sound in general (e.g., `x = 10^30`), hence we reject the formula. */
+    Term check_finite(const SV& sv, Term t) {
+      if(has_infinite_literal && contains_infinity(t)) {
+        return make_error(sv, "An integer that is not representable in 64 bits is only supported as a lower bound (if negative) or an upper bound (if positive) of a variable.");
+      }
+      return t;
+    }
+
+    /** Remove the infinite bounds of a constraint `x in {[l1..u1], ..., [lN..uN]}`, `x <= u` or `l <= x` that must be satisfied.
+     * A 64-bit integer is always smaller than plus infinity, and greater than minus infinity: no representable solution is added or removed. */
+    Term relax_infinite_bounds(const SV& sv, Term t) {
+      if(!has_infinite_literal || !contains_infinity(t)) {
+        return t;
+      }
+      if(arena.is_app_of(t, sig::IN) && arena.is_set(arena.child(t, 1))) {
+        Term x = arena.child(t, 0);
+        Term set = arena.child(t, 1);
+        if(contains_infinity(x)) {
+          return check_finite(sv, t);
+        }
+        Terms intervals = make_terms();
+        for(size_t i = 0; i < arena.arity(set); ++i) {
+          Term l = arena.child(set, 2*i);
+          Term u = arena.child(set, 2*i + 1);
+          bool no_lb = is_infinite(l, impl::minus_infinity);
+          bool no_ub = is_infinite(u, impl::plus_infinity);
+          if(no_lb && no_ub) {
+            return Term::boolean(true);
+          }
+          if(arena.equal(l, u)) {
+            intervals.push_back(arena.make(sig::ZEQ, {x, l}));
+            continue;
+          }
+          Term geq = arena.make(sig::ZGEQ, {x, l});
+          Term leq = arena.make(sig::ZLEQ, {x, u});
+          intervals.push_back(no_lb ? leq : (no_ub ? geq : arena.make(sig::AND, {geq, leq})));
+        }
+        return check_finite(sv, intervals.size() == 1 ? intervals[0] : make(sig::OR, intervals));
+      }
+      if((arena.is_app_of(t, sig::ZLEQ) || arena.is_app_of(t, sig::ZGEQ)) && arena.arity(t) == 2) {
+        bool leq = arena.is_app_of(t, sig::ZLEQ);
+        Term smaller = arena.child(t, leq ? 0 : 1);
+        Term larger = arena.child(t, leq ? 1 : 0);
+        if((is_infinite(larger, impl::plus_infinity) && !contains_infinity(smaller))
+         || (is_infinite(smaller, impl::minus_infinity) && !contains_infinity(larger)))
+        {
+          return Term::boolean(true);
+        }
+      }
+      return check_finite(sv, t);
+    }
+
     /** The bounds `l1, u1, ..., ln, un` of the set are accumulated in `bounds`, consecutive integers are merged in a single interval. */
     Term make_set_literal(const SV& sv) {
       Terms bounds = make_terms();
@@ -256,7 +337,8 @@ public:
             if(!arena.is_int(ub)) {
               return make_error(sv, "Elements in a set are expected to be all of the same type.");
             }
-            else if(arena.int_value(ub) == arena.int_value(element) - 1) {
+            else if(!impl::is_infinite(arena.int_value(ub)) && !impl::is_infinite(arena.int_value(element))
+             && arena.int_value(ub) + 1 == arena.int_value(element)) {
               ub = element;
               element_added = true;
             }
@@ -330,6 +412,9 @@ public:
     }
 
     Term make_variable_array_decl(const SV& sv) {
+      if(contains_infinity(term(sv[0]))) {
+        return check_finite(sv, term(sv[0]));
+      }
       int arraySize = static_cast<int>(arena.int_value(term(sv[0])));
       auto name = std::any_cast<std::string>(sv[2]);
       arrays[name] = arraySize;
@@ -344,7 +429,7 @@ public:
         }
         for(int i = 0; i < array.size(); ++i) {
           SymID eq = eq_of_decl(arena, decl[i]);
-          decl.push_back(arena.make(eq, {Term::var(SymID(make_array_access(name, i))), array[i]}));
+          decl.push_back(check_finite(sv, arena.make(eq, {Term::var(SymID(make_array_access(name, i))), array[i]})));
         }
       }
       return make(sig::AND, decl);
@@ -748,7 +833,7 @@ public:
       if(sv.size() == 4) {
         SymID eq = eq_of_decl(arena, var_decl);
         Term init = arena.make(eq, {Term::var(SymID(name.data())), term(sv[3])});
-        return arena.make(sig::AND, {var_decl, init});
+        return arena.make(sig::AND, {var_decl, check_finite(sv, init)});
       }
       else {
         return var_decl;
@@ -768,7 +853,8 @@ public:
           return make_error(sv, "We only allow type-value of variables to be of type Set.");
         }
         Term exists = make_existential(sv, *(sort->sub), name, annots);
-        return arena.make(sig::AND, {exists, inConstraint});
+        Term domain = relax_infinite_bounds(sv, inConstraint);
+        return arena.is_true(domain) ? exists : arena.make(sig::AND, {exists, domain});
       }
     }
 

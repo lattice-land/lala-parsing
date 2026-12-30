@@ -19,6 +19,7 @@ x_{M-1} y_{M-1} op_{M-1} z_{M-1}
 * Variables are identified by their index in `0..N-1`.
 * The objective line is optional; `K` is the index of the variable to minimize. To maximize `x`, minimize a variable constrained to `-x`.
 * A bound is an integer, `-inf` or `inf`.
+  A lower bound too small for 64 bits is read as `-inf`, and an upper bound too large as `inf`.
 * Each constraint line `x y op z` means `x = y op z`, where `x`, `y`, `z` are variable indices.
 * The file ends with zero or more search strategies, applied in order. Each one branches on the `K` listed variables;
   `var_order` is one of `input_order`, `first_fail`, `anti_first_fail`, `smallest`, `largest`, `random`,

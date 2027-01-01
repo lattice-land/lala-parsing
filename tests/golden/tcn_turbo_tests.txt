@@ -22,6 +22,8 @@ parsed=yes roots=7 bytes=96 formula=b4da61b4e588fd23 messages=cbf29ce484222325
 parsed=yes roots=15 bytes=240 formula=91a6ae6b83a0f552 messages=cbf29ce484222325
 === test-must-pass/tcn/div_by_zero.tcn
 parsed=yes roots=9 bytes=136 formula=b44d37f0eeda6166 messages=cbf29ce484222325
+=== test-must-pass/tcn/domain_beyond64.tcn
+parsed=yes roots=9 bytes=168 formula=f90ca120d1a87ace messages=cbf29ce484222325
 === test-must-pass/tcn/dump_bug1.tcn
 parsed=yes roots=29 bytes=464 formula=0c20a5ea9737a793 messages=cbf29ce484222325
 === test-must-pass/tcn/dump_logic_xor.tcn

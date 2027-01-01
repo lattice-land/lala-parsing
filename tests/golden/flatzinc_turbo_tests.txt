@@ -19,15 +19,15 @@ parsed=yes roots=4 bytes=136 formula=0261709b09b5f1c7 output=cbf29ce484222325 ty
 === test-must-fail/fzn/bool_lin_int_var.fzn
 parsed=yes roots=4 bytes=168 formula=ab3b6d9b2d8e05c0 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/domain_mixed_bounds.fzn
-parsed=yes roots=2 bytes=88 formula=9fc892f1e547c4e7 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=2 bytes=88 formula=5a51b8e175f4558d output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/float_le_int_constant.fzn
 parsed=yes roots=2 bytes=32 formula=f1e1414be5a70439 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/float_lin_int_coeffs.fzn
-parsed=yes roots=3 bytes=136 formula=32cbf503f942f2df output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=3 bytes=136 formula=7df4c96d0f64956b output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/float_lin_int_var.fzn
-parsed=yes roots=4 bytes=280 formula=0002cc688464ceb1 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=4 bytes=280 formula=62d9d5aba76766a5 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/float_log10_int_arg.fzn
-parsed=yes roots=4 bytes=128 formula=50cf43336ee0264e output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=4 bytes=128 formula=53f5dbacade99254 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/float_plus_int_var.fzn
 parsed=yes roots=5 bytes=112 formula=efb116388b2699a0 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int2float_float_arg.fzn
@@ -43,11 +43,11 @@ parsed=yes roots=7 bytes=208 formula=b0822700d43dcf79 output=cbf29ce484222325 ty
 === test-must-fail/fzn/int_eq_reified_call.fzn
 parsed=yes roots=4 bytes=104 formula=d4a2147c93bf7e4a output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int_le_float_constant.fzn
-parsed=yes roots=3 bytes=128 formula=9f004dc8012843ed output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=3 bytes=128 formula=dc74ca93b3f8260b output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int_lin_bool_array.fzn
 parsed=yes roots=3 bytes=104 formula=b9e2c61181730b9c output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int_lin_float_coeff.fzn
-parsed=yes roots=5 bytes=232 formula=3e4303714fb55781 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=5 bytes=232 formula=60b7d18b64257c19 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int_min_bool_vars.fzn
 parsed=yes roots=3 bytes=56 formula=c197899f101adf57 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/int_plus_bool_constant.fzn
@@ -69,7 +69,7 @@ parsed=yes roots=5 bytes=160 formula=1e61757b4080a654 output=cbf29ce484222325 ty
 === test-must-fail/fzn/set_in_bool_element.fzn
 parsed=yes roots=2 bytes=48 formula=fe244c5334a23faf output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/set_literal_mixed_sorts.fzn
-parsed=yes roots=3 bytes=224 formula=9078c64963d17b3c output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
+parsed=yes roots=3 bytes=224 formula=69ef9925cf37d25e output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/set_subset_int_var.fzn
 parsed=yes roots=5 bytes=160 formula=d49aab08ba485cb1 output=cbf29ce484222325 types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-fail/fzn/set_union_int_arg.fzn
@@ -146,3 +146,31 @@ parsed=yes roots=116 bytes=4328 formula=db777d12a4944a20 output=0433b95fe057743c
 parsed=yes roots=799 bytes=37528 formula=0aab7d1d2bdc649b output=0d2bc43c2d5b9d0e types=cbf29ce484222325 messages=cbf29ce484222325
 === test-must-pass/fzn/triangular9.fzn
 parsed=yes roots=769 bytes=38352 formula=5bcf9e9b3937a227 output=496e1f5e86cd1cf9 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_bounded.fzn
+parsed=yes roots=9 bytes=304 formula=7da93d722401fc17 output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_bounded32.fzn
+parsed=yes roots=9 bytes=304 formula=52390c97ac6fc151 output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_domain_beyond64.fzn
+parsed=yes roots=16 bytes=608 formula=21a006f9de925e1f output=dec76a95ea587ce3 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_domain_beyond64_propagated.fzn
+parsed=yes roots=5 bytes=232 formula=9e2c44051f878ab6 output=df89b0ddfdae96a1 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_infinite_leaf.fzn
+parsed=yes roots=7 bytes=360 formula=10ae56c0860ebd2d output=b0e3c19ab7594aa5 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_large_values.fzn
+parsed=yes roots=9 bytes=424 formula=c1b104f624bc7d2d output=c59dea8cffb665db types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_max_domain64.fzn
+parsed=yes roots=23 bytes=960 formula=dd69feda71e51f9a output=286cccb840cf82a1 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_product_overflow.fzn
+parsed=yes roots=9 bytes=320 formula=083676f68206540b output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_product_overflow16.fzn
+parsed=yes roots=9 bytes=304 formula=ce374ca8dde8071c output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_product_overflow64.fzn
+parsed=yes roots=8 bytes=320 formula=7e8464aaaba3f0ff output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_product_overflow_float.fzn
+parsed=yes roots=9 bytes=304 formula=04a97867aa336f21 output=bcc28f194c413e5b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_sum_overflow32.fzn
+parsed=yes roots=10 bytes=336 formula=f15a7eb258ae1b1f output=9578bc32ebcab92b types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_unbounded.fzn
+parsed=yes roots=16 bytes=544 formula=21a006f9de925e1f output=dec76a95ea587ce3 types=cbf29ce484222325 messages=cbf29ce484222325
+=== test-must-pass/fzn/universe_wide_domain32.fzn
+parsed=yes roots=10 bytes=416 formula=d1a066ecff612174 output=a11cef7fe5f827c3 types=cbf29ce484222325 messages=cbf29ce484222325
